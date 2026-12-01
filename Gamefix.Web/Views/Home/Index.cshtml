@@ -1,6 +1,6 @@
 ﻿@{
-    Layout = "_Layout";
-    ViewData["Title"] = "Inicio";
+    Layout = "_LayoutCustom";
+    ViewData["Title"] = SharedLocalizer["Home_Title"];
 }
 
 <div id="gamefixCarrusel"
@@ -13,19 +13,19 @@
                 data-bs-slide-to="0"
                 class="active"
                 aria-current="true"
-                aria-label="Diapositiva 1">
+                aria-label="@SharedLocalizer["Home_SlideIndex", 1]">
         </button>
 
         <button type="button"
                 data-bs-target="#gamefixCarrusel"
                 data-bs-slide-to="1"
-                aria-label="Diapositiva 2">
+                aria-label="@SharedLocalizer["Home_SlideIndex", 2]">
         </button>
 
         <button type="button"
                 data-bs-target="#gamefixCarrusel"
                 data-bs-slide-to="2"
-                aria-label="Diapositiva 3">
+                aria-label="@SharedLocalizer["Home_SlideIndex", 3]">
         </button>
     </div>
 
@@ -34,19 +34,19 @@
         <div class="carousel-item active">
             <img src="~/images/slide-1.png"
                  class="d-block w-100 home-slide"
-                 alt="Productos gamer">
+                 alt="@SharedLocalizer["Home_SlideProducts"]">
         </div>
 
         <div class="carousel-item">
             <img src="~/images/slide-2.png"
                  class="d-block w-100 home-slide"
-                 alt="Reparación de consolas">
+                 alt="@SharedLocalizer["Home_SlideConsoleRepair"]">
         </div>
 
         <div class="carousel-item">
             <img src="~/images/slide-3.png"
                  class="d-block w-100 home-slide"
-                 alt="Reparación rápida">
+                 alt="@SharedLocalizer["Home_SlideFastRepair"]">
         </div>
 
     </div>
@@ -60,7 +60,7 @@
         </span>
 
         <span class="visually-hidden">
-            Anterior
+            @SharedLocalizer["Home_PreviousSlide"]
         </span>
     </button>
 
@@ -73,7 +73,7 @@
         </span>
 
         <span class="visually-hidden">
-            Siguiente
+            @SharedLocalizer["Home_NextSlide"]
         </span>
     </button>
 </div>

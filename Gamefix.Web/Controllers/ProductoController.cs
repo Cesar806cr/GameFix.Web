@@ -16,8 +16,10 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(bool modoCliente = false)
         {
+            ViewData["EsCliente"] = modoCliente;
+
             if (TempData.ContainsKey("Mensaje"))
             {
                 ViewBag.NotificationMessage = TempData["Mensaje"];
@@ -47,8 +49,9 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id, bool modoCliente = false)
         {
+            ViewData["EsCliente"] = modoCliente;
             var producto = await _serviceProducto.FindByIdAsync(id);
 
             if (producto == null)

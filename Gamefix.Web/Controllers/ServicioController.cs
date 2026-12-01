@@ -15,8 +15,10 @@ public class ServicioController : Controller
         _serviceServicio = serviceServicio;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(bool modoCliente = false)
     {
+        ViewData["EsCliente"] = modoCliente;
+
         if (TempData.ContainsKey("Mensaje"))
         {
             ViewBag.NotificationMessage = TempData["Mensaje"];
@@ -37,8 +39,9 @@ public class ServicioController : Controller
         return View(servicios.ToPagedList(page ?? 1, 5));
     }
 
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, bool modoCliente = false)
     {
+        ViewData["EsCliente"] = modoCliente;
         var servicio = await _serviceServicio.FindByIdAsync(id);
         return servicio == null ? NotFound() : View(servicio);
     }

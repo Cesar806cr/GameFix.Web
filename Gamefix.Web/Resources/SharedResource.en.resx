@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageSelector_Label" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageSelector_Spanish" xml:space="preserve"><value>Spanish</value></data>
+  <data name="LanguageSelector_English" xml:space="preserve"><value>English</value></data>
+  <data name="Accessibility_ShowNavigation" xml:space="preserve"><value>Show navigation</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Common_BackToList" xml:space="preserve"><value>Back to list</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Common_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Common_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Common_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Common_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Common_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Common_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Common_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Common_Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Common_Opening" xml:space="preserve"><value>Opening</value></data>
+  <data name="Common_Closing" xml:space="preserve"><value>Closing</value></data>
+  <data name="Common_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Common_Service" xml:space="preserve"><value>Service</value></data>
+  <data name="Common_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Common_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Common_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Common_Subtotal" xml:space="preserve"><value>Subtotal</value></data>
+  <data name="Common_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Common_Invoice" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Common_Reservations" xml:space="preserve"><value>Reservations</value></data>
+  <data name="Common_Employees" xml:space="preserve"><value>Managers</value></data>
+  <data name="Common_Store" xml:space="preserve"><value>Branch</value></data>
+  <data name="Common_StoreActive" xml:space="preserve"><value>Branch active</value></data>
+  <data name="Common_Information" xml:space="preserve"><value>General information</value></data>
+  <data name="Common_SaveImage" xml:space="preserve"><value>Image</value></data>
+  <data name="Common_StoreDetails" xml:space="preserve"><value>Commercial details</value></data>
+  <data name="Common_Inventory" xml:space="preserve"><value>Inventory</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Technical details</value></data>
+  <data name="Common_DiagnosisWarranty" xml:space="preserve"><value>Diagnosis and warranty</value></data>
+  <data name="Common_Created" xml:space="preserve"><value>Create</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common_History" xml:space="preserve"><value>History</value></data>
+  <data name="Common_Records" xml:space="preserve"><value>Records</value></data>
+  <data name="Common_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Common_Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Common_Billing" xml:space="preserve"><value>Billing</value></data>
+  <data name="Common_Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Common_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Common_Tax" xml:space="preserve"><value>Tax</value></data>
+  <data name="Common_Detail" xml:space="preserve"><value>Details</value></data>
+  <data name="Common_StoreLocation" xml:space="preserve"><value>Location and contact</value></data>
+  <data name="Common_AppointmentDetails" xml:space="preserve"><value>Appointment details</value></data>
+  <data name="Common_ConsoleQuestions" xml:space="preserve"><value>Console questions</value></data>
+  <data name="Common_ConsoleType" xml:space="preserve"><value>Console type</value></data>
+  <data name="Common_ReportedProblem" xml:space="preserve"><value>Reported problem</value></data>
+  <data name="Common_AdditionalNotes" xml:space="preserve"><value>Additional notes</value></data>
+  <data name="Common_Optional" xml:space="preserve"><value>optional</value></data>
+  <data name="Common_StartTime" xml:space="preserve"><value>Start time</value></data>
+  <data name="Common_Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Common_EstimatedDuration" xml:space="preserve"><value>Estimated duration</value></data>
+  <data name="Common_CompatibleConsoles" xml:space="preserve"><value>Compatible consoles</value></data>
+  <data name="Common_Difficulty" xml:space="preserve"><value>Difficulty level</value></data>
+  <data name="Common_RequiresDiagnosis" xml:space="preserve"><value>Requires diagnosis</value></data>
+  <data name="Common_Warranty" xml:space="preserve"><value>Warranty</value></data>
+  <data name="Common_Existence" xml:space="preserve"><value>Stock</value></data>
+  <data name="Common_MinimumExistence" xml:space="preserve"><value>Minimum stock</value></data>
+  <data name="Common_Brand" xml:space="preserve"><value>Brand</value></data>
+  <data name="Common_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Common_Compatibility" xml:space="preserve"><value>Compatibility</value></data>
+  <data name="Common_DateRange" xml:space="preserve"><value>Dates</value></data>
+  <data name="Common_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Common_End" xml:space="preserve"><value>End</value></data>
+  <data name="Common_RegistrationDate" xml:space="preserve"><value>Registration date</value></data>
+  <data name="Common_InvoiceDetail" xml:space="preserve"><value>Invoice details</value></data>
+  <data name="Common_CustomerEmail" xml:space="preserve"><value>Customer email</value></data>
+  <data name="Common_InvoiceState" xml:space="preserve"><value>Status</value></data>
+  <data name="Common_InvoiceNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="Common_InvoiceDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Common_InvoiceCustomer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Common_InvoiceTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="Common_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Calendar_Title" xml:space="preserve"><value>Hours and blocks</value></data>
+  <data name="Calendar_Blocks" xml:space="preserve"><value>Blocks</value></data>
+  <data name="Calendar_ForBranch" xml:space="preserve"><value>Calendar for {0}</value></data>
+  <data name="Calendar_NewSchedule" xml:space="preserve"><value>New schedule</value></data>
+  <data name="Calendar_NewBlock" xml:space="preserve"><value>New block</value></data>
+  <data name="Calendar_ServiceHours" xml:space="preserve"><value>Service hours</value></data>
+  <data name="Calendar_NoSchedules" xml:space="preserve"><value>No schedules registered.</value></data>
+  <data name="Calendar_NoBlocks" xml:space="preserve"><value>No blocks registered.</value></data>
+  <data name="Calendar_AllDay" xml:space="preserve"><value>All day</value></data>
+  <data name="Calendar_Monday" xml:space="preserve"><value>Monday</value></data>
+  <data name="Calendar_Tuesday" xml:space="preserve"><value>Tuesday</value></data>
+  <data name="Calendar_Wednesday" xml:space="preserve"><value>Wednesday</value></data>
+  <data name="Calendar_Thursday" xml:space="preserve"><value>Thursday</value></data>
+  <data name="Calendar_Friday" xml:space="preserve"><value>Friday</value></data>
+  <data name="Calendar_Saturday" xml:space="preserve"><value>Saturday</value></data>
+  <data name="Calendar_CreateBlock" xml:space="preserve"><value>Create block</value></data>
+  <data name="Calendar_BlockDescription" xml:space="preserve"><value>Block a date or service time range.</value></data>
+  <data name="Calendar_BlockData" xml:space="preserve"><value>Block details</value></data>
+  <data name="Calendar_BlockDetail" xml:space="preserve"><value>Schedule block</value></data>
+  <data name="Calendar_StartDate" xml:space="preserve"><value>Start date</value></data>
+  <data name="Calendar_EndDate" xml:space="preserve"><value>End date</value></data>
+  <data name="Calendar_StartTimeOptional" xml:space="preserve"><value>Start time (optional)</value></data>
+  <data name="Calendar_EndTimeOptional" xml:space="preserve"><value>End time (optional)</value></data>
+  <data name="Calendar_BlockAllDayHelp" xml:space="preserve"><value>Leave both times empty to block the entire day.</value></data>
+  <data name="Calendar_CreateSchedule" xml:space="preserve"><value>Create schedule</value></data>
+  <data name="Calendar_ScheduleDescription" xml:space="preserve"><value>Configure a branch's weekly schedule.</value></data>
+  <data name="Calendar_ServiceHoursTitle" xml:space="preserve"><value>Business hours</value></data>
+  <data name="Invoice_History" xml:space="preserve"><value>Invoice history</value></data>
+  <data name="Invoice_DetailTitle" xml:space="preserve"><value>Invoice details</value></data>
+  <data name="Invoice_Receipt" xml:space="preserve"><value>Invoice receipt</value></data>
+  <data name="Invoice_Identification" xml:space="preserve"><value>Identification</value></data>
+  <data name="Invoice_TotalPay" xml:space="preserve"><value>Total due</value></data>
+  <data name="Invoice_Create" xml:space="preserve"><value>Register invoice</value></data>
+  <data name="Invoice_EditProforma" xml:space="preserve"><value>Edit pro forma</value></data>
+  <data name="Invoice_EditProformaDescription" xml:space="preserve"><value>Adjust the pro forma services and products before invoicing.</value></data>
+  <data name="Invoice_SaveProformaChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Invoice_ConvertProforma" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Invoice_AllCustomers" xml:space="preserve"><value>All customers</value></data>
+  <data name="Invoice_ReceiptDescription" xml:space="preserve"><value>Receipt for the manager's branch.</value></data>
+  <data name="Invoice_Header" xml:space="preserve"><value>Header</value></data>
+  <data name="Invoice_Manager" xml:space="preserve"><value>Manager</value></data>
+  <data name="Invoice_SelectCustomer" xml:space="preserve"><value>Select a customer</value></data>
+  <data name="Invoice_SelectCustomerEmail" xml:space="preserve"><value>Select a customer to view their email.</value></data>
+  <data name="Invoice_AddLine" xml:space="preserve"><value>Add line</value></data>
+  <data name="Invoice_ServiceAndProduct" xml:space="preserve"><value>Service and additional product</value></data>
+  <data name="Invoice_TaxRate" xml:space="preserve"><value>Tax (13%)</value></data>
+  <data name="Invoice_Return" xml:space="preserve"><value>Back</value></data>
+  <data name="Invoice_SelectService" xml:space="preserve"><value>Select a service</value></data>
+  <data name="Invoice_None" xml:space="preserve"><value>None</value></data>
+  <data name="Invoice_Email" xml:space="preserve"><value>Email: {0}</value></data>
+  <data name="Invoice_QuantityError" xml:space="preserve"><value>Quantity must be an integer between 1 and 9999.</value></data>
+  <data name="Invoice_SelectValidService" xml:space="preserve"><value>Select at least one service and enter a valid quantity.</value></data>
+  <data name="Invoice_Proforma" xml:space="preserve"><value>Pro forma</value></data>
+  <data name="Invoice_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Invoice_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Invoice_Voided" xml:space="preserve"><value>Voided</value></data>
+  <data name="Product_CatalogTitle" xml:space="preserve"><value>Product catalog</value></data>
+  <data name="Product_MaintenanceTitle" xml:space="preserve"><value>Product management</value></data>
+  <data name="Product_DetailTitle" xml:space="preserve"><value>Product details</value></data>
+  <data name="Product_CreateTitle" xml:space="preserve"><value>Create product</value></data>
+  <data name="Product_EditTitle" xml:space="preserve"><value>Edit product</value></data>
+  <data name="Product_AddDescription" xml:space="preserve"><value>Add an item to inventory.</value></data>
+  <data name="Product_EditDescription" xml:space="preserve"><value>Update the item information.</value></data>
+  <data name="Product_ImagePending" xml:space="preserve"><value>Image pending</value></data>
+  <data name="Product_ImageLabel" xml:space="preserve"><value>Product image</value></data>
+  <data name="Product_ImageFormats" xml:space="preserve"><value>Allowed formats: JPG, PNG, or WEBP. Maximum 5 MB.</value></data>
+  <data name="Product_KeepImageHelp" xml:space="preserve"><value>Leave empty to keep the current image. Maximum 5 MB.</value></data>
+  <data name="Product_SelectCategory" xml:space="preserve"><value>Select a category</value></data>
+  <data name="Product_MaintenanceList" xml:space="preserve"><value>Product list</value></data>
+  <data name="Product_AdminDescription" xml:space="preserve"><value>List of products available for viewing and management.</value></data>
+  <data name="Product_CreateAction" xml:space="preserve"><value>Create product</value></data>
+  <data name="Service_OfferedTitle" xml:space="preserve"><value>Available technical services</value></data>
+  <data name="Service_MaintenanceTitle" xml:space="preserve"><value>Service management</value></data>
+  <data name="Service_DetailTitle" xml:space="preserve"><value>Service details</value></data>
+  <data name="Service_CreateTitle" xml:space="preserve"><value>Create service</value></data>
+  <data name="Service_EditTitle" xml:space="preserve"><value>Edit service</value></data>
+  <data name="Service_CreateDescription" xml:space="preserve"><value>Define a new technical service.</value></data>
+  <data name="Service_EditDescription" xml:space="preserve"><value>Update the service information.</value></data>
+  <data name="Service_ImageLabel" xml:space="preserve"><value>Service image</value></data>
+  <data name="Service_ImageFormats" xml:space="preserve"><value>Allowed formats: JPG, PNG, or WEBP. Maximum 5 MB.</value></data>
+  <data name="Service_ConsoleLabel" xml:space="preserve"><value>Consoles:</value></data>
+  <data name="Service_Basic" xml:space="preserve"><value>Basic</value></data>
+  <data name="Service_Intermediate" xml:space="preserve"><value>Intermediate</value></data>
+  <data name="Service_Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Service_Technical" xml:space="preserve"><value>Technical service</value></data>
+  <data name="Service_DurationMinutes" xml:space="preserve"><value>Duration in minutes</value></data>
+  <data name="Service_AdminDescription" xml:space="preserve"><value>List of technical services available for viewing and management.</value></data>
+  <data name="Service_CreateAction" xml:space="preserve"><value>Create service</value></data>
+  <data name="Service_DurationValidation" xml:space="preserve"><value>Enter a multiple of 60.</value></data>
+  <data name="Service_DurationHelp" xml:space="preserve"><value>Duration must be a multiple of 60 minutes.</value></data>
+  <data name="Service_ConsoleCompatible" xml:space="preserve"><value>Compatible consoles</value></data>
+  <data name="Service_Diagnosis" xml:space="preserve"><value>Requires diagnosis</value></data>
+  <data name="Service_Hours" xml:space="preserve"><value>{0} hours</value></data>
+  <data name="Service_Hour" xml:space="preserve"><value>{0} hour</value></data>
+  <data name="Service_Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Service_Days" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Service_Day" xml:space="preserve"><value>{0} day</value></data>
+  <data name="Branch_ListTitle" xml:space="preserve"><value>Branch management</value></data>
+  <data name="Branch_CreateTitle" xml:space="preserve"><value>Create branch</value></data>
+  <data name="Branch_EditTitle" xml:space="preserve"><value>Edit branch</value></data>
+  <data name="Branch_DetailTitle" xml:space="preserve"><value>Branch details</value></data>
+  <data name="Branch_ListDescription" xml:space="preserve"><value>List of branches available for viewing and management.</value></data>
+  <data name="Branch_CreateDescription" xml:space="preserve"><value>Register a new GameFix location.</value></data>
+  <data name="Branch_EditDescription" xml:space="preserve"><value>Update the location information and its managers.</value></data>
+  <data name="Branch_CreateAction" xml:space="preserve"><value>Create branch</value></data>
+  <data name="Branch_Active" xml:space="preserve"><value>Branch active</value></data>
+  <data name="Branch_MultipleManagersHelp" xml:space="preserve"><value>You can select multiple managers without an assigned branch.</value></data>
+  <data name="Branch_NoManagers" xml:space="preserve"><value>No managers available</value></data>
+  <data name="Branch_AllManagersAssigned" xml:space="preserve"><value>All active managers are already assigned to a branch.</value></data>
+  <data name="Branch_SelectSeveralHelp" xml:space="preserve"><value>Hold the Ctrl key to select multiple items.</value></data>
+  <data name="Branch_NoOtherManagers" xml:space="preserve"><value>No other managers are available to assign.</value></data>
+  <data name="Branch_NoManagersAssigned" xml:space="preserve"><value>No managers</value></data>
+  <data name="Branch_SaveSuccess" xml:space="preserve"><value>Branch created successfully.</value></data>
+  <data name="Reservation_HistoryTitle" xml:space="preserve"><value>Reservation history</value></data>
+  <data name="Reservation_RegisterTitle" xml:space="preserve"><value>Register reservation</value></data>
+  <data name="Reservation_DetailTitle" xml:space="preserve"><value>Reservation details</value></data>
+  <data name="Reservation_Description" xml:space="preserve"><value>Create the appointment and its pro forma invoice.</value></data>
+  <data name="Reservation_InitialStatus" xml:space="preserve"><value>Initial status: Pending</value></data>
+  <data name="Reservation_ConsultingAvailability" xml:space="preserve"><value>Checking availability...</value></data>
+  <data name="Reservation_NoAvailability" xml:space="preserve"><value>No times are available for this date and service.</value></data>
+  <data name="Reservation_InvoiceDate" xml:space="preserve"><value>Registration date</value></data>
+  <data name="Reservation_ConsoleInfo" xml:space="preserve"><value>Console information</value></data>
+  <data name="Reservation_DriveNoiseQuestion" xml:space="preserve"><value>Does the disc drive make any unusual noise when inserting a disc?</value></data>
+  <data name="Reservation_NoNotes" xml:space="preserve"><value>No notes</value></data>
+  <data name="Reservation_ConsolePowerQuestion" xml:space="preserve"><value>Does it turn on properly?</value></data>
+  <data name="Reservation_PreviouslyRepairedQuestion" xml:space="preserve"><value>Has it been repaired before?</value></data>
+  <data name="Reservation_DateAndTime" xml:space="preserve"><value>Date and time</value></data>
+  <data name="Reservation_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Reservation_ProformaDescription" xml:space="preserve"><value>Create the appointment and its pro forma invoice.</value></data>
+  <data name="Reservation_SelectCustomer" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Reservation_SelectService" xml:space="preserve"><value>Select a service.</value></data>
+  <data name="Reservation_SelectDate" xml:space="preserve"><value>Select a date.</value></data>
+  <data name="Reservation_SelectTime" xml:space="preserve"><value>Select a time.</value></data>
+  <data name="Reservation_PastDateError" xml:space="preserve"><value>The reservation date cannot be earlier than today.</value></data>
+  <data name="Reservation_EnterConsole" xml:space="preserve"><value>Enter the console.</value></data>
+  <data name="Reservation_ConsoleLengthError" xml:space="preserve"><value>Console must contain between 2 and 100 characters.</value></data>
+  <data name="Reservation_DescribeProblem" xml:space="preserve"><value>Describe the problem.</value></data>
+  <data name="Reservation_ProblemLengthError" xml:space="preserve"><value>Problem description must contain between 5 and 1000 characters.</value></data>
+  <data name="Reservation_ServiceInfo" xml:space="preserve"><value>Duration: {0} minutes. Fee: ₡{1}</value></data>
+  <data name="Reservation_ServiceDuration" xml:space="preserve"><value>Service duration</value></data>
+  <data name="Reservation_Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Reservation_Confirmation" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Reservation_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Reservation_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Reservation_InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="Programada" xml:space="preserve"><value>Scheduled</value></data>
+  <data name="Pendiente" xml:space="preserve"><value>Pending</value></data>
+  <data name="Confirmada" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Completada" xml:space="preserve"><value>Completed</value></data>
+  <data name="Cancelada" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="En proceso" xml:space="preserve"><value>In progress</value></data>
+  <data name="Common_LogoAlt" xml:space="preserve"><value>GameFix logo</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Error.</value></data>
+  <data name="Error_Message" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="Error_RequestId" xml:space="preserve"><value>Request ID:</value></data>
+  <data name="Error_DevelopmentMode" xml:space="preserve"><value>Development Mode</value></data>
+  <data name="Error_DevelopmentExplanation" xml:space="preserve"><value>Switching to the development environment will display more details about the error.</value></data>
+  <data name="Error_DevelopmentWarning" xml:space="preserve"><value>The development environment should not be enabled for deployed applications.</value></data>
+  <data name="Error_DevelopmentRisk" xml:space="preserve"><value>This may expose sensitive exception information to end users.</value></data>
+  <data name="Error_DevelopmentInstruction" xml:space="preserve"><value>For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app.</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Home_PrivacyTitle" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="Home_ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="Home_ErrorOperation" xml:space="preserve"><value>The operation could not be completed</value></data>
+  <data name="Home_ReturnHome" xml:space="preserve"><value>Return to home</value></data>
+  <data name="Home_PreviousSlide" xml:space="preserve"><value>Previous</value></data>
+  <data name="Home_NextSlide" xml:space="preserve"><value>Next</value></data>
+  <data name="Home_SlideIndex" xml:space="preserve"><value>Slide {0}</value></data>
+  <data name="Home_SlideProducts" xml:space="preserve"><value>Gaming products</value></data>
+  <data name="Home_SlideConsoleRepair" xml:space="preserve"><value>Console repair</value></data>
+  <data name="Home_SlideFastRepair" xml:space="preserve"><value>Fast repair</value></data>
+  <data name="Seleccione una sucursal." xml:space="preserve"><value>Select a branch.</value></data>
+  <data name="Seleccione un día de la semana." xml:space="preserve"><value>Select a day of the week.</value></data>
+  <data name="Seleccione un día de lunes a sábado" xml:space="preserve"><value>Select a day from Monday to Saturday.</value></data>
+  <data name="La hora de apertura es obligatoria." xml:space="preserve"><value>Opening time is required.</value></data>
+  <data name="La hora de cierre es obligatoria." xml:space="preserve"><value>Closing time is required.</value></data>
+  <data name="La fecha de inicio es obligatoria." xml:space="preserve"><value>Start date is required.</value></data>
+  <data name="La fecha de fin es obligatoria." xml:space="preserve"><value>End date is required.</value></data>
+  <data name="El motivo es obligatorio." xml:space="preserve"><value>Reason is required.</value></data>
+  <data name="El motivo debe tener entre 3 y 300 caracteres." xml:space="preserve"><value>Reason must contain between 3 and 300 characters.</value></data>
+  <data name="Seleccione un cliente." xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Seleccione un servicio." xml:space="preserve"><value>Select a service.</value></data>
+  <data name="Seleccione una fecha." xml:space="preserve"><value>Select a date.</value></data>
+  <data name="Seleccione una hora." xml:space="preserve"><value>Select a time.</value></data>
+  <data name="Indique la consola." xml:space="preserve"><value>Enter the console.</value></data>
+  <data name="La consola debe tener entre 2 y 100 caracteres." xml:space="preserve"><value>Console must contain between 2 and 100 characters.</value></data>
+  <data name="Describa el problema." xml:space="preserve"><value>Describe the problem.</value></data>
+  <data name="El problema debe tener entre 5 y 1000 caracteres." xml:space="preserve"><value>Problem description must contain between 5 and 1000 characters.</value></data>
+  <data name="Las observaciones no pueden superar 1000 caracteres." xml:space="preserve"><value>Notes cannot exceed 1000 characters.</value></data>
+  <data name="Seleccione un estado." xml:space="preserve"><value>Select a status.</value></data>
+  <data name="Seleccione un estado válido." xml:space="preserve"><value>Select a valid status.</value></data>
+  <data name="La cantidad debe ser un número entero entre 1 y 9999." xml:space="preserve"><value>Quantity must be an integer between 1 and 9999.</value></data>
+  <data name="Selecione una categoria" xml:space="preserve"><value>Select a category.</value></data>
+  <data name="El nombre es obligatorio." xml:space="preserve"><value>Name is required.</value></data>
+  <data name="El nombre debe tener entre 4 y 100 caracteres." xml:space="preserve"><value>Name must contain between 4 and 100 characters.</value></data>
+  <data name="La descripción no puede superar los 500 caracteres." xml:space="preserve"><value>Description cannot exceed 500 characters.</value></data>
+  <data name="Coloque una marca" xml:space="preserve"><value>Enter a brand.</value></data>
+  <data name="El nombre de la marca no puede superar los 100 caracteres." xml:space="preserve"><value>Brand name cannot exceed 100 characters.</value></data>
+  <data name="La compatibilidad no puede superar los 200 caracteres." xml:space="preserve"><value>Compatibility cannot exceed 200 characters.</value></data>
+  <data name="Coloque una consola compatible" xml:space="preserve"><value>Enter a compatible console.</value></data>
+  <data name="El precio debe estar entre 0 y 999,999,999." xml:space="preserve"><value>Price must be between 0 and 999,999,999.</value></data>
+  <data name="El precio es requerido" xml:space="preserve"><value>Price is required.</value></data>
+  <data name="La existencia no puede ser negativa." xml:space="preserve"><value>Stock cannot be negative.</value></data>
+  <data name="La existencia es requerida" xml:space="preserve"><value>Stock is required.</value></data>
+  <data name="El valor no puede ser negativo." xml:space="preserve"><value>Value cannot be negative.</value></data>
+  <data name="La existencia mínima es requereida" xml:space="preserve"><value>Minimum stock is required.</value></data>
+  <data name="La duración del servicio tiene que estar entre 1 y 1440 minutos." xml:space="preserve"><value>Service duration must be between 1 and 1440 minutes.</value></data>
+  <data name="La duración del servicio es requerida" xml:space="preserve"><value>Service duration is required.</value></data>
+  <data name="Escriba el nombre de una consola compatible" xml:space="preserve"><value>Enter the name of a compatible console.</value></data>
+  <data name="La consola compatible no puede superar los 150 caracteres." xml:space="preserve"><value>Compatible console cannot exceed 150 characters.</value></data>
+  <data name="El nivel de dificultad es obligatorio." xml:space="preserve"><value>Difficulty level is required.</value></data>
+  <data name="El valor debe estar entre 0 y 3650." xml:space="preserve"><value>Value must be between 0 and 3650.</value></data>
+  <data name="La garantía en días es requerida" xml:space="preserve"><value>Warranty in days is required.</value></data>
+  <data name="La descripción no puede exceder 500 caracteres." xml:space="preserve"><value>Description cannot exceed 500 characters.</value></data>
+  <data name="El teléfono es obligatorio." xml:space="preserve"><value>Phone number is required.</value></data>
+  <data name="El teléfono no puede exceder 25 caracteres." xml:space="preserve"><value>Phone number cannot exceed 25 characters.</value></data>
+  <data name="La dirección exacta es obligatoria." xml:space="preserve"><value>Exact address is required.</value></data>
+  <data name="La dirección exacta no puede exceder 300 caracteres." xml:space="preserve"><value>Exact address cannot exceed 300 characters.</value></data>
+  <data name="El correo electrónico es obligatorio." xml:space="preserve"><value>Email is required.</value></data>
+  <data name="Ingrese un correo electrónico válido." xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="El correo electrónico no puede exceder 150 caracteres." xml:space="preserve"><value>Email cannot exceed 150 characters.</value></data>
+  <data name="El encargado es obligatorio, seleccione al menos un encargado." xml:space="preserve"><value>Manager is required; select at least one manager.</value></data>
+  <data name="El nombre debe tener entre 3 y 100 caracteres." xml:space="preserve"><value>Name must contain between 3 and 100 characters.</value></data>
+  <data name="El nombre debe tener entre 3 y 120 caracteres." xml:space="preserve"><value>Name must contain between 3 and 120 characters.</value></data>
+  <data name="Navigation_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Navigation_Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Navigation_Services" xml:space="preserve"><value>Technical services</value></data>
+  <data name="Navigation_Maintenance" xml:space="preserve"><value>Maintenance</value></data>
+  <data name="Navigation_Branches" xml:space="preserve"><value>Branches</value></data>
+  <data name="Navigation_Schedule" xml:space="preserve"><value>Hours and blocks</value></data>
+  <data name="Navigation_Processes" xml:space="preserve"><value>Processes</value></data>
+  <data name="Navigation_Billing" xml:space="preserve"><value>Billing</value></data>
+  <data name="Navigation_Reservations" xml:space="preserve"><value>Reservations</value></data>
+  <data name="Navigation_ClientReservations" xml:space="preserve"><value>My reservations</value></data>
+  <data name="Navigation_Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Navigation_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Reservation_ClientPortalTitle" xml:space="preserve"><value>Customer portal</value></data>
+  <data name="Reservation_ClientWelcome" xml:space="preserve"><value>Hello, {0}</value></data>
+  <data name="Reservation_NoReservations" xml:space="preserve"><value>You have no reservations yet.</value></data>
+  <data name="Reservation_SelectBranch" xml:space="preserve"><value>Select a branch.</value></data>
+  <data name="Notification_Title" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Notification_Empty" xml:space="preserve"><value>You have no appointment reminders.</value></data>
+  <data name="Notification_AppointmentReminder" xml:space="preserve"><value>Reminder for your upcoming appointment.</value></data>
+  <data name="Notification_ReservationDetails" xml:space="preserve"><value>Reservation {0}: {1}, branch {2}, service {3}.</value></data>
+  <data name="Notification_PublishedAt" xml:space="preserve"><value>Available since</value></data>
+  <data name="Common_ViewAppointmentDetails" xml:space="preserve"><value>View appointment details</value></data>
+  <data name="Reservation_ConfirmAppointment" xml:space="preserve"><value>Confirm appointment</value></data>
+  <data name="Reservation_ConfirmationRecorded" xml:space="preserve"><value>Your appointment confirmation has been recorded.</value></data>
+  <data name="Reservation_ConfirmationError" xml:space="preserve"><value>This appointment cannot be confirmed. Only pending appointments with a published reminder can be confirmed.</value></data>
+</root>

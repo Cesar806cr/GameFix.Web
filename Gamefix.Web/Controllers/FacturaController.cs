@@ -85,6 +85,58 @@ public class FacturaController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
+    public async Task<IActionResult> EditarProforma(int id)
+    {
+        var proforma = await _serviceFactura.FindByIdAsync(
+            id,
+            SucursalEncargadoId);
+        if (proforma is null || !proforma.EsProforma)
+            return NotFound();
+
+        var formulario = await _serviceFactura.GetFormularioAsync(
+            SucursalEncargadoId,
+            UsuarioEncargadoId,
+            id);
+        ViewData["EsEdicionProforma"] = true;
+        return View("Create", formulario);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditarProforma(
+        FacturaFormularioDTO formulario)
+    {
+        var facturaId = formulario.Factura.FacturaId;
+        if (!facturaId.HasValue)
+            return NotFound();
+
+        var proforma = await _serviceFactura.FindByIdAsync(
+            facturaId.Value,
+            SucursalEncargadoId);
+        if (proforma is null || !proforma.EsProforma)
+            return NotFound();
+
+        if (!ModelState.IsValid)
+            return await VolverAEditarProformaAsync(formulario, facturaId.Value);
+
+        var resultado = await _serviceFactura.UpdateProformaAsync(
+            formulario.Factura,
+            SucursalEncargadoId,
+            UsuarioEncargadoId);
+        if (!resultado.Exito)
+        {
+            ModelState.AddModelError(string.Empty, resultado.Mensaje);
+            return await VolverAEditarProformaAsync(formulario, facturaId.Value);
+        }
+
+        TempData["Mensaje"] = SweetAlertHelper.Mensaje(
+            "Proforma actualizada",
+            resultado.Mensaje,
+            SweetAlertMessageType.success);
+        return RedirectToAction(nameof(Details), new { id = facturaId.Value });
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ConvertirProforma(int id)
@@ -96,6 +148,19 @@ public class FacturaController : Controller
             resultado.Mensaje,
             resultado.Exito ? SweetAlertMessageType.success : SweetAlertMessageType.error);
         return RedirectToAction(nameof(Details), new { id });
+    }
+
+    private async Task<IActionResult> VolverAEditarProformaAsync(
+        FacturaFormularioDTO formulario,
+        int facturaId)
+    {
+        var datos = await _serviceFactura.GetFormularioAsync(
+            SucursalEncargadoId,
+            UsuarioEncargadoId,
+            facturaId);
+        datos.Factura = formulario.Factura;
+        ViewData["EsEdicionProforma"] = true;
+        return View("Create", datos);
     }
 
     [HttpPost]

@@ -1,10 +1,10 @@
 @model IEnumerable<Gamefix.Application.DTOs.ServicioDTO>
 
 @{
-    ViewData["Title"] = "Servicios técnicos";
+    ViewData["Title"] = SharedLocalizer["Navigation_Services"];
 }
 
-<h1 class="mb-4">Servicios técnicos ofrecidos</h1>
+<h1 class="mb-4">@SharedLocalizer["Service_OfferedTitle"]</h1>
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 servicios-catalogo">
     @foreach (var item in Model)
@@ -21,20 +21,21 @@
                 {
                     <div class="product-image product-image-placeholder">
                         <i class="bi bi-tools fs-1"></i>
-                        <span>Servicio técnico</span>
+                        <span>@SharedLocalizer["Service_Technical"]</span>
                     </div>
                 }
                 <div class="card-body">
                     <h5 class="card-title">@item.Nombre</h5>
                     <p class="card-text">@item.Descripcion</p>
-                    <p class="card-text mb-1"><strong>Consolas:</strong> @item.ConsolaCompatible</p>
+                    <p class="card-text mb-1"><strong>@SharedLocalizer["Service_ConsoleLabel"]</strong> @item.ConsolaCompatible</p>
                     <p class="card-text fw-bold text-end">₡@item.Precio.ToString("#,##0")</p>
                 </div>
                 <div class="card-footer bg-transparent border-0">
                     <a class="btn btn-primary"
                        asp-action="Details"
-                       asp-route-id="@item.ServicioId">
-                        Detalle
+                       asp-route-id="@item.ServicioId"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
+                        @SharedLocalizer["Common_Details"]
                     </a>
                 </div>
             </div>

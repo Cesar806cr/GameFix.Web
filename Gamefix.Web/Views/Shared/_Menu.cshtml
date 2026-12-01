@@ -1,12 +1,17 @@
-﻿<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+﻿@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var currentUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
     <div class="container-fluid">
 
         <a class="navbar-brand d-flex align-items-center"
            asp-controller="Home"
-           asp-action="Index">
+           asp-action="Index"
+           asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
 
             <img src="~/images/logo.png"
-                 alt="Logo de Gamefix"
+                 alt="@SharedLocalizer["Common_LogoAlt"]"
                  width="70"
                  height="38"
                  class="me-2" />
@@ -20,7 +25,7 @@
                 data-bs-target="#navbarGamefix"
                 aria-controls="navbarGamefix"
                 aria-expanded="false"
-                aria-label="Mostrar navegación">
+                aria-label="@SharedLocalizer["Accessibility_ShowNavigation"]">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -30,31 +35,55 @@
                 <li class="nav-item">
                     <a class="nav-link"
                        asp-controller="Home"
-                       asp-action="Index">
+                       asp-action="Index"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
                         <i class="bi bi-house"></i>
-                        Inicio
+                        @SharedLocalizer["Navigation_Home"]
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a class="nav-link"
                        asp-controller="Producto"
-                       asp-action="Index">
+                       asp-action="Index"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
                         <i class="bi bi-box-seam"></i>
-                        Productos
+                        @SharedLocalizer["Navigation_Products"]
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a class="nav-link"
                        asp-controller="Servicio"
-                       asp-action="Index">
+                       asp-action="Index"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
                         <i class="bi bi-tools"></i>
-                        Servicios técnicos
+                        @SharedLocalizer["Navigation_Services"]
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Reserva"
+                       asp-action="MisReservas">
+                        <i class="bi bi-calendar-check"></i>
+                        @SharedLocalizer["Navigation_ClientReservations"]
+                    </a>
+                </li>
 
+                @if (ViewData["EsCliente"] is true)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Reserva"
+                           asp-action="CrearReservaCliente">
+                            <i class="bi bi-calendar-plus"></i>
+                            @SharedLocalizer["Reservation_RegisterTitle"]
+                        </a>
+                    </li>
+                }
+                else
+                {
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle"
                        href="#"
@@ -62,7 +91,7 @@
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
                         <i class="bi bi-tools"></i>
-                        Mantenimiento
+                        @SharedLocalizer["Navigation_Maintenance"]
                     </a>
 
                     <ul class="dropdown-menu">
@@ -71,7 +100,7 @@
                                asp-controller="Producto"
                                asp-action="IndexAdmin">
                                 <i class="bi bi-box-seam"></i>
-                                Productos
+                                @SharedLocalizer["Navigation_Products"]
                             </a>
                         </li>
                         <li>
@@ -79,7 +108,7 @@
                                asp-controller="Servicio"
                                asp-action="IndexAdmin">
                                 <i class="bi bi-tools"></i>
-                                Servicios técnicos
+                                @SharedLocalizer["Navigation_Services"]
                             </a>
                         </li>
                         <li>
@@ -87,7 +116,7 @@
                                asp-controller="Sucursal"
                                asp-action="Index">
                                 <i class="bi bi-shop"></i>
-                                Sucursales
+                                @SharedLocalizer["Navigation_Branches"]
                             </a>
                         </li>
                         <li>
@@ -95,12 +124,11 @@
                                asp-controller="Agenda"
                                asp-action="Index">
                                 <i class="bi bi-calendar-week"></i>
-                                Horarios y bloqueos
+                                @SharedLocalizer["Navigation_Schedule"]
                             </a>
                         </li>
                     </ul>
                 </li>
-
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle"
                        href="#"
@@ -108,7 +136,7 @@
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
                         <i class="bi bi-gear-fill"></i>
-                        Procesos
+                        @SharedLocalizer["Navigation_Processes"]
                     </a>
 
                     <ul class="dropdown-menu">
@@ -117,7 +145,7 @@
                                asp-controller="Factura"
                                asp-action="Index">
                                 <i class="bi bi-receipt"></i>
-                                Facturación
+                                @SharedLocalizer["Navigation_Billing"]
                             </a>
                         </li>
                         <li>
@@ -125,22 +153,54 @@
                                asp-controller="Reserva"
                                asp-action="Index">
                                 <i class="bi bi-calendar-check"></i>
-                                Reservas
+                                @SharedLocalizer["Navigation_Reservations"]
                             </a>
                         </li>
                     </ul>
                 </li>
+                }
 
                 <li class="nav-item">
                     <a class="nav-link"
                        asp-controller="Home"
-                       asp-action="Privacy">
+                       asp-action="Privacy"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
                         <i class="bi bi-shield-lock"></i>
-                        Privacidad
+                        @SharedLocalizer["Navigation_Privacy"]
                     </a>
                 </li>
 
             </ul>
+
+            @* Paso 6: enviar la cultura elegida y volver a la página actual. *@
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label="@SharedLocalizer["LanguageSelector_Label"]">
+                    <i class="bi bi-translate"></i>
+                    <span class="text-uppercase">@currentCulture.Substring(0, 2)</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <form asp-controller="Cultura" asp-action="Cambiar" method="post">
+                            <input type="hidden" name="returnUrl" value="@currentUrl" />
+                            <button type="submit" name="culture" value="es-CR" class="dropdown-item @(currentCulture.StartsWith("es", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                                @SharedLocalizer["LanguageSelector_Spanish"]
+                            </button>
+                        </form>
+                    </li>
+                    <li>
+                        <form asp-controller="Cultura" asp-action="Cambiar" method="post">
+                            <input type="hidden" name="returnUrl" value="@currentUrl" />
+                            <button type="submit" name="culture" value="en-US" class="dropdown-item @(currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                                @SharedLocalizer["LanguageSelector_English"]
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 </nav>

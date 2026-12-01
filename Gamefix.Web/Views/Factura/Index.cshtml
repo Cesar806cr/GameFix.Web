@@ -3,22 +3,22 @@
 @using X.PagedList.Mvc.Core
 
 @{
-    ViewData["Title"] = "Facturación";
+    ViewData["Title"] = SharedLocalizer["Invoice_History"];
 }
 
 <div class="d-flex justify-content-between align-items-center">
-    <h1>Historial de facturación</h1>
+    <h1>@SharedLocalizer["Invoice_History"]</h1>
     <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-receipt"></i> Registrar factura
+        <i class="bi bi-receipt"></i> @SharedLocalizer["Invoice_Create"]
     </a>
 </div>
 
 <form asp-action="Index" method="get" class="card card-body mt-3">
     <div class="row g-3 align-items-end">
         <div class="col-md-5">
-            <label class="form-label">Cliente</label>
+            <label class="form-label">@SharedLocalizer["Common_Customer"]</label>
             <select name="clienteId" class="form-select">
-                <option value="">Todos los clientes</option>
+                <option value="">@SharedLocalizer["Invoice_AllCustomers"]</option>
                 @foreach (var cliente in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Clientes)
                 {
                     <option value="@cliente.UsuarioId" selected="@(cliente.UsuarioId == (int?)ViewBag.ClienteId)">
@@ -28,12 +28,12 @@
             </select>
         </div>
         <div class="col-md-4">
-            <label class="form-label">Fecha</label>
+            <label class="form-label">@SharedLocalizer["Common_Date"]</label>
             <input type="date" name="fecha" value="@ViewBag.Fecha" class="form-control" />
         </div>
         <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-outline-info flex-fill">Filtrar</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+            <button type="submit" class="btn btn-outline-info flex-fill">@SharedLocalizer["Common_Filter"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">@SharedLocalizer["Common_Clear"]</a>
         </div>
     </div>
 </form>
@@ -41,11 +41,11 @@
 <table class="table table-hover align-middle mt-4">
     <thead>
         <tr>
-            <th>Número</th>
-            <th>Fecha</th>
-            <th>Cliente</th>
-            <th>Estado</th>
-            <th>Total</th>
+            <th>@SharedLocalizer["Common_Number"]</th>
+            <th>@SharedLocalizer["Common_Date"]</th>
+            <th>@SharedLocalizer["Common_Customer"]</th>
+            <th>@SharedLocalizer["Common_Status"]</th>
+            <th>@SharedLocalizer["Common_Total"]</th>
             <th></th>
         </tr>
     </thead>
@@ -54,7 +54,7 @@
         {
             <tr>
                 <td>@item.NumeroFactura</td>
-                <td>@item.FechaEmision.ToString("dd-MM-yyyy")</td>
+                <td>@item.FechaEmision.ToString("MM/dd/yyyy")</td>
                 <td>@item.ClienteNombre</td>
                 <td>
                     @{
@@ -68,16 +68,37 @@
                     }
                     <span class="badge reservation-status"
                           style="background-color:@estadoColor">
-                        @item.EstadoFactura
+                        @(item.EstadoFactura switch
+                        {
+                            "Proforma" => SharedLocalizer["Invoice_Proforma"].Value,
+                            "Pendiente" => SharedLocalizer["Invoice_Pending"].Value,
+                            "Pagada" => SharedLocalizer["Invoice_Paid"].Value,
+                            "Anulada" => SharedLocalizer["Invoice_Voided"].Value,
+                            _ => item.EstadoFactura
+                        })
                     </span>
                 </td>
                 <td>₡@item.Total.ToString("#,##0")</td>
                 <td>
-                    <a asp-action="Details"
-                       asp-route-id="@item.FacturaId"
-                       class="btn btn-info btn-sm">
-                        Detalle
-                    </a>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Details"
+                           asp-route-id="@item.FacturaId"
+                           class="btn btn-info btn-sm">
+                            @SharedLocalizer["Common_Details"]
+                        </a>
+                        @if (item.EsProforma)
+                        {
+                            <form asp-action="ConvertirProforma"
+                                  method="post"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.FacturaId" />
+                                <button type="submit" class="btn btn-maintenance-back btn-sm">
+                                    @SharedLocalizer["Invoice_ConvertProforma"]
+                                </button>
+                            </form>
+                        }
+                    </div>
                 </td>
             </tr>
         }

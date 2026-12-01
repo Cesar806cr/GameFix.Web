@@ -1,37 +1,37 @@
 @model Gamefix.Application.DTOs.SucursalDTO
 @{
-    ViewData["Title"] = "Editar sucursal";
+    ViewData["Title"] = SharedLocalizer["Branch_EditTitle"];
     var encargados = ViewBag.Encargados as IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO> ?? [];
 }
 <div class="maintenance-form-page">
-    <h1>Editar sucursal</h1>
-    <h4>Actualiza la información y los encargados de la sede.</h4>
+    <h1>@SharedLocalizer["Branch_EditTitle"]</h1>
+    <h4>@SharedLocalizer["Branch_EditDescription"]</h4>
     <form asp-action="Edit" asp-antiforgery="true" method="post" class="maintenance-form">
         <input asp-for="SucursalId" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <div class="maintenance-section">Información general</div>
+        <div class="maintenance-section">@SharedLocalizer["Common_Information"]</div>
         <div class="row">
-            <div class="col-md-6 form-group"><label asp-for="Nombre" class="control-label"></label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
-            <div class="col-md-6 form-group"><label asp-for="Telefono" class="control-label"></label><input asp-for="Telefono" class="form-control" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
-            <div class="col-12 form-group"><label asp-for="Descripcion" class="control-label"></label><textarea asp-for="Descripcion" class="form-control"></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
+            <div class="col-md-6 form-group"><label asp-for="Nombre" class="control-label">@SharedLocalizer["Common_Name"]</label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+            <div class="col-md-6 form-group"><label asp-for="Telefono" class="control-label">@SharedLocalizer["Common_Phone"]</label><input asp-for="Telefono" class="form-control" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
+            <div class="col-12 form-group"><label asp-for="Descripcion" class="control-label">@SharedLocalizer["Common_Description"]</label><textarea asp-for="Descripcion" class="form-control"></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
         </div>
-        <div class="maintenance-section">Ubicación y contacto</div>
+        <div class="maintenance-section">@SharedLocalizer["Common_StoreLocation"]</div>
         <div class="row">
-            <div class="col-12 form-group"><label asp-for="DireccionExacta" class="control-label"></label><input asp-for="DireccionExacta" class="form-control" /><span asp-validation-for="DireccionExacta" class="text-danger"></span></div>
-            <div class="col-md-6 form-group"><label asp-for="CorreoElectronico" class="control-label"></label><input asp-for="CorreoElectronico" class="form-control" type="email" /><span asp-validation-for="CorreoElectronico" class="text-danger"></span></div>
+            <div class="col-12 form-group"><label asp-for="DireccionExacta" class="control-label">@SharedLocalizer["Common_Address"]</label><input asp-for="DireccionExacta" class="form-control" /><span asp-validation-for="DireccionExacta" class="text-danger"></span></div>
+            <div class="col-md-6 form-group"><label asp-for="CorreoElectronico" class="control-label">@SharedLocalizer["Common_Email"]</label><input asp-for="CorreoElectronico" class="form-control" type="email" /><span asp-validation-for="CorreoElectronico" class="text-danger"></span></div>
             <div class="col-md-6 form-group">
-                <label class="control-label d-block">Sucursal activa</label>
+                <label class="control-label d-block">@SharedLocalizer["Branch_Active"]</label>
                 <div class="form-check form-check-inline">
                     <input asp-for="Activa" class="form-check-input" type="radio" value="true" id="activaSi" />
-                    <label class="form-check-label" for="activaSi">Sí</label>
+                    <label class="form-check-label" for="activaSi">@SharedLocalizer["Common_Yes"]</label>
                 </div>
                 <div class="form-check form-check-inline">
                     <input asp-for="Activa" class="form-check-input" type="radio" value="false" id="activaNo" />
-                    <label class="form-check-label" for="activaNo">No</label>
+                    <label class="form-check-label" for="activaNo">@SharedLocalizer["Common_No"]</label>
                 </div>
             </div>
             <div class="col-md-6 form-group">
-                <label asp-for="EncargadoIds" class="control-label">Encargados</label>
+                <label asp-for="EncargadoIds" class="control-label">@SharedLocalizer["Common_Employees"]</label>
                 @if (encargados.Any())
                 {
                     <select asp-for="EncargadoIds" class="form-select" multiple>
@@ -41,18 +41,18 @@
                         }
                     </select>
                     <span asp-validation-for="EncargadoIds" class="text-danger"></span>
-                    <div class="form-text">Mantén presionada la tecla Ctrl para seleccionar varios.</div>
+                    <div class="form-text">@SharedLocalizer["Branch_SelectSeveralHelp"]</div>
                 }
                 else
                 {
                     <select class="form-select" disabled>
-                        <option>No hay encargados disponibles</option>
+                        <option>@SharedLocalizer["Branch_NoManagers"]</option>
                     </select>
-                    <div class="form-text">No hay otros encargados disponibles para asignar.</div>
+                    <div class="form-text">@SharedLocalizer["Branch_NoOtherManagers"]</div>
                 }
             </div>
         </div>
-        <div class="form-actions"><a asp-action="Index" class="btn btn-maintenance-back"><i class="bi bi-arrow-left"></i> Regresar al listado</a><button type="submit" class="btn btn-primary">Guardar cambios</button></div>
+        <div class="form-actions"><a asp-action="Index" class="btn btn-maintenance-back"><i class="bi bi-arrow-left"></i> @SharedLocalizer["Common_BackToList"]</a><button type="submit" class="btn btn-primary">@SharedLocalizer["Common_SaveChanges"]</button></div>
     </form>
 </div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

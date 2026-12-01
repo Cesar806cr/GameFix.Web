@@ -1,41 +1,50 @@
 @model Gamefix.Application.DTOs.AgendaSucursalDTO
 @{
-    ViewData["Title"] = "Horarios y bloqueos";
+    ViewData["Title"] = SharedLocalizer["Calendar_Title"];
     var sucursales = ViewBag.Sucursales as IEnumerable<Gamefix.Application.DTOs.SucursalDTO> ?? [];
-    var nombresDias = new[] { "", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado" };
+    var nombresDias = new[]
+    {
+        "",
+        SharedLocalizer["Calendar_Monday"].Value,
+        SharedLocalizer["Calendar_Tuesday"].Value,
+        SharedLocalizer["Calendar_Wednesday"].Value,
+        SharedLocalizer["Calendar_Thursday"].Value,
+        SharedLocalizer["Calendar_Friday"].Value,
+        SharedLocalizer["Calendar_Saturday"].Value
+    };
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1>Horarios y bloqueos</h1>
-        <p class="text-secondary mb-0">Calendario de @Model.NombreSucursal</p>
+        <h1>@SharedLocalizer["Calendar_Title"]</h1>
+        <p class="text-secondary mb-0">@SharedLocalizer["Calendar_ForBranch", Model.NombreSucursal]</p>
     </div>
     @if (Model.SucursalId > 0) {
         <div>
-            <a asp-action="CreateHorario" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">Nuevo horario</a>
-            <a asp-action="CreateBloqueo" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">Nuevo bloqueo</a>
+            <a asp-action="CreateHorario" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">@SharedLocalizer["Calendar_NewSchedule"]</a>
+            <a asp-action="CreateBloqueo" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">@SharedLocalizer["Calendar_NewBlock"]</a>
         </div>
     }
 </div>
 <form asp-action="Index" method="get" class="mb-4">
-    <label class="form-label">Sucursal</label>
+    <label class="form-label">@SharedLocalizer["Common_Store"]</label>
     <select name="sucursalId" class="form-select agenda-sucursal-select" onchange="this.form.submit()">
         @foreach (var sucursal in sucursales) { <option value="@sucursal.SucursalId" selected="@(sucursal.SucursalId == Model.SucursalId)">@sucursal.Nombre</option> }
     </select>
 </form>
 <div class="row g-4">
     <div class="col-lg-6">
-        <div class="card"><div class="card-header">Horarios de servicio</div><div class="card-body">
-            @if (Model.Horarios.Count == 0) { <p class="text-muted">No hay horarios registrados.</p> }
-            else { <table class="table"><thead><tr><th>Día</th><th>Apertura</th><th>Cierre</th><th></th></tr></thead><tbody>
-                @foreach (var item in Model.Horarios) { <tr><td>@nombresDias[item.DiaSemana]</td><td>@item.HoraApertura.ToString("HH:mm")</td><td>@item.HoraCierre.ToString("HH:mm")</td><td><a asp-action="DetailsHorario" asp-route-id="@item.HorarioSucursalId" class="btn btn-info btn-sm">Detalle</a></td></tr> }
+        <div class="card"><div class="card-header">@SharedLocalizer["Calendar_ServiceHours"]</div><div class="card-body">
+            @if (Model.Horarios.Count == 0) { <p class="text-muted">@SharedLocalizer["Calendar_NoSchedules"]</p> }
+            else { <table class="table"><thead><tr><th>@SharedLocalizer["Common_Day"]</th><th>@SharedLocalizer["Common_Opening"]</th><th>@SharedLocalizer["Common_Closing"]</th><th></th></tr></thead><tbody>
+                @foreach (var item in Model.Horarios) { <tr><td>@nombresDias[item.DiaSemana]</td><td>@item.HoraApertura.ToString("HH:mm")</td><td>@item.HoraCierre.ToString("HH:mm")</td><td><a asp-action="DetailsHorario" asp-route-id="@item.HorarioSucursalId" class="btn btn-info btn-sm">@SharedLocalizer["Common_Details"]</a></td></tr> }
             </tbody></table> }
         </div></div>
     </div>
     <div class="col-lg-6">
-        <div class="card"><div class="card-header">Bloqueos</div><div class="card-body">
-            @if (Model.Bloqueos.Count == 0) { <p class="text-muted">No hay bloqueos registrados.</p> }
-            else { <table class="table"><thead><tr><th>Fecha</th><th>Horario</th><th></th></tr></thead><tbody>
-                @foreach (var item in Model.Bloqueos) { <tr><td>@item.FechaInicio.ToString("dd/MM/yyyy") - @item.FechaFin.ToString("dd/MM/yyyy")</td><td>@(item.HoraInicio is null ? "Todo el día" : $"{item.HoraInicio:HH:mm} - {item.HoraFin:HH:mm}")</td><td><a asp-action="DetailsBloqueo" asp-route-id="@item.BloqueoHorarioId" class="btn btn-info btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="@item.Motivo">Detalle</a></td></tr> }
+        <div class="card"><div class="card-header">@SharedLocalizer["Calendar_Blocks"]</div><div class="card-body">
+            @if (Model.Bloqueos.Count == 0) { <p class="text-muted">@SharedLocalizer["Calendar_NoBlocks"]</p> }
+            else { <table class="table"><thead><tr><th>@SharedLocalizer["Common_Date"]</th><th>@SharedLocalizer["Common_Schedule"]</th><th></th></tr></thead><tbody>
+                @foreach (var item in Model.Bloqueos) { <tr><td>@item.FechaInicio.ToString("dd/MM/yyyy") - @item.FechaFin.ToString("dd/MM/yyyy")</td><td>@(item.HoraInicio is null ? SharedLocalizer["Calendar_AllDay"].Value : $"{item.HoraInicio:HH:mm} - {item.HoraFin:HH:mm}")</td><td><a asp-action="DetailsBloqueo" asp-route-id="@item.BloqueoHorarioId" class="btn btn-info btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="@item.Motivo">@SharedLocalizer["Common_Details"]</a></td></tr> }
             </tbody></table> }
         </div></div>
     </div>

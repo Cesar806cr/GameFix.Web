@@ -1,10 +1,17 @@
 @model Gamefix.Application.DTOs.ServicioDTO
 
 @{
-    ViewData["Title"] = "Detalle del servicio";
+    ViewData["Title"] = SharedLocalizer["Service_DetailTitle"];
+    var dificultad = Model.NivelDificultad switch
+    {
+        "Básico" => SharedLocalizer["Service_Basic"].Value,
+        "Intermedio" => SharedLocalizer["Service_Intermediate"].Value,
+        "Avanzado" => SharedLocalizer["Service_Advanced"].Value,
+        _ => Model.NivelDificultad
+    };
 }
 
-<h1>Detalle del servicio</h1>
+<h1>@SharedLocalizer["Service_DetailTitle"]</h1>
 
 <div class="row g-4 mt-1">
     <div class="col-md-5">
@@ -18,7 +25,7 @@
         {
             <div class="product-detail-image product-image-placeholder rounded shadow-sm">
                 <i class="bi bi-tools fs-1"></i>
-                <span>Servicio técnico</span>
+                <span>@SharedLocalizer["Service_Technical"]</span>
             </div>
         }
     </div>
@@ -26,29 +33,33 @@
         <h2>@Model.Nombre</h2>
         <hr />
         <dl class="row">
-            <dt class="col-sm-5">Descripción</dt>
+            <dt class="col-sm-5">@SharedLocalizer["Common_Description"]</dt>
             <dd class="col-sm-7">@Model.Descripcion</dd>
-            <dt class="col-sm-5">Precio</dt>
+            <dt class="col-sm-5">@SharedLocalizer["Common_Price"]</dt>
             <dd class="col-sm-7">₡@Model.Precio.ToString("#,##0")</dd>
-            <dt class="col-sm-5">Duración estimada</dt>
+            <dt class="col-sm-5">@SharedLocalizer["Common_EstimatedDuration"]</dt>
             <dd class="col-sm-7">
                 @(Model.DuracionMinutos % 60 == 0
-                    ? $"{Model.DuracionMinutos / 60} {(Model.DuracionMinutos / 60 == 1 ? "hora" : "horas")}"
-                    : $"{Model.DuracionMinutos} minutos")
+                    ? (Model.DuracionMinutos / 60 == 1
+                        ? SharedLocalizer["Service_Hour", 1].Value
+                        : SharedLocalizer["Service_Hours", Model.DuracionMinutos / 60].Value)
+                    : SharedLocalizer["Service_Minutes", Model.DuracionMinutos].Value)
             </dd>
-            <dt class="col-sm-5">Consolas compatibles</dt>
+            <dt class="col-sm-5">@SharedLocalizer["Service_ConsoleCompatible"]</dt>
             <dd class="col-sm-7">@Model.ConsolaCompatible</dd>
-            <dt class="col-sm-5">Nivel de dificultad</dt>
-            <dd class="col-sm-7">@Model.NivelDificultad</dd>
-            <dt class="col-sm-5">Requiere diagnóstico</dt>
-            <dd class="col-sm-7">@(Model.RequiereDiagnostico ? "Sí" : "No")</dd>
-            <dt class="col-sm-5">Garantía</dt>
-            <dd class="col-sm-7">@Model.GarantiaDias días</dd>
+            <dt class="col-sm-5">@SharedLocalizer["Common_Difficulty"]</dt>
+            <dd class="col-sm-7">@dificultad</dd>
+            <dt class="col-sm-5">@SharedLocalizer["Service_Diagnosis"]</dt>
+            <dd class="col-sm-7">@(Model.RequiereDiagnostico ? SharedLocalizer["Common_Yes"] : SharedLocalizer["Common_No"])</dd>
+            <dt class="col-sm-5">@SharedLocalizer["Common_Warranty"]</dt>
+            <dd class="col-sm-7">@SharedLocalizer[Model.GarantiaDias == 1 ? "Service_Day" : "Service_Days", Model.GarantiaDias]</dd>
         </dl>
     </div>
 </div>
 
-<a asp-action="Index" class="btn btn-maintenance-back mt-3">
+<a asp-action="Index"
+   asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
+   class="btn btn-maintenance-back mt-3">
     <i class="bi bi-arrow-left"></i>
-    Regresar al listado
+    @SharedLocalizer["Common_BackToList"]
 </a>

@@ -1,0 +1,255 @@
+@model Gamefix.Application.DTOs.ReservaFormularioDTO
+
+@{
+    ViewData["EsCliente"] = true;
+    ViewData["Title"] = SharedLocalizer["Reservation_RegisterTitle"];
+}
+
+<div class="maintenance-form-page">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1>@SharedLocalizer["Reservation_RegisterTitle"]</h1>
+            <p class="text-secondary mb-0">
+                @SharedLocalizer["Reservation_Description"]
+            </p>
+        </div>
+        <span class="badge bg-info fs-6">
+            @SharedLocalizer["Reservation_ClientWelcome", Model.ClienteNombre]
+        </span>
+    </div>
+
+    <form asp-action="CrearReservaCliente" method="post"
+          class="maintenance-form" novalidate>
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="maintenance-section">
+            @SharedLocalizer["Common_AppointmentDetails"]
+        </div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.SucursalId" class="form-label">
+                    @SharedLocalizer["Common_Store"]
+                </label>
+                <select asp-for="Reserva.SucursalId" class="form-select" id="sucursal">
+                    <option value="0">
+                        @SharedLocalizer["Reservation_SelectBranch"]
+                    </option>
+                    @foreach (var sucursal in Model.Sucursales)
+                    {
+                        <option value="@sucursal.SucursalId">@sucursal.Nombre</option>
+                    }
+                </select>
+                <span asp-validation-for="Reserva.SucursalId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.ServicioId" class="form-label">
+                    @SharedLocalizer["Common_Service"]
+                </label>
+                <select asp-for="Reserva.ServicioId" class="form-select" id="servicio">
+                    <option value="0" data-duration="0">
+                        @SharedLocalizer["Invoice_SelectService"]
+                    </option>
+                    @foreach (var servicio in Model.Servicios)
+                    {
+                        <option value="@servicio.ServicioId"
+                                data-duration="@servicio.DuracionMinutos"
+                                data-price="@servicio.Precio">
+                            @servicio.Nombre
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="Reserva.ServicioId" class="text-danger"></span>
+                <div id="servicioInfo" class="form-text">
+                    @SharedLocalizer["Reservation_SelectService"]
+                </div>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.Fecha" class="form-label">
+                    @SharedLocalizer["Common_Date"]
+                </label>
+                <input asp-for="Reserva.Fecha" type="date"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       lang="@System.Globalization.CultureInfo.CurrentUICulture.Name"
+                       class="form-control" />
+                <span asp-validation-for="Reserva.Fecha" class="text-danger"></span>
+            </div>
+            <div class="col-12 form-group">
+                <label class="form-label">@SharedLocalizer["Common_StartTime"]</label>
+                <input asp-for="Reserva.HoraInicio" type="hidden" id="horaInicio" />
+                <div id="horasDisponibles" class="reservation-hours"></div>
+                <span asp-validation-for="Reserva.HoraInicio" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="maintenance-section">
+            @SharedLocalizer["Common_ConsoleQuestions"]
+        </div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.TipoConsola" class="form-label">
+                    @SharedLocalizer["Common_ConsoleType"]
+                </label>
+                <input asp-for="Reserva.TipoConsola" class="form-control" />
+                <span asp-validation-for="Reserva.TipoConsola" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.ProblemaReportado" class="form-label">
+                    @SharedLocalizer["Common_ReportedProblem"]
+                </label>
+                <textarea asp-for="Reserva.ProblemaReportado" class="form-control"></textarea>
+                <span asp-validation-for="Reserva.ProblemaReportado" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 form-group form-check ms-2">
+                <input asp-for="Reserva.EnciendeCorrectamente" class="form-check-input" />
+                <label asp-for="Reserva.EnciendeCorrectamente" class="form-check-label">
+                    @SharedLocalizer["Reservation_ConsolePowerQuestion"]
+                </label>
+            </div>
+            <div class="col-md-4 form-group form-check ms-2">
+                <input asp-for="Reserva.FueReparadaAnteriormente" class="form-check-input" />
+                <label asp-for="Reserva.FueReparadaAnteriormente" class="form-check-label">
+                    @SharedLocalizer["Reservation_PreviouslyRepairedQuestion"]
+                </label>
+            </div>
+            <div class="col-md-4 form-group form-check ms-2">
+                <input asp-for="Reserva.HaceRuidoLectora" class="form-check-input" />
+                <label asp-for="Reserva.HaceRuidoLectora" class="form-check-label">
+                    @SharedLocalizer["Reservation_DriveNoiseQuestion"]
+                </label>
+            </div>
+            <div class="col-12 form-group">
+                <label asp-for="Reserva.ObservacionesCliente" class="form-label">
+                    @SharedLocalizer["Common_AdditionalNotes"]
+                </label>
+                <textarea asp-for="Reserva.ObservacionesCliente" class="form-control"></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="MisReservas" class="btn btn-maintenance-back">
+                <i class="bi bi-arrow-left"></i>
+                @SharedLocalizer["Invoice_Return"]
+            </a>
+            <span class="badge bg-warning text-dark align-self-center">
+                @SharedLocalizer["Reservation_InitialStatus"]
+            </span>
+            <button type="submit" class="btn btn-primary">
+                @SharedLocalizer["Reservation_RegisterTitle"]
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const culturaActiva = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(System.Globalization.CultureInfo.CurrentCulture.Name));
+        const textoServicioInfo = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_ServiceInfo", "{0}", "{1}"].Value));
+        const textoSeleccioneSucursal = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_SelectBranch"].Value));
+        const textoSeleccioneServicio = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_SelectService"].Value));
+        const textoSeleccioneFecha = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_SelectDate"].Value));
+        const textoSeleccioneHora = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_SelectTime"].Value));
+        const textoSinDisponibilidad = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_NoAvailability"].Value));
+        const textoFechaAnterior = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(SharedLocalizer["Reservation_PastDateError"].Value));
+        const sucursal = document.getElementById('sucursal');
+        const servicio = document.getElementById('servicio');
+        const fecha = document.querySelector('[name="Reserva.Fecha"]');
+        const horaInicio = document.getElementById('horaInicio');
+        const horasDisponibles = document.getElementById('horasDisponibles');
+
+        function mostrarError(nombreCampo, mensaje) {
+            const span = document.querySelector(`[data-valmsg-for="${nombreCampo}"]`);
+            if (span)
+                span.textContent = mensaje;
+        }
+
+        function cargarDetalleServicio() {
+            const option = servicio.options[servicio.selectedIndex];
+            const minutos = Number(option.dataset.duration || 0);
+            let precioTexto = String(option.dataset.price || '0').trim();
+            if (precioTexto.includes(',') && precioTexto.includes('.')) {
+                precioTexto = precioTexto.replace(/\./g, '').replace(',', '.');
+            } else if (precioTexto.includes(',')) {
+                precioTexto = precioTexto.replace(',', '.');
+            }
+            const precio = Number(precioTexto);
+            document.getElementById('servicioInfo').textContent =
+                minutos > 0
+                    ? textoServicioInfo.replace("{0}", minutos)
+                        .replace("{1}", Number.isFinite(precio)
+                            ? precio.toLocaleString(culturaActiva)
+                            : '0')
+                    : textoSeleccioneServicio;
+        }
+
+        sucursal.addEventListener('change', cargarHoras);
+        servicio.addEventListener('change', () => {
+            cargarDetalleServicio();
+            cargarHoras();
+        });
+        fecha.addEventListener('change', cargarHoras);
+
+        document.querySelector('form.maintenance-form')
+            .addEventListener('submit', event => {
+                let valido = true;
+
+                if (Number(sucursal.value || 0) === 0) {
+                    mostrarError('Reserva.SucursalId', textoSeleccioneSucursal);
+                    valido = false;
+                }
+                if (Number(servicio.value || 0) === 0) {
+                    mostrarError('Reserva.ServicioId', textoSeleccioneServicio);
+                    valido = false;
+                }
+                if (!fecha.value) {
+                    mostrarError('Reserva.Fecha', textoSeleccioneFecha);
+                    valido = false;
+                } else if (fecha.value < '@DateTime.Today.ToString("yyyy-MM-dd")') {
+                    mostrarError('Reserva.Fecha', textoFechaAnterior);
+                    valido = false;
+                }
+                if (!horaInicio.value) {
+                    mostrarError('Reserva.HoraInicio', textoSeleccioneHora);
+                    valido = false;
+                }
+
+                if (!valido)
+                    event.preventDefault();
+            });
+
+        async function cargarHoras() {
+            horaInicio.value = '';
+            horasDisponibles.innerHTML = '';
+            if (!fecha.value || Number(sucursal.value || 0) === 0 ||
+                Number(servicio.value || 0) === 0)
+                return;
+
+            const url = `@Url.Action("HorasDisponiblesCliente", "Reserva")` +
+                `?sucursalId=${encodeURIComponent(sucursal.value)}` +
+                `&fecha=${encodeURIComponent(fecha.value)}` +
+                `&servicioId=${encodeURIComponent(servicio.value)}`;
+            const respuesta = await fetch(url);
+            const horas = await respuesta.json();
+
+            if (horas.length === 0) {
+                horasDisponibles.textContent = textoSinDisponibilidad;
+                return;
+            }
+
+            horas.forEach(hora => {
+                const boton = document.createElement('button');
+                boton.type = 'button';
+                boton.className = 'reservation-hour';
+                boton.textContent = hora;
+                boton.addEventListener('click', () => {
+                    document.querySelectorAll('.reservation-hour.active')
+                        .forEach(item => item.classList.remove('active'));
+                    boton.classList.add('active');
+                    horaInicio.value = hora;
+                });
+                horasDisponibles.appendChild(boton);
+            });
+        }
+    </script>
+}

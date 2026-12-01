@@ -56,6 +56,7 @@ public class ServiceFactura : IServiceFactura
 
             formulario.Factura = new FacturaCrearDTO
             {
+                FacturaId = proforma.FacturaId,
                 ClienteId = proforma.ClienteId,
                 ReservaId = proforma.ReservaId,
                 EstadoFactura = "Proforma",
@@ -76,21 +77,9 @@ public class ServiceFactura : IServiceFactura
     public async Task<(bool Exito, string Mensaje)> CreateAsync(
         FacturaCrearDTO dto, int sucursalId, int usuarioRegistroId)
     {
-        if (dto.Lineas is null || dto.Lineas.Count == 0)
-            return (false, "Seleccione al menos un servicio y coloque una cantidad válida.");
-
-        if (!dto.Lineas.Any(linea =>
-            linea.ServicioId.HasValue &&
-            linea.Cantidad >= 1 &&
-            linea.Cantidad <= 9999 &&
-            linea.Cantidad == decimal.Truncate(linea.Cantidad)))
-            return (false, "Seleccione al menos un servicio y coloque una cantidad válida.");
-
-        if (dto.Lineas.Any(linea =>
-            linea.Cantidad < 1 ||
-            linea.Cantidad > 9999 ||
-            linea.Cantidad != decimal.Truncate(linea.Cantidad)))
-            return (false, "La cantidad debe ser un número entero entre 1 y 9999.");
+        var errorLineas = ValidarLineas(dto.Lineas);
+        if (errorLineas is not null)
+            return (false, errorLineas);
 
         var estadosPermitidos = new[]
         {
@@ -99,18 +88,10 @@ public class ServiceFactura : IServiceFactura
         if (!estadosPermitidos.Contains(dto.EstadoFactura))
             return (false, "El estado seleccionado no es válido.");
 
-        var productosDisponibles = (await _repository.ListProductosAsync())
-            .ToDictionary(item => item.ProductoId);
-        var productoSinExistencia = dto.Lineas.FirstOrDefault(linea =>
-            linea.ProductoId.HasValue &&
-            productosDisponibles.TryGetValue(linea.ProductoId.Value, out var producto) &&
-            linea.Cantidad > producto.Existencia);
-        if (productoSinExistencia is not null)
-            return (false, "La cantidad solicitada supera la existencia disponible del producto.");
-
-        var lineas = await BuildDetailsAsync(dto.Lineas);
-        if (lineas.Count == 0)
-            return (false, "Agregue al menos un producto o servicio.");
+        var (lineas, errorDetalles) =
+            await BuildValidDetailsAsync(dto.Lineas);
+        if (errorDetalles is not null)
+            return (false, errorDetalles);
 
         var subtotal = lineas.Sum(linea => linea.Cantidad * linea.PrecioUnitario);
         const decimal porcentajeImpuesto = 13m;
@@ -137,6 +118,49 @@ public class ServiceFactura : IServiceFactura
 
         await _repository.AddAsync(factura);
         return (true, $"La factura {factura.NumeroFactura} fue registrada correctamente.");
+    }
+
+    public async Task<(bool Exito, string Mensaje)> UpdateProformaAsync(
+        FacturaCrearDTO dto, int sucursalId, int usuarioRegistroId)
+    {
+        if (!dto.FacturaId.HasValue)
+            return (false, "La factura proforma no existe.");
+
+        var proforma = await _repository.FindByIdAsync(
+            dto.FacturaId.Value,
+            sucursalId);
+        if (proforma is null)
+            return (false, "La factura proforma no existe.");
+        if (!proforma.EsProforma)
+            return (false, "Solo se pueden modificar facturas proforma.");
+
+        var errorLineas = ValidarLineas(dto.Lineas);
+        if (errorLineas is not null)
+            return (false, errorLineas);
+
+        var (detalles, errorDetalles) =
+            await BuildValidDetailsAsync(dto.Lineas);
+        if (errorDetalles is not null)
+            return (false, errorDetalles);
+
+        var subtotal = detalles.Sum(detalle =>
+            detalle.Cantidad * detalle.PrecioUnitario);
+        var impuesto = Math.Round(
+            subtotal * proforma.PorcentajeImpuesto / 100m,
+            2);
+        var total = subtotal + impuesto;
+        var actualizado = await _repository.UpdateProformaAsync(
+            proforma.FacturaId,
+            sucursalId,
+            usuarioRegistroId,
+            detalles,
+            subtotal,
+            impuesto,
+            total);
+
+        return actualizado
+            ? (true, $"La proforma {proforma.NumeroFactura} fue actualizada correctamente.")
+            : (false, "La factura ya no es una proforma que se pueda modificar.");
     }
 
     public async Task<(bool Exito, string Mensaje)> ConvertirProformaAsync(
@@ -223,5 +247,42 @@ public class ServiceFactura : IServiceFactura
         }
 
         return detalles;
+    }
+
+    private static string? ValidarLineas(List<FacturaLineaDTO>? lineas)
+    {
+        if (lineas is null || lineas.Count == 0 ||
+            !lineas.Any(linea =>
+                linea.ServicioId.HasValue &&
+                linea.Cantidad >= 1 &&
+                linea.Cantidad <= 9999 &&
+                linea.Cantidad == decimal.Truncate(linea.Cantidad)))
+            return "Seleccione al menos un servicio y coloque una cantidad válida.";
+
+        if (lineas.Any(linea =>
+            linea.Cantidad < 1 ||
+            linea.Cantidad > 9999 ||
+            linea.Cantidad != decimal.Truncate(linea.Cantidad)))
+            return "La cantidad debe ser un número entero entre 1 y 9999.";
+
+        return null;
+    }
+
+    private async Task<(List<DetalleFactura> Detalles, string? Error)>
+        BuildValidDetailsAsync(IEnumerable<FacturaLineaDTO> lineas)
+    {
+        var productosDisponibles = (await _repository.ListProductosAsync())
+            .ToDictionary(item => item.ProductoId);
+        var productoSinExistencia = lineas.FirstOrDefault(linea =>
+            linea.ProductoId.HasValue &&
+            productosDisponibles.TryGetValue(linea.ProductoId.Value, out var producto) &&
+            linea.Cantidad > producto.Existencia);
+        if (productoSinExistencia is not null)
+            return ([], "La cantidad solicitada supera la existencia disponible del producto.");
+
+        var detalles = await BuildDetailsAsync(lineas);
+        return detalles.Count == 0
+            ? ([], "Agregue al menos un producto o servicio.")
+            : (detalles, null);
     }
 }

@@ -36,6 +36,8 @@ public record FacturaFormularioDTO
 
 public record FacturaCrearDTO
 {
+    public int? FacturaId { get; set; }
+
     [Required(ErrorMessage = "Seleccione un cliente.")]
     [Range(1, int.MaxValue, ErrorMessage = "Seleccione un cliente.")]
     public int ClienteId { get; set; }

@@ -14,13 +14,15 @@ namespace Gamefix.Web.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(bool? modoCliente = null)
         {
+            ViewData["EsCliente"] = modoCliente ?? true;
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Privacy(bool? modoCliente = null)
         {
+            ViewData["EsCliente"] = modoCliente ?? true;
             return View();
         }
 

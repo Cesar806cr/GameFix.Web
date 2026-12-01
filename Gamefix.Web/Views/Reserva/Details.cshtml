@@ -1,58 +1,95 @@
 @model Gamefix.Application.DTOs.ReservaDTO
 
 @{
-    ViewData["Title"] = "Detalle de reserva";
+    ViewData["Title"] = SharedLocalizer["Reservation_DetailTitle"];
+    var accionVolver = ViewData["EsCliente"] is true
+        ? "MisReservas"
+        : "Index";
 }
 
-<h1>Detalle de la reserva</h1>
+<h1>@SharedLocalizer["Reservation_DetailTitle"]</h1>
+
+@if (TempData["ConfirmacionReserva"] as string == "confirmada")
+{
+    <div class="alert alert-success mt-3">
+        @SharedLocalizer["Reservation_ConfirmationRecorded"]
+    </div>
+}
+else if (TempData["ConfirmacionReserva"] as string == "no-confirmable")
+{
+    <div class="alert alert-warning mt-3">
+        @SharedLocalizer["Reservation_ConfirmationError"]
+    </div>
+}
 
 <div class="card shadow-sm mt-4">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h4 class="mb-0">@Model.CodigoReserva</h4>
         <span class="badge reservation-status"
               style="background-color:@Model.EstadoColor">
-            @Model.EstadoNombre
+            @SharedLocalizer[Model.EstadoNombre]
         </span>
     </div>
     <div class="card-body">
         <dl class="row">
-            <dt class="col-sm-4">Fecha de registro</dt>
-            <dd class="col-sm-8">@Model.FechaRegistro.ToString("dd-MM-yyyy HH:mm")</dd>
-            <dt class="col-sm-4">Inicio</dt>
-            <dd class="col-sm-8">@Model.FechaHoraInicio.ToString("dd-MM-yyyy HH:mm")</dd>
-            <dt class="col-sm-4">Fin</dt>
-            <dd class="col-sm-8">@Model.FechaHoraFin.ToString("dd-MM-yyyy HH:mm")</dd>
-            <dt class="col-sm-4">Sucursal</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Reservation_InvoiceDate"]</dt>
+            <dd class="col-sm-8">@Model.FechaRegistro.ToString("g")</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Start"]</dt>
+            <dd class="col-sm-8">@Model.FechaHoraInicio.ToString("g")</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Common_End"]</dt>
+            <dd class="col-sm-8">@Model.FechaHoraFin.ToString("g")</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Store"]</dt>
             <dd class="col-sm-8">@Model.SucursalNombre</dd>
-            <dt class="col-sm-4">Servicio</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Service"]</dt>
             <dd class="col-sm-8">@Model.ServicioNombre</dd>
-            <dt class="col-sm-4">Cliente</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Customer"]</dt>
             <dd class="col-sm-8">@Model.ClienteNombre</dd>
-            <dt class="col-sm-4">Correo del cliente</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_CustomerEmail"]</dt>
             <dd class="col-sm-8">@Model.ClienteCorreo</dd>
-            <dt class="col-sm-4">Duración del servicio</dt>
-            <dd class="col-sm-8">@Model.DuracionMinutos minutos</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Reservation_ServiceDuration"]</dt>
+            <dd class="col-sm-8">@SharedLocalizer["Reservation_Minutes", Model.DuracionMinutos]</dd>
         </dl>
 
-        <h5 class="border-bottom pb-2 mt-4">Información de la consola</h5>
+        <h5 class="border-bottom pb-2 mt-4">@SharedLocalizer["Reservation_ConsoleInfo"]</h5>
         <dl class="row">
-            <dt class="col-sm-4">Tipo de consola</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_ConsoleType"]</dt>
             <dd class="col-sm-8">@Model.TipoConsola</dd>
-            <dt class="col-sm-4">Problema reportado</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_ReportedProblem"]</dt>
             <dd class="col-sm-8">@Model.ProblemaReportado</dd>
-            <dt class="col-sm-4">¿Enciende correctamente?</dt>
-            <dd class="col-sm-8">@(Model.EnciendeCorrectamente ? "Sí" : "No")</dd>
-            <dt class="col-sm-4">¿Fue reparada anteriormente?</dt>
-            <dd class="col-sm-8">@(Model.FueReparadaAnteriormente ? "Sí" : "No")</dd>
-            <dt class="col-sm-4">¿Hace algún ruido extraño la lectora al meter el disco?</dt>
-            <dd class="col-sm-8">@(Model.HaceRuidoLectora ? "Sí" : "No")</dd>
-            <dt class="col-sm-4">Observaciones</dt>
-            <dd class="col-sm-8">@(Model.ObservacionesCliente ?? "Sin observaciones")</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Reservation_ConsolePowerQuestion"]</dt>
+            <dd class="col-sm-8">@(Model.EnciendeCorrectamente ? SharedLocalizer["Common_Yes"] : SharedLocalizer["Common_No"])</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Reservation_PreviouslyRepairedQuestion"]</dt>
+            <dd class="col-sm-8">@(Model.FueReparadaAnteriormente ? SharedLocalizer["Common_Yes"] : SharedLocalizer["Common_No"])</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Reservation_DriveNoiseQuestion"]</dt>
+            <dd class="col-sm-8">@(Model.HaceRuidoLectora ? SharedLocalizer["Common_Yes"] : SharedLocalizer["Common_No"])</dd>
+            <dt class="col-sm-4">@SharedLocalizer["Common_AdditionalNotes"]</dt>
+            <dd class="col-sm-8">@(Model.ObservacionesCliente ?? SharedLocalizer["Reservation_NoNotes"])</dd>
         </dl>
     </div>
 </div>
 
-<a asp-action="Index" class="btn btn-info mt-3">
+@if (ViewData["EsCliente"] is true &&
+     Model.NotificacionEnviada &&
+     Model.EstadoReservaId == 1)
+{
+    <form asp-action="ConfirmarReservaCliente"
+          asp-route-id="@Model.ReservaId"
+          method="post"
+          class="mt-3">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-success">
+            @SharedLocalizer["Reservation_ConfirmAppointment"]
+        </button>
+    </form>
+}
+else if (ViewData["EsCliente"] is true && Model.EstadoReservaId == 2)
+{
+    <p class="alert alert-info mt-3">
+        @SharedLocalizer["Reservation_ConfirmationRecorded"]
+    </p>
+}
+
+<a asp-action="@accionVolver" class="btn btn-info mt-3">
     <i class="bi bi-arrow-return-left"></i>
-    Regresar al listado
+    @SharedLocalizer["Common_BackToList"]
 </a>

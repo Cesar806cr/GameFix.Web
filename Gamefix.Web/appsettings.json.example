@@ -1,0 +1,17 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "SqlServerDataBase": "Server=SERVIDOR_SQL;Database=GameFix;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "TareasProgramadas": {
+    "RecordatoriosReserva": {
+      "Cron": "0 8 * * *"
+    }
+  }
+}

@@ -1,10 +1,10 @@
 @model Gamefix.Application.DTOs.ProductoDTO
 
 @{
-    ViewData["Title"] = "Detalle del producto";
+    ViewData["Title"] = SharedLocalizer["Product_DetailTitle"];
 }
 
-<h1>Detalle del producto</h1>
+<h1>@SharedLocalizer["Product_DetailTitle"]</h1>
 
 <div class="row g-4 mt-1">
     <div class="col-md-5">
@@ -18,7 +18,7 @@
         {
             <div class="product-detail-image product-image-placeholder rounded shadow-sm">
                 <i class="bi bi-controller fs-1"></i>
-                <span>Imagen pendiente</span>
+                <span>@SharedLocalizer["Product_ImagePending"]</span>
             </div>
         }
     </div>
@@ -26,25 +26,27 @@
         <h2>@Model.Nombre</h2>
         <hr />
         <dl class="row">
-            <dt class="col-sm-4">Descripción</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Description"]</dt>
             <dd class="col-sm-8">@Model.Descripcion</dd>
-            <dt class="col-sm-4">Categoría</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Category"]</dt>
             <dd class="col-sm-8">@Model.CategoriaNombre</dd>
-            <dt class="col-sm-4">Marca</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Brand"]</dt>
             <dd class="col-sm-8">@Model.Marca</dd>
-            <dt class="col-sm-4">Compatibilidad</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Compatibility"]</dt>
             <dd class="col-sm-8">@Model.Compatibilidad</dd>
-            <dt class="col-sm-4">Precio</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Price"]</dt>
             <dd class="col-sm-8">₡@Model.Precio.ToString("#,##0")</dd>
-            <dt class="col-sm-4">Existencia</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_Existence"]</dt>
             <dd class="col-sm-8">@Model.Existencia</dd>
-            <dt class="col-sm-4">Existencia mínima</dt>
+            <dt class="col-sm-4">@SharedLocalizer["Common_MinimumExistence"]</dt>
             <dd class="col-sm-8">@Model.StockMinimo</dd>
         </dl>
     </div>
 </div>
 
-<a asp-action="Index" class="btn btn-maintenance-back mt-3">
+<a asp-action="Index"
+   asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
+   class="btn btn-maintenance-back mt-3">
     <i class="bi bi-arrow-left"></i>
-    Regresar al listado
+    @SharedLocalizer["Common_BackToList"]
 </a>

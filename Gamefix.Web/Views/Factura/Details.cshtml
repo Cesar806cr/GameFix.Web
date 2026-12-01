@@ -1,14 +1,14 @@
 @model Gamefix.Application.DTOs.FacturaDTO
 
 @{
-    ViewData["Title"] = "Detalle de factura";
+    ViewData["Title"] = SharedLocalizer["Invoice_DetailTitle"];
 }
 
 <div class="invoice-container">
     <div class="d-flex justify-content-between align-items-start">
         <div>
             <h1>GameFix</h1>
-            <p class="mb-0">Comprobante de facturación</p>
+            <p class="mb-0">@SharedLocalizer["Invoice_Receipt"]</p>
         </div>
         <div class="text-end">
             <h4>@Model.NumeroFactura</h4>
@@ -16,15 +16,15 @@
             <form asp-action="UpdateEstado" method="post" class="d-flex align-items-end gap-2 mt-2">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.FacturaId" />
-                <label for="estadoFactura" class="form-label mb-0">Estado</label>
+                <label for="estadoFactura" class="form-label mb-0">@SharedLocalizer["Common_Status"]</label>
                 <select id="estadoFactura" name="estado" class="form-select form-select-sm">
                     @if (Model.EsProforma)
                     {
-                        <option value="Proforma" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Proforma")">Proforma</option>
+                        <option value="Proforma" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Proforma")">@SharedLocalizer["Invoice_Proforma"]</option>
                     }
-                    <option value="Pendiente" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Pendiente")">Pendiente</option>
-                    <option value="Pagada" data-color="#3498DB" selected="@(Model.EstadoFactura == "Pagada")">Pagada</option>
-                    <option value="Anulada" data-color="#E74C3C" selected="@(Model.EstadoFactura == "Anulada")">Anulada</option>
+                    <option value="Pendiente" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Pendiente")">@SharedLocalizer["Invoice_Pending"]</option>
+                    <option value="Pagada" data-color="#3498DB" selected="@(Model.EstadoFactura == "Pagada")">@SharedLocalizer["Invoice_Paid"]</option>
+                    <option value="Anulada" data-color="#E74C3C" selected="@(Model.EstadoFactura == "Anulada")">@SharedLocalizer["Invoice_Voided"]</option>
                 </select>
                 @{
                     var estadoFacturaColor = Model.EstadoFactura switch
@@ -37,9 +37,16 @@
                 }
                 <span id="estadoFacturaBadge" class="badge reservation-status"
                       style="background-color:@estadoFacturaColor">
-                    @Model.EstadoFactura
+                    @(Model.EstadoFactura switch
+                    {
+                        "Proforma" => SharedLocalizer["Invoice_Proforma"].Value,
+                        "Pendiente" => SharedLocalizer["Invoice_Pending"].Value,
+                        "Pagada" => SharedLocalizer["Invoice_Paid"].Value,
+                        "Anulada" => SharedLocalizer["Invoice_Voided"].Value,
+                        _ => Model.EstadoFactura
+                    })
                 </span>
-                <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                <button type="submit" class="btn btn-sm btn-primary">@SharedLocalizer["Common_Save"]</button>
             </form>
         </div>
     </div>
@@ -48,28 +55,28 @@
 
     <div class="row">
         <div class="col-md-6">
-            <h5>Cliente</h5>
-            <p class="mb-1"><strong>Nombre:</strong> @Model.ClienteNombre</p>
-            <p class="mb-1"><strong>Identificación:</strong> @Model.ClienteIdentificacion</p>
-            <p class="mb-1"><strong>Correo:</strong> @Model.ClienteCorreo</p>
+            <h5>@SharedLocalizer["Common_Customer"]</h5>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Name"]:</strong> @Model.ClienteNombre</p>
+            <p class="mb-1"><strong>@SharedLocalizer["Invoice_Identification"]:</strong> @Model.ClienteIdentificacion</p>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Email"]:</strong> @Model.ClienteCorreo</p>
         </div>
         <div class="col-md-6">
-            <h5>Sucursal</h5>
-            <p class="mb-1"><strong>Nombre:</strong> @Model.SucursalNombre</p>
-            <p class="mb-1"><strong>Teléfono:</strong> @Model.SucursalTelefono</p>
-            <p class="mb-1"><strong>Dirección:</strong> @Model.SucursalDireccion</p>
-            <p><strong>Correo:</strong> @Model.SucursalCorreo</p>
+            <h5>@SharedLocalizer["Common_Store"]</h5>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Name"]:</strong> @Model.SucursalNombre</p>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Phone"]:</strong> @Model.SucursalTelefono</p>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Address"]:</strong> @Model.SucursalDireccion</p>
+            <p><strong>@SharedLocalizer["Common_Email"]:</strong> @Model.SucursalCorreo</p>
         </div>
     </div>
 
-    <h5 class="mt-4">Detalle</h5>
+    <h5 class="mt-4">@SharedLocalizer["Common_Detail"]</h5>
     <table class="table table-hover">
         <thead>
             <tr>
-                <th>Descripción</th>
-                <th class="text-end">Cantidad</th>
-                <th class="text-end">Precio</th>
-                <th class="text-end">Subtotal</th>
+                <th>@SharedLocalizer["Common_Description"]</th>
+                <th class="text-end">@SharedLocalizer["Common_Quantity"]</th>
+                <th class="text-end">@SharedLocalizer["Common_Price"]</th>
+                <th class="text-end">@SharedLocalizer["Common_Subtotal"]</th>
             </tr>
         </thead>
         <tbody>
@@ -88,20 +95,30 @@
     <div class="row justify-content-end">
         <div class="col-md-5">
             <dl class="row">
-                <dt class="col-7">Subtotal</dt>
+                <dt class="col-7">@SharedLocalizer["Common_Subtotal"]</dt>
                 <dd class="col-5 text-end">₡@Model.Subtotal.ToString("#,##0")</dd>
-                <dt class="col-7">Impuesto (@Model.PorcentajeImpuesto.ToString("N0")%)</dt>
+                <dt class="col-7">@SharedLocalizer["Common_Tax"] (@Model.PorcentajeImpuesto.ToString("N0")%)</dt>
                 <dd class="col-5 text-end">₡@Model.Impuesto.ToString("#,##0")</dd>
-                <dt class="col-7 fs-5">Total a pagar</dt>
+                <dt class="col-7 fs-5">@SharedLocalizer["Invoice_TotalPay"]</dt>
                 <dd class="col-5 text-end fs-5 fw-bold">₡@Model.Total.ToString("#,##0")</dd>
             </dl>
         </div>
     </div>
 </div>
 
+@if (Model.EsProforma)
+{
+    <a asp-action="EditarProforma"
+       asp-route-id="@Model.FacturaId"
+       class="btn btn-maintenance-back me-2">
+        <i class="bi bi-pencil-square"></i>
+        @SharedLocalizer["Invoice_EditProforma"]
+    </a>
+}
+
 <a asp-action="Index" class="btn btn-info">
     <i class="bi bi-arrow-return-left"></i>
-    Regresar al listado
+    @SharedLocalizer["Common_BackToList"]
 </a>
 
 @section Scripts {
@@ -112,7 +129,8 @@
         estadoFacturaDetalle.addEventListener('change', () => {
             const option = estadoFacturaDetalle.options[estadoFacturaDetalle.selectedIndex];
             estadoFacturaBadgeDetalle.style.backgroundColor = option.dataset.color || '#6c757d';
-            estadoFacturaBadgeDetalle.textContent = estadoFacturaDetalle.value;
+            estadoFacturaBadgeDetalle.textContent =
+                estadoFacturaDetalle.options[estadoFacturaDetalle.selectedIndex].textContent;
         });
     </script>
 }

@@ -1,5 +1,6 @@
-﻿<!DOCTYPE html>
-<html lang="es">
+﻿@* Paso 6: selector de idioma disponible también en este layout lateral. *@
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,13 +40,14 @@
                     @* Logo *@
                     <a asp-controller="Home"
                        asp-action="Index"
+                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                        class="d-flex flex-column align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none w-100">
 
                         <span class="fs-5 d-none d-sm-inline mb-2">
                             Gamefix
                         </span>
                         <img src="~/images/logo.png"
-                             alt="Logo de GameFix"
+                             alt="@SharedLocalizer["Common_LogoAlt"]"
                              width="130"
                              height="75"
                              class="img-fluid object-fit-contain" />
@@ -60,11 +62,12 @@
                         <li class="nav-item w-100">
                             <a asp-controller="Home"
                                asp-action="Index"
+                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-house"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Inicio
+                                    @SharedLocalizer["Navigation_Home"]
                                 </span>
                             </a>
                         </li>
@@ -73,11 +76,12 @@
                         <li class="nav-item w-100">
                             <a asp-controller="Servicio"
                                asp-action="Index"
+                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-tools"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Servicios técnicos
+                                    @SharedLocalizer["Navigation_Services"]
                                 </span>
                             </a>
                         </li>
@@ -86,15 +90,44 @@
                         <li class="nav-item w-100">
                             <a asp-controller="Producto"
                                asp-action="Index"
+                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-box-seam"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Productos
+                                    @SharedLocalizer["Navigation_Products"]
                                 </span>
                             </a>
                         </li>
 
+                       
+
+                        @if (ViewData["EsCliente"] is true)
+                        {
+                            <li class="nav-item w-100">
+                                <a asp-controller="Reserva"
+                                   asp-action="CrearReservaCliente"
+                                   class="nav-link text-white px-0 align-middle">
+                                    <i class="fs-4 bi-calendar-plus"></i>
+                                    <span class="ms-1 d-none d-sm-inline">
+                                        @SharedLocalizer["Reservation_RegisterTitle"]
+                                    </span>
+                                </a>
+                            </li>
+
+                             <li class="nav-item w-100">
+                            <a asp-controller="Reserva"
+                               asp-action="MisReservas"
+                               class="nav-link text-white px-0 align-middle">
+                                <i class="fs-4 bi-calendar-check"></i>
+                                <span class="ms-1 d-none d-sm-inline">
+                                    @SharedLocalizer["Navigation_ClientReservations"]
+                                </span>
+                            </a>
+                        </li>
+                        }
+                        else
+                        {
                         @* Mantenimiento *@
                         <li class="w-100">
                             <a href="#submenuMantenimiento"
@@ -103,7 +136,7 @@
 
                                 <i class="fs-4 bi-tools"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Mantenimiento
+                                    @SharedLocalizer["Navigation_Maintenance"]
                                 </span>
                             </a>
 
@@ -117,7 +150,7 @@
 
                                         <i class="bi bi-box-seam"></i>
                                         <span class="d-none d-sm-inline ms-1">
-                                            Productos
+                                            @SharedLocalizer["Navigation_Products"]
                                         </span>
                                     </a>
                                 </li>
@@ -126,7 +159,7 @@
                                        asp-action="IndexAdmin"
                                        class="nav-link text-white px-0">
                                         <i class="bi bi-tools"></i>
-                                        <span class="d-none d-sm-inline ms-1">Servicios</span>
+                                        <span class="d-none d-sm-inline ms-1">@SharedLocalizer["Navigation_Services"]</span>
                                     </a>
                                 </li>
                                 <li class="w-100">
@@ -134,7 +167,7 @@
                                        asp-action="Index"
                                        class="nav-link text-white px-0">
                                         <i class="bi bi-shop"></i>
-                                        <span class="d-none d-sm-inline ms-1">Sucursales</span>
+                                        <span class="d-none d-sm-inline ms-1">@SharedLocalizer["Navigation_Branches"]</span>
                                     </a>
                                 </li>
                                 <li class="w-100">
@@ -142,7 +175,7 @@
                                        asp-action="Index"
                                        class="nav-link text-white px-0">
                                         <i class="bi bi-calendar-week"></i>
-                                        <span class="d-none d-sm-inline ms-1">Horarios y bloqueos</span>
+                                        <span class="d-none d-sm-inline ms-1">@SharedLocalizer["Navigation_Schedule"]</span>
                                     </a>
                                 </li>
                             </ul>
@@ -156,7 +189,7 @@
 
                                 <i class="fs-4 bi-gear-fill"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Procesos
+                                    @SharedLocalizer["Navigation_Processes"]
                                 </span>
                             </a>
 
@@ -171,7 +204,7 @@
 
                                         <i class="bi bi-receipt"></i>
                                         <span class="d-none d-sm-inline ms-1">
-                                            Facturación
+                                            @SharedLocalizer["Navigation_Billing"]
                                         </span>
                                     </a>
                                 </li>
@@ -183,28 +216,60 @@
 
                                         <i class="bi bi-calendar-check"></i>
                                         <span class="d-none d-sm-inline ms-1">
-                                            Reservas
+                                            @SharedLocalizer["Navigation_Reservations"]
                                         </span>
                                     </a>
                                 </li>
                             </ul>
                         </li>
+                        }
 
                         @* Información *@
                         <li class="nav-item w-100">
                             <a asp-controller="Home"
                                asp-action="Privacy"
+                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-shield-lock"></i>
                                 <span class="ms-1 d-none d-sm-inline">
-                                    Privacidad
+                                    @SharedLocalizer["Navigation_Privacy"]
                                 </span>
                             </a>
                         </li>
                     </ul>
 
                     <hr class="w-100" />
+
+                    @* Paso 6: guardar y mostrar la preferencia del usuario. *@
+                    <div class="dropdown pb-3 w-100">
+                        <button class="btn btn-primary dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@SharedLocalizer["LanguageSelector_Label"]">
+                            <i class="bi bi-translate"></i>
+                            <span class="text-uppercase">@System.Globalization.CultureInfo.CurrentUICulture.Name.Substring(0, 2)</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark w-100">
+                            <li>
+                                <form asp-controller="Cultura" asp-action="Cambiar" method="post">
+                                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                                    <button type="submit" name="culture" value="es-CR" class="dropdown-item">
+                                        @SharedLocalizer["LanguageSelector_Spanish"]
+                                    </button>
+                                </form>
+                            </li>
+                            <li>
+                                <form asp-controller="Cultura" asp-action="Cambiar" method="post">
+                                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                                    <button type="submit" name="culture" value="en-US" class="dropdown-item">
+                                        @SharedLocalizer["LanguageSelector_English"]
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
 
                     @* Usuario *@
                     <div class="dropdown pb-4 w-100">
@@ -225,7 +290,7 @@
                             aria-labelledby="dropdownUser">
 
                             <li>
-                                <span class="dropdown-item">Salir</span>
+                                <span class="dropdown-item">@SharedLocalizer["Navigation_SignOut"]</span>
                             </li>
                         </ul>
                     </div>
@@ -247,7 +312,7 @@
             <a class="text-info"
                asp-controller="Home"
                asp-action="Privacy">
-                Privacidad
+                @SharedLocalizer["Navigation_Privacy"]
             </a>
             <span class="ms-2">UTN-ISW-711- César Valenciano</span>
         </div>

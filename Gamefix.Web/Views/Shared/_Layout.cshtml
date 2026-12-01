@@ -1,5 +1,6 @@
-﻿<!DOCTYPE html>
-<html lang="es">
+﻿@* Paso 6: el selector se muestra en el menú compartido (_Menu.cshtml). *@
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,7 +48,7 @@
             <a class="text-info"
                asp-controller="Home"
                asp-action="Privacy">
-                Privacidad
+                @SharedLocalizer["Navigation_Privacy"]
             </a>
                 <span class="ms-2">UTN-ISW-711 - César Valenciano</span>
         </div>

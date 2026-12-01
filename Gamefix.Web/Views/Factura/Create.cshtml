@@ -2,7 +2,11 @@
 @model Gamefix.Application.DTOs.FacturaFormularioDTO
 
 @{
-    ViewData["Title"] = "Registrar factura";
+    var editandoProforma = ViewData["EsEdicionProforma"] is true;
+    var accionFormulario = editandoProforma ? "EditarProforma" : "Create";
+    ViewData["Title"] = editandoProforma
+        ? SharedLocalizer["Invoice_EditProforma"]
+        : SharedLocalizer["Invoice_Create"];
     var servicios = Model.Servicios.Select(item => new { id = item.ServicioId, nombre = item.Nombre, precio = item.Precio, tipo = "servicio" });
     var productos = Model.Productos.Select(item => new { id = item.ProductoId, nombre = item.Nombre, precio = item.Precio, tipo = "producto" });
 }
@@ -10,45 +14,62 @@
 <div class="maintenance-form-page">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1>Registrar factura</h1>
-            <p class="text-secondary mb-0">Comprobante de la sucursal del encargado.</p>
+            <h1>@SharedLocalizer[editandoProforma ? "Invoice_EditProforma" : "Invoice_Create"]</h1>
+            <p class="text-secondary mb-0">
+                @SharedLocalizer[editandoProforma
+                    ? "Invoice_EditProformaDescription"
+                    : "Invoice_ReceiptDescription"]
+            </p>
         </div>
         <div class="text-end">
             <span class="badge bg-info fs-6 d-block mb-1">@Model.SucursalNombre</span>
-            <span class="badge bg-secondary fs-6">Fecha: @DateTime.Today.ToString("dd/MM/yyyy")</span>
+            <span class="badge bg-secondary fs-6">@SharedLocalizer["Common_Date"]: @DateTime.Today.ToString("dd/MM/yyyy")</span>
         </div>
     </div>
 
-    <form asp-action="Create" method="post" class="maintenance-form" id="facturaForm" novalidate>
+    <form asp-action="@accionFormulario" method="post" class="maintenance-form" id="facturaForm" novalidate>
         @Html.AntiForgeryToken()
+        @if (editandoProforma)
+        {
+            <input asp-for="Factura.FacturaId" type="hidden" />
+        }
         <input asp-for="Factura.ReservaId" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-        <div class="maintenance-section">Encabezado</div>
+        <div class="maintenance-section">@SharedLocalizer["Invoice_Header"]</div>
         <div class="row">
             <div class="col-md-6 form-group">
-                <label asp-for="Factura.ClienteId" class="form-label">Cliente</label>
-                <select asp-for="Factura.ClienteId" class="form-select" id="clienteFactura">
-                    <option value="0">Seleccione un cliente</option>
+                <label asp-for="Factura.ClienteId" class="form-label">@SharedLocalizer["Common_Customer"]</label>
+                <select asp-for="Factura.ClienteId"
+                        class="form-select"
+                        id="clienteFactura"
+                        disabled="@editandoProforma">
+                    <option value="0">@SharedLocalizer["Invoice_SelectCustomer"]</option>
                     @foreach (var cliente in Model.Clientes)
                     {
                         <option value="@cliente.UsuarioId" data-email="@cliente.CorreoElectronico">@cliente.Nombre</option>
                     }
                 </select>
+                @if (editandoProforma)
+                {
+                    <input type="hidden"
+                           name="Factura.ClienteId"
+                           value="@Model.Factura.ClienteId" />
+                }
                 <span asp-validation-for="Factura.ClienteId" class="text-danger"></span>
-                <div id="correoCliente" class="form-text">Seleccione un cliente para ver su correo.</div>
+                <div id="correoCliente" class="form-text">@SharedLocalizer["Invoice_SelectCustomerEmail"]</div>
             </div>
             <div class="col-md-6 form-group">
-                <label class="form-label">Encargado</label>
+                <label class="form-label">@SharedLocalizer["Invoice_Manager"]</label>
                 <input class="form-control" value="@Model.EncargadoNombre" readonly />
             </div>
             <input asp-for="Factura.EstadoFactura" type="hidden" />
         </div>
 
         <div class="maintenance-section d-flex justify-content-between align-items-center">
-            <span>Detalle de la factura</span>
-            <button type="button" class="btn btn-outline-info btn-sm" id="agregarLinea">
-                <i class="bi bi-plus-circle"></i> Agregar línea
+            <span>@SharedLocalizer["Common_InvoiceDetail"]</span>
+            <button type="button" class="btn btn-maintenance-back btn-sm" id="agregarLinea">
+                <i class="bi bi-plus-circle"></i> @SharedLocalizer["Invoice_AddLine"]
             </button>
         </div>
         <div id="facturaLineasError" class="text-danger mb-2"></div>
@@ -56,9 +77,9 @@
             <table class="table align-middle" id="tablaLineas">
                 <thead>
                     <tr>
-                        <th>Servicio y producto adicional</th>
-                        <th style="width: 180px;">Cantidad</th>
-                        <th class="text-end">Subtotal</th>
+                        <th>@SharedLocalizer["Invoice_ServiceAndProduct"]</th>
+                        <th style="width: 180px;">@SharedLocalizer["Common_Quantity"]</th>
+                        <th class="text-end">@SharedLocalizer["Common_Subtotal"]</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -69,11 +90,11 @@
         <div class="row justify-content-end">
             <div class="col-md-5">
                 <dl class="row">
-                    <dt class="col-7">Subtotal</dt>
+                    <dt class="col-7">@SharedLocalizer["Common_Subtotal"]</dt>
                     <dd class="col-5 text-end" id="subtotal">₡0</dd>
-                    <dt class="col-7">Impuesto (13%)</dt>
+                    <dt class="col-7">@SharedLocalizer["Invoice_TaxRate"]</dt>
                     <dd class="col-5 text-end" id="impuesto">₡0</dd>
-                    <dt class="col-7 fs-5">Total</dt>
+                    <dt class="col-7 fs-5">@SharedLocalizer["Common_Total"]</dt>
                     <dd class="col-5 text-end fs-5 fw-bold" id="total">₡0</dd>
                 </dl>
             </div>
@@ -81,9 +102,13 @@
 
         <div class="form-actions">
             <a asp-action="Index" class="btn btn-maintenance-back">
-                <i class="bi bi-arrow-left"></i> Regresar
+                <i class="bi bi-arrow-left"></i> @SharedLocalizer["Invoice_Return"]
             </a>
-            <button type="submit" class="btn btn-primary">Registrar factura</button>
+            <button type="submit" class="btn btn-primary">
+                @SharedLocalizer[editandoProforma
+                    ? "Invoice_SaveProformaChanges"
+                    : "Invoice_Create"]
+            </button>
         </div>
     </form>
 </div>
@@ -94,17 +119,24 @@
         const serviciosFactura = @Html.Raw(JsonSerializer.Serialize(servicios));
         const productosFactura = @Html.Raw(JsonSerializer.Serialize(productos));
         const lineasIniciales = @Html.Raw(JsonSerializer.Serialize(Model.Factura.Lineas));
-        const formatoMoneda = value => `₡${Number(value).toLocaleString('es-CR', { maximumFractionDigits: 2 })}`;
+        const culturaActiva = @Html.Raw(JsonSerializer.Serialize(System.Globalization.CultureInfo.CurrentCulture.Name));
+        const formatoMoneda = value => `₡${Number(value).toLocaleString(culturaActiva, { maximumFractionDigits: 2 })}`;
+        const textoSeleccioneServicio = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_SelectService"].Value));
+        const textoNinguno = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_None"].Value));
+        const textoCorreo = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_Email", "{0}"].Value));
+        const textoSeleccioneCliente = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_SelectCustomerEmail"].Value));
+        const textoCantidadInvalida = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_QuantityError"].Value));
+        const textoServicioRequerido = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_SelectValidService"].Value));
 
         function serviciosHtml(valor) {
-            return `<option value="">Seleccione un servicio</option>` +
+            return `<option value="">${textoSeleccioneServicio}</option>` +
                 serviciosFactura.map(item =>
                     `<option value="${item.id}" data-price="${item.precio}" ${valor === item.id ? 'selected' : ''}>${item.nombre}</option>`
                 ).join('');
         }
 
         function productosHtml(valor) {
-            return `<option value="">Ninguno</option>` +
+            return `<option value="">${textoNinguno}</option>` +
                 productosFactura.map(item =>
                     `<option value="${item.id}" data-price="${item.precio}" ${valor === item.id ? 'selected' : ''}>${item.nombre}</option>`
                 ).join('');
@@ -139,10 +171,10 @@
                     <select class="form-select linea-producto">${productosHtml(productoId)}</select>
                 </td>
                 <td>
-                    <label class="form-label small mb-1">Servicio</label>
+                    <label class="form-label small mb-1">${@Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Common_Service"].Value))}</label>
                     <input type="number" min="1" max="9999" step="1" value="${cantidad}"
                            class="form-control cantidad-servicio mb-2" />
-                    <label class="form-label small mb-1">Producto</label>
+                    <label class="form-label small mb-1">${@Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Common_Product"].Value))}</label>
                     <input type="number" min="0" step="1" value="${cantidad}"
                            class="form-control cantidad-producto" />
                 </td>
@@ -164,7 +196,7 @@
         document.getElementById('clienteFactura').addEventListener('change', event => {
             const option = event.target.options[event.target.selectedIndex];
             document.getElementById('correoCliente').textContent =
-                option.dataset.email ? `Correo: ${option.dataset.email}` : 'Seleccione un cliente para ver su correo.';
+                option.dataset.email ? textoCorreo.replace("{0}", option.dataset.email) : textoSeleccioneCliente;
         });
 
         if (lineasIniciales.length > 0) {
@@ -213,8 +245,8 @@
                 event.preventDefault();
                 document.getElementById('facturaLineasError').textContent =
                     tieneCantidadInvalida
-                        ? 'La cantidad debe ser un número entero entre 1 y 9999.'
-                        : 'Seleccione al menos un servicio y coloque una cantidad válida.';
+                        ? textoCantidadInvalida
+                        : textoServicioRequerido;
             } else {
                 document.getElementById('facturaLineasError').textContent = '';
             }

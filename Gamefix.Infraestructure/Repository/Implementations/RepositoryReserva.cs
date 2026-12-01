@@ -36,11 +36,57 @@ public class RepositoryReserva : IRepositoryReserva
             .ToListAsync();
     }
 
+    public async Task<ICollection<Reserva>> ListByClienteAsync(
+        int clienteId,
+        DateTime? fecha = null)
+    {
+        var query = Query()
+            .Where(reserva => reserva.ClienteId == clienteId)
+            .AsQueryable();
+
+        if (fecha.HasValue)
+        {
+            var siguiente = fecha.Value.Date.AddDays(1);
+            query = query.Where(reserva =>
+                reserva.FechaHoraInicio >= fecha.Value.Date &&
+                reserva.FechaHoraInicio < siguiente);
+        }
+
+        return await query
+            .OrderByDescending(reserva => reserva.FechaHoraInicio)
+            .ToListAsync();
+    }
+
     public async Task<Reserva?> FindByIdAsync(int id, int sucursalId)
     {
         return await Query()
             .FirstOrDefaultAsync(reserva =>
                 reserva.ReservaId == id && reserva.SucursalId == sucursalId);
+    }
+
+    public async Task<Reserva?> FindByIdForClienteAsync(int id, int clienteId)
+    {
+        return await Query()
+            .FirstOrDefaultAsync(reserva =>
+                reserva.ReservaId == id && reserva.ClienteId == clienteId);
+    }
+
+    public async Task<bool> ConfirmarReservaClienteAsync(int id, int clienteId)
+    {
+        var reserva = await _context.Reserva
+            .FirstOrDefaultAsync(item =>
+                item.ReservaId == id &&
+                item.ClienteId == clienteId &&
+                item.EstadoReservaId == 1 &&
+                item.NotificacionEnviada);
+
+        if (reserva is null)
+            return false;
+
+        reserva.EstadoReservaId = 2;
+        reserva.FechaActualizacion = DateTime.Now;
+        await _context.SaveChangesAsync();
+        return true;
     }
 
     public async Task<ICollection<Usuario>> ListClientesAsync() =>
@@ -50,10 +96,25 @@ public class RepositoryReserva : IRepositoryReserva
             .AsNoTracking()
             .ToListAsync();
 
+    public Task<Usuario?> FindClienteAsync(int clienteId) =>
+        _context.Usuario
+            .AsNoTracking()
+            .FirstOrDefaultAsync(usuario =>
+                usuario.UsuarioId == clienteId &&
+                usuario.RolId == 3 &&
+                usuario.Activo);
+
     public async Task<ICollection<Servicio>> ListServiciosAsync() =>
         await _context.Servicio
             .Where(servicio => servicio.Activo)
             .OrderBy(servicio => servicio.Nombre)
+            .AsNoTracking()
+            .ToListAsync();
+
+    public async Task<ICollection<Sucursal>> ListSucursalesActivasAsync() =>
+        await _context.Sucursal
+            .Where(sucursal => sucursal.Activa)
+            .OrderBy(sucursal => sucursal.Nombre)
             .AsNoTracking()
             .ToListAsync();
 

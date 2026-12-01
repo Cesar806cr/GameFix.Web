@@ -5,17 +5,35 @@ using Gamefix.Infraestructure.Data;
 using Gamefix.Infraestructure.Repository.Implementations;
 using Gamefix.Infraestructure.Repository.Interfaces;
 using Gamefix.Web.Middleware;
+using Gamefix.Web.BackgroundServices;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events;
 using System.Text;
-using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Paso 1: registrar recursos .resx, vistas localizadas y anotaciones de datos.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (_, factory) =>
+            factory.Create(typeof(Gamefix.Web.SharedResource));
+    });
+
+// Paso 2: conservar es-CR como idioma predeterminado y habilitar inglés (en-US).
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var supportedCultures = new[] { "es-CR", "en-US" };
+    options.SetDefaultCulture("es-CR")
+        .AddSupportedCultures(supportedCultures)
+        .AddSupportedUICultures(supportedCultures);
+});
 
 // Configurar Repository
 builder.Services.AddTransient<IRepositoryProducto, RepositoryProducto>();
@@ -24,6 +42,7 @@ builder.Services.AddTransient<IRepositoryReserva, RepositoryReserva>();
 builder.Services.AddTransient<IRepositoryServicio, RepositoryServicio>();
 builder.Services.AddTransient<IRepositorySucursal, RepositorySucursal>();
 builder.Services.AddTransient<IRepositoryAgenda, RepositoryAgenda>();
+builder.Services.AddTransient<IRepositoryNotificacion, RepositoryNotificacion>();
 
 // Configurar Services
 builder.Services.AddTransient<IServiceProducto, ServiceProducto>();
@@ -32,6 +51,10 @@ builder.Services.AddTransient<IServiceReserva, ServiceReserva>();
 builder.Services.AddTransient<IServiceServicio, ServiceServicio>();
 builder.Services.AddTransient<IServiceSucursal, ServiceSucursal>();
 builder.Services.AddTransient<IServiceAgenda, ServiceAgenda>();
+builder.Services.AddTransient<IServiceNotificacion, ServiceNotificacion>();
+
+// Registrar la tarea de fondo que procesa los recordatorios de reservas.
+builder.Services.AddHostedService<ProcesarRecordatoriosCronService>();
 
 // Configurar AutoMapper
 builder.Services.AddAutoMapper(
@@ -119,13 +142,6 @@ var logger = new LoggerConfiguration()
 builder.Host.UseSerilog(logger);
 
 var app = builder.Build();
-var culturaEspañola = new CultureInfo("es-CR");
-app.UseRequestLocalization(new RequestLocalizationOptions
-{
-    DefaultRequestCulture = new RequestCulture(culturaEspañola),
-    SupportedCultures = [culturaEspañola],
-    SupportedUICultures = [culturaEspañola]
-});
 //Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -148,6 +164,11 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+// Paso 3: aplicar la cultura de la cookie antes de ejecutar controladores y vistas.
+var localizationOptions = app.Services
+    .GetRequiredService<IOptions<RequestLocalizationOptions>>();
+app.UseRequestLocalization(localizationOptions.Value);
 
 app.UseAuthorization();
 

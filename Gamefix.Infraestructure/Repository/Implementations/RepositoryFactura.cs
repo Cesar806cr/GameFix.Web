@@ -111,6 +111,41 @@ public class RepositoryFactura : IRepositoryFactura
         await _context.SaveChangesAsync();
     }
 
+    public async Task<bool> UpdateProformaAsync(
+        int facturaId,
+        int sucursalId,
+        int usuarioRegistroId,
+        ICollection<DetalleFactura> detalles,
+        decimal subtotal,
+        decimal impuesto,
+        decimal total)
+    {
+        var proforma = await _context.Factura
+            .Include(factura => factura.DetalleFactura)
+            .FirstOrDefaultAsync(factura =>
+                factura.FacturaId == facturaId &&
+                factura.SucursalId == sucursalId &&
+                factura.EsProforma);
+
+        if (proforma is null)
+            return false;
+
+        _context.DetalleFactura.RemoveRange(proforma.DetalleFactura);
+        foreach (var detalle in detalles)
+        {
+            detalle.FacturaId = proforma.FacturaId;
+            _context.DetalleFactura.Add(detalle);
+        }
+
+        proforma.UsuarioRegistroId = usuarioRegistroId;
+        proforma.Subtotal = subtotal;
+        proforma.Impuesto = impuesto;
+        proforma.Total = total;
+
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
     private IQueryable<Factura> Query()
     {
         return _context.Factura
