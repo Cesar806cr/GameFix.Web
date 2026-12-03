@@ -33,8 +33,7 @@
                 <div class="card-footer bg-transparent border-0">
                     <a class="btn btn-primary"
                        asp-action="Details"
-                       asp-route-id="@item.ServicioId"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
+                       asp-route-id="@item.ServicioId">
                         @SharedLocalizer["Common_Details"]
                     </a>
                 </div>

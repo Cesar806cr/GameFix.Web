@@ -1,0 +1,140 @@
+@using System.Text.Json
+@model Gamefix.Application.DTOs.ReservaReprogramarFormularioDTO
+
+@{
+    ViewData["Title"] = SharedLocalizer["Reservation_RescheduleTitle"];
+    var fechaMinima = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+    var horaInicial = Model.Reserva.HoraInicio.ToString("HH:mm");
+}
+
+<div class="maintenance-form-page">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1>@SharedLocalizer["Reservation_RescheduleTitle"]</h1>
+            <p class="text-secondary mb-0">
+                @SharedLocalizer["Reservation_RescheduleDescription", Model.CodigoReserva]
+            </p>
+        </div>
+        <span class="badge bg-info fs-6">@Model.SucursalNombre</span>
+    </div>
+
+    <form asp-action="Reprogramar" method="post" class="maintenance-form">
+        @Html.AntiForgeryToken()
+        <input asp-for="ReservaId" type="hidden" />
+        <input asp-for="Reserva.ReservaId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="maintenance-section">@SharedLocalizer["Common_AppointmentDetails"]</div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.ServicioId" class="form-label">@SharedLocalizer["Common_Service"]</label>
+                <select asp-for="Reserva.ServicioId" class="form-select" id="servicio">
+                    <option value="0">@SharedLocalizer["Invoice_SelectService"]</option>
+                    @foreach (var servicio in Model.Servicios)
+                    {
+                        <option value="@servicio.ServicioId"
+                                data-duration="@servicio.DuracionMinutos">
+                            @servicio.Nombre
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="Reserva.ServicioId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.Fecha" class="form-label">@SharedLocalizer["Common_Date"]</label>
+                <input asp-for="Reserva.Fecha"
+                       type="date"
+                       min="@fechaMinima"
+                       lang="en-US"
+                       class="form-control" />
+                <span asp-validation-for="Reserva.Fecha" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.HoraInicio" class="form-label">@SharedLocalizer["Common_StartTime"]</label>
+                <select asp-for="Reserva.HoraInicio" class="form-select" id="horaInicio">
+                    <option value="">@SharedLocalizer["Reservation_SelectTime"]</option>
+                </select>
+                <span asp-validation-for="Reserva.HoraInicio" class="text-danger"></span>
+                <div id="horasMensaje" class="form-text"></div>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="Reserva.Motivo" class="form-label">@SharedLocalizer["Reservation_RescheduleReason"]</label>
+                <textarea asp-for="Reserva.Motivo" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Reserva.Motivo" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Details"
+               asp-route-id="@Model.ReservaId"
+               class="btn btn-maintenance-back">
+                <i class="bi bi-arrow-left"></i> @SharedLocalizer["Common_BackToList"]
+            </a>
+            <button type="submit" class="btn btn-primary">
+                @SharedLocalizer["Reservation_RescheduleAction"]
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const fechaReserva = document.getElementById('Reserva_Fecha');
+        const servicioReserva = document.getElementById('servicio');
+        const horaReserva = document.getElementById('horaInicio');
+        const mensajeHoras = document.getElementById('horasMensaje');
+        const reservaId = @Model.ReservaId;
+        const horaInicial = @Html.Raw(JsonSerializer.Serialize(horaInicial));
+        const endpointHoras = @Html.Raw(JsonSerializer.Serialize(
+            Url.Action("HorasDisponibles", "Reserva")));
+        const textoConsultando = @Html.Raw(JsonSerializer.Serialize(
+            SharedLocalizer["Reservation_ConsultingAvailability"].Value));
+        const textoSinHoras = @Html.Raw(JsonSerializer.Serialize(
+            SharedLocalizer["Reservation_NoAvailability"].Value));
+        const textoError = @Html.Raw(JsonSerializer.Serialize(
+            SharedLocalizer["Reservation_AvailabilityError"].Value));
+
+        async function cargarHoras() {
+            horaReserva.innerHTML = '';
+            horaReserva.add(new Option(
+                @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Reservation_SelectTime"].Value)),
+                ''));
+            mensajeHoras.textContent = '';
+
+            if (!fechaReserva.value || Number(servicioReserva.value) <= 0)
+                return;
+
+            mensajeHoras.textContent = textoConsultando;
+            const parametros = new URLSearchParams({
+                fecha: fechaReserva.value,
+                servicioId: servicioReserva.value,
+                reservaId: reservaId
+            });
+
+            try {
+                const respuesta = await fetch(`${endpointHoras}?${parametros}`);
+                if (!respuesta.ok)
+                    throw new Error(`Availability request failed: ${respuesta.status}`);
+
+                const horas = await respuesta.json();
+                if (horas.length === 0) {
+                    mensajeHoras.textContent = textoSinHoras;
+                    return;
+                }
+
+                horas.forEach(hora => {
+                    horaReserva.add(new Option(hora, hora, false, hora === horaInicial));
+                });
+                mensajeHoras.textContent = '';
+            } catch (error) {
+                mensajeHoras.textContent = textoError;
+                console.error(error);
+            }
+        }
+
+        fechaReserva.addEventListener('change', cargarHoras);
+        servicioReserva.addEventListener('change', cargarHoras);
+        cargarHoras();
+    </script>
+}

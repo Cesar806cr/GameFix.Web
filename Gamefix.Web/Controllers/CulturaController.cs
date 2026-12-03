@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Gamefix.Web.Controllers
 {
+    [AllowAnonymous]
     public class CulturaController : Controller
     {
         private static readonly HashSet<string> SupportedCultures =

@@ -2,9 +2,11 @@ using Gamefix.Application.DTOs;
 using Gamefix.Application.Services.Interfaces;
 using Gamefix.Web.Util;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Gamefix.Web.Controllers;
 
+[Authorize(Roles = "Administrador")]
 public class SucursalController : Controller
 {
     private readonly IServiceSucursal _service;

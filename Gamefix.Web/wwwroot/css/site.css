@@ -55,6 +55,130 @@ body {
   color: #fff;
 }
 
+.reservation-details-page {
+  width: calc(100% - 2rem);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+}
+
+.reservation-details-page > h1 {
+  margin-bottom: 0;
+}
+
+.reservation-details-list {
+  display: grid;
+  grid-template-columns: minmax(0, .35fr) minmax(0, .65fr);
+  column-gap: .5rem;
+  margin-bottom: 0;
+}
+
+.reservation-details-list dt,
+.reservation-details-list dd {
+  min-width: 0;
+  margin: 0;
+  padding: .45rem .25rem;
+  overflow-wrap: anywhere;
+}
+
+.reservation-invoice-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 220px);
+  align-items: end;
+  gap: 1.5rem;
+  margin-top: .75rem;
+}
+
+.reservation-invoice-reference {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.reservation-invoice-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  row-gap: .25rem;
+  margin: 0;
+}
+
+.reservation-invoice-totals dt,
+.reservation-invoice-totals dd {
+  margin: 0;
+  padding: .25rem 0;
+}
+
+.reservation-invoice-totals dd {
+  text-align: right;
+}
+
+.reservation-actions,
+.reservation-action-form {
+  display: flex;
+  align-items: stretch;
+  gap: .65rem;
+}
+
+.reservation-actions {
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.reservation-action-form {
+  margin: 0;
+}
+
+.reservation-actions .btn,
+.reservation-status-form .form-select {
+  width: 180px;
+  height: 44px;
+}
+
+.reservation-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  line-height: 1.1;
+}
+
+.reservation-status-form .form-select {
+  flex: 0 0 180px;
+}
+
+@media (max-width: 700px) {
+  .reservation-invoice-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .reservation-invoice-totals {
+    width: 100%;
+    max-width: 220px;
+    margin-left: auto;
+  }
+
+  .reservation-actions > .btn,
+  .reservation-actions > .reservation-action-form {
+    flex: 1 1 100%;
+  }
+
+  .reservation-actions .btn,
+  .reservation-status-form .form-select {
+    width: 100%;
+  }
+
+  .reservation-status-form {
+    flex-direction: column;
+  }
+
+  .reservation-status-form .form-select {
+    flex-basis: auto;
+  }
+}
+
 .invoice-container {
   margin: 2rem auto;
   padding: 2rem;

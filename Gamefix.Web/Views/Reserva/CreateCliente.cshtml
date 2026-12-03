@@ -1,7 +1,6 @@
 @model Gamefix.Application.DTOs.ReservaFormularioDTO
 
 @{
-    ViewData["EsCliente"] = true;
     ViewData["Title"] = SharedLocalizer["Reservation_RegisterTitle"];
 }
 
@@ -70,7 +69,7 @@
                 </label>
                 <input asp-for="Reserva.Fecha" type="date"
                        min="@DateTime.Today.ToString("yyyy-MM-dd")"
-                       lang="@System.Globalization.CultureInfo.CurrentUICulture.Name"
+                       lang="en-US"
                        class="form-control" />
                 <span asp-validation-for="Reserva.Fecha" class="text-danger"></span>
             </div>

@@ -12,8 +12,8 @@
         <div class="row">
             <div class="col-md-6 form-group"><label asp-for="SucursalId" class="form-label">@SharedLocalizer["Common_Store"]</label><select asp-for="SucursalId" class="form-select" asp-items="@(new SelectList(sucursales, "SucursalId", "Nombre"))"></select></div>
             <div class="col-md-6 form-group"><label asp-for="Motivo" class="form-label"></label><input asp-for="Motivo" class="form-control" /><span asp-validation-for="Motivo" class="text-danger"></span></div>
-            <div class="col-md-6 form-group"><label asp-for="FechaInicio" class="form-label">@SharedLocalizer["Calendar_StartDate"]</label><input asp-for="FechaInicio" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" /></div>
-            <div class="col-md-6 form-group"><label asp-for="FechaFin" class="form-label">@SharedLocalizer["Calendar_EndDate"]</label><input asp-for="FechaFin" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" /></div>
+            <div class="col-md-6 form-group"><label asp-for="FechaInicio" class="form-label">@SharedLocalizer["Calendar_StartDate"]</label><input asp-for="FechaInicio" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" lang="en-US" class="form-control" /></div>
+            <div class="col-md-6 form-group"><label asp-for="FechaFin" class="form-label">@SharedLocalizer["Calendar_EndDate"]</label><input asp-for="FechaFin" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" lang="en-US" class="form-control" /></div>
             <div class="col-md-6 form-group"><label asp-for="HoraInicio" class="form-label">@SharedLocalizer["Calendar_StartTimeOptional"]</label><input asp-for="HoraInicio" type="time" step="3600" class="form-control" /></div>
             <div class="col-md-6 form-group"><label asp-for="HoraFin" class="form-label">@SharedLocalizer["Calendar_EndTimeOptional"]</label><input asp-for="HoraFin" type="time" step="3600" class="form-control" /></div>
         </div>

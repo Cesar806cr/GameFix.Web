@@ -2,9 +2,11 @@ using System.Diagnostics;
 using Gamefix.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Gamefix.Web.Controllers
 {
+    [AllowAnonymous]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -14,17 +16,9 @@ namespace Gamefix.Web.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index(bool? modoCliente = null)
-        {
-            ViewData["EsCliente"] = modoCliente ?? true;
-            return View();
-        }
+        public IActionResult Index() => View();
 
-        public IActionResult Privacy(bool? modoCliente = null)
-        {
-            ViewData["EsCliente"] = modoCliente ?? true;
-            return View();
-        }
+        public IActionResult Privacy() => View();
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

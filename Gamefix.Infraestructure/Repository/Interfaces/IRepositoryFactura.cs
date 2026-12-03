@@ -1,12 +1,21 @@
 using Gamefix.Infraestructure.Models;
+using Gamefix.Infraestructure.Repository.Models;
 
 namespace Gamefix.Infraestructure.Repository.Interfaces;
 
 public interface IRepositoryFactura
 {
-    Task<ICollection<Factura>> ListAsync(int sucursalId, int? clienteId = null, DateTime? fecha = null);
-    Task<Factura?> FindByIdAsync(int id, int sucursalId);
+    Task<ICollection<Factura>> ListAsync(
+        int? sucursalId,
+        int? clienteId = null,
+        DateTime? fecha = null,
+        string? reservaCodigo = null,
+        int? encargadoId = null,
+        string? estadoFactura = null);
+    Task<IReadOnlyList<ProductoMasVendidoResultado>> ObtenerProductosMasVendidosAsync(int? sucursalId);
+    Task<Factura?> FindByIdAsync(int id, int? sucursalId, int? clienteId = null);
     Task<ICollection<Usuario>> ListClientesAsync();
+    Task<ICollection<Usuario>> ListEncargadosAsync(int? sucursalId);
     Task<Usuario?> FindUsuarioAsync(int usuarioId);
     Task<Sucursal?> FindSucursalAsync(int sucursalId);
     Task<ICollection<Servicio>> ListServiciosAsync();

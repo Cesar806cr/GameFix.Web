@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = SharedLocalizer["Account_AccessDeniedTitle"];
+}
+
+<div class="container py-5 text-center">
+    <h1>@SharedLocalizer["Account_AccessDeniedTitle"]</h1>
+    <p>@SharedLocalizer["Account_AccessDeniedMessage"]</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+        @SharedLocalizer["Navigation_Home"]
+    </a>
+</div>

@@ -1,0 +1,45 @@
+@model IEnumerable<Gamefix.Application.DTOs.UsuarioAdministracionDTO>
+
+@{
+    ViewData["Title"] = SharedLocalizer["Account_ManagersTitle"];
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h1>@SharedLocalizer["Account_UsersTitle"]</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        @SharedLocalizer["Account_CreateManager"]
+    </a>
+</div>
+
+<table class="table table-hover align-middle mt-4">
+    <thead>
+        <tr>
+            <th>@SharedLocalizer["Common_Name"]</th>
+            <th>@SharedLocalizer["Common_Email"]</th>
+            <th>@SharedLocalizer["Account_Role"]</th>
+            <th>@SharedLocalizer["Common_Store"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.Nombre</td>
+                <td>@usuario.CorreoElectronico</td>
+                <td>@usuario.RolNombre</td>
+                <td>@(usuario.SucursalNombre ?? SharedLocalizer["Account_UnassignedBranch"].Value)</td>
+                <td class="text-end">
+                    @if (usuario.RolNombre != "Administrador")
+                    {
+                        <a asp-action="RestablecerContrasena"
+                           asp-route-id="@usuario.UsuarioId"
+                           class="btn btn-outline-primary btn-sm">
+                            @SharedLocalizer["Account_ResetPasswordButton"]
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

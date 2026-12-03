@@ -24,9 +24,26 @@ public class FacturaProfile : Profile
             .ForMember(dest => dest.SucursalCorreo,
                 opt => opt.MapFrom(src => src.Sucursal.CorreoElectronico))
             .ForMember(dest => dest.EncargadoNombre,
-                opt => opt.MapFrom(src => src.UsuarioRegistro.Nombre))
+                opt => opt.Ignore())
+            .ForMember(dest => dest.ReservaCodigo,
+                opt => opt.MapFrom(src => src.Reserva == null
+                    ? null
+                    : src.Reserva.CodigoReserva))
+            .ForMember(dest => dest.FechaAtencion,
+                opt => opt.MapFrom(src => src.Reserva == null
+                    ? (DateTime?)null
+                    : src.Reserva.FechaHoraInicio))
             .ForMember(dest => dest.Detalles,
-                opt => opt.MapFrom(src => src.DetalleFactura));
+                opt => opt.MapFrom(src => src.DetalleFactura))
+            .AfterMap((src, dest) =>
+            {
+                dest.EncargadoNombre = string.Join(", ", src.Sucursal.Usuario
+                    .Where(usuario =>
+                        usuario.Activo &&
+                        usuario.Rol.Nombre == "Encargado")
+                    .OrderBy(usuario => usuario.Nombre)
+                    .Select(usuario => usuario.Nombre));
+            });
 
         CreateMap<DetalleFactura, FacturaDetalleDTO>()
             .ForMember(dest => dest.ServicioId,

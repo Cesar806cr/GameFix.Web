@@ -4,18 +4,12 @@
 }
 <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
     <div class="container-fluid">
-
-        <a class="navbar-brand d-flex align-items-center"
-           asp-controller="Home"
-           asp-action="Index"
-           asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
-
+        <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
             <img src="~/images/logo.png"
                  alt="@SharedLocalizer["Common_LogoAlt"]"
                  width="70"
                  height="38"
                  class="me-2" />
-
             <span>Gamefix</span>
         </a>
 
@@ -31,149 +25,42 @@
 
         <div class="collapse navbar-collapse" id="navbarGamefix">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                 <li class="nav-item">
-                    <a class="nav-link"
-                       asp-controller="Home"
-                       asp-action="Index"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
-                        <i class="bi bi-house"></i>
-                        @SharedLocalizer["Navigation_Home"]
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house"></i> @SharedLocalizer["Navigation_Home"]
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link"
-                       asp-controller="Producto"
-                       asp-action="Index"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
-                        <i class="bi bi-box-seam"></i>
-                        @SharedLocalizer["Navigation_Products"]
+                    <a class="nav-link" asp-controller="Producto" asp-action="Index">
+                        <i class="bi bi-box-seam"></i> @SharedLocalizer["Navigation_Products"]
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link"
-                       asp-controller="Servicio"
-                       asp-action="Index"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
-                        <i class="bi bi-tools"></i>
-                        @SharedLocalizer["Navigation_Services"]
+                    <a class="nav-link" asp-controller="Servicio" asp-action="Index">
+                        <i class="bi bi-tools"></i> @SharedLocalizer["Navigation_Services"]
                     </a>
                 </li>
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       asp-controller="Reserva"
-                       asp-action="MisReservas">
-                        <i class="bi bi-calendar-check"></i>
-                        @SharedLocalizer["Navigation_ClientReservations"]
-                    </a>
-                </li>
-
-                @if (ViewData["EsCliente"] is true)
+                @if (User.IsInRole("Cliente"))
                 {
                     <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Reserva"
-                           asp-action="CrearReservaCliente">
-                            <i class="bi bi-calendar-plus"></i>
-                            @SharedLocalizer["Reservation_RegisterTitle"]
+                        <a class="nav-link" asp-controller="Reserva" asp-action="MisReservas">
+                            <i class="bi bi-calendar-check"></i> @SharedLocalizer["Navigation_ClientReservations"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Reserva" asp-action="CrearReservaCliente">
+                            <i class="bi bi-calendar-plus"></i> @SharedLocalizer["Reservation_RegisterTitle"]
                         </a>
                     </li>
                 }
-                else
-                {
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle"
-                       href="#"
-                       role="button"
-                       data-bs-toggle="dropdown"
-                       aria-expanded="false">
-                        <i class="bi bi-tools"></i>
-                        @SharedLocalizer["Navigation_Maintenance"]
-                    </a>
-
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Producto"
-                               asp-action="IndexAdmin">
-                                <i class="bi bi-box-seam"></i>
-                                @SharedLocalizer["Navigation_Products"]
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Servicio"
-                               asp-action="IndexAdmin">
-                                <i class="bi bi-tools"></i>
-                                @SharedLocalizer["Navigation_Services"]
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Sucursal"
-                               asp-action="Index">
-                                <i class="bi bi-shop"></i>
-                                @SharedLocalizer["Navigation_Branches"]
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Agenda"
-                               asp-action="Index">
-                                <i class="bi bi-calendar-week"></i>
-                                @SharedLocalizer["Navigation_Schedule"]
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle"
-                       href="#"
-                       role="button"
-                       data-bs-toggle="dropdown"
-                       aria-expanded="false">
-                        <i class="bi bi-gear-fill"></i>
-                        @SharedLocalizer["Navigation_Processes"]
-                    </a>
-
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Factura"
-                               asp-action="Index">
-                                <i class="bi bi-receipt"></i>
-                                @SharedLocalizer["Navigation_Billing"]
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Reserva"
-                               asp-action="Index">
-                                <i class="bi bi-calendar-check"></i>
-                                @SharedLocalizer["Navigation_Reservations"]
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                }
-
                 <li class="nav-item">
-                    <a class="nav-link"
-                       asp-controller="Home"
-                       asp-action="Privacy"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)">
-                        <i class="bi bi-shield-lock"></i>
-                        @SharedLocalizer["Navigation_Privacy"]
+                    <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                        <i class="bi bi-shield-lock"></i> @SharedLocalizer["Navigation_Privacy"]
                     </a>
                 </li>
-
             </ul>
 
-            @* Paso 6: enviar la cultura elegida y volver a la página actual. *@
-            <div class="dropdown">
+            <div class="dropdown me-3">
                 <button class="btn btn-primary dropdown-toggle"
                         type="button"
                         data-bs-toggle="dropdown"
@@ -201,6 +88,24 @@
                     </li>
                 </ul>
             </div>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="navbar-text me-3">@User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="LogOut" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-light">@SharedLocalizer["Navigation_SignOut"]</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary me-2">
+                    @SharedLocalizer["Account_LoginButton"]
+                </a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary">
+                    @SharedLocalizer["Account_RegisterClient"]
+                </a>
+            }
         </div>
     </div>
 </nav>

@@ -14,6 +14,7 @@ public class RepositorySucursal : IRepositorySucursal
     public async Task<ICollection<Sucursal>> ListAsync() =>
         await _context.Sucursal
             .Include(sucursal => sucursal.Usuario)
+                .ThenInclude(usuario => usuario.Rol)
             .OrderBy(sucursal => sucursal.Nombre)
             .AsNoTracking()
             .ToListAsync();
@@ -21,13 +22,14 @@ public class RepositorySucursal : IRepositorySucursal
     public async Task<Sucursal?> FindByIdAsync(int id) =>
         await _context.Sucursal
             .Include(sucursal => sucursal.Usuario)
+                .ThenInclude(usuario => usuario.Rol)
             .FirstOrDefaultAsync(sucursal => sucursal.SucursalId == id);
 
     public async Task<ICollection<Usuario>> ListEncargadosDisponiblesAsync(int? sucursalId) =>
         await _context.Usuario
             .Include(usuario => usuario.Rol)
             .Where(usuario => usuario.Activo &&
-                              usuario.RolId == 2 &&
+                              usuario.Rol.Nombre == "Encargado" &&
                               (usuario.SucursalId == null ||
                                (sucursalId.HasValue && usuario.SucursalId == sucursalId)))
             .OrderBy(usuario => usuario.Nombre)
@@ -46,6 +48,7 @@ public class RepositorySucursal : IRepositorySucursal
     {
         var current = await _context.Sucursal
             .Include(sucursal => sucursal.Usuario)
+                .ThenInclude(usuario => usuario.Rol)
             .FirstAsync(sucursal => sucursal.SucursalId == entity.SucursalId);
 
         current.Nombre = entity.Nombre;
@@ -55,7 +58,7 @@ public class RepositorySucursal : IRepositorySucursal
         current.CorreoElectronico = entity.CorreoElectronico;
         current.Activa = entity.Activa;
 
-        foreach (var usuario in current.Usuario.Where(usuario => usuario.RolId == 2))
+        foreach (var usuario in current.Usuario.Where(usuario => usuario.Rol.Nombre == "Encargado"))
             usuario.SucursalId = null;
 
         await AssignEncargadosAsync(current, encargadoIds);
@@ -69,7 +72,8 @@ public class RepositorySucursal : IRepositorySucursal
             return;
 
         var usuarios = await _context.Usuario
-            .Where(usuario => ids.Contains(usuario.UsuarioId) && usuario.RolId == 2 &&
+            .Where(usuario => ids.Contains(usuario.UsuarioId) &&
+                              usuario.Rol.Nombre == "Encargado" &&
                               (usuario.SucursalId == null || usuario.SucursalId == sucursal.SucursalId))
             .ToListAsync();
 
