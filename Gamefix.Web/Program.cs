@@ -13,6 +13,10 @@ using System.Text;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
+using Gamefix.Infraestructure.Models;
+using Gamefix.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +39,24 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
         .AddSupportedUICultures(supportedCultures);
 });
 
+builder.Services
+.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+.AddCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.SlidingExpiration = true;
+});
+builder.Services.AddAuthorization();
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+builder.Services.AddDataProtection();
+builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
+builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+
 // Configurar Repository
 builder.Services.AddTransient<IRepositoryProducto, RepositoryProducto>();
 builder.Services.AddTransient<IRepositoryFactura, RepositoryFactura>();
@@ -43,6 +65,7 @@ builder.Services.AddTransient<IRepositoryServicio, RepositoryServicio>();
 builder.Services.AddTransient<IRepositorySucursal, RepositorySucursal>();
 builder.Services.AddTransient<IRepositoryAgenda, RepositoryAgenda>();
 builder.Services.AddTransient<IRepositoryNotificacion, RepositoryNotificacion>();
+builder.Services.AddTransient<IRepositoryUsuario, RepositoryUsuario>();
 
 // Configurar Services
 builder.Services.AddTransient<IServiceProducto, ServiceProducto>();
@@ -51,7 +74,9 @@ builder.Services.AddTransient<IServiceReserva, ServiceReserva>();
 builder.Services.AddTransient<IServiceServicio, ServiceServicio>();
 builder.Services.AddTransient<IServiceSucursal, ServiceSucursal>();
 builder.Services.AddTransient<IServiceAgenda, ServiceAgenda>();
+builder.Services.AddTransient<IServiceDashboard, ServiceDashboard>();
 builder.Services.AddTransient<IServiceNotificacion, ServiceNotificacion>();
+builder.Services.AddTransient<IServiceUsuario, ServiceUsuario>();
 
 // Registrar la tarea de fondo que procesa los recordatorios de reservas.
 builder.Services.AddHostedService<ProcesarRecordatoriosCronService>();
@@ -170,6 +195,7 @@ var localizationOptions = app.Services
     .GetRequiredService<IOptions<RequestLocalizationOptions>>();
 app.UseRequestLocalization(localizationOptions.Value);
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 //Activar Antiforgery para proteger contra ataques CSRF (Cross-Site Request Forgery)

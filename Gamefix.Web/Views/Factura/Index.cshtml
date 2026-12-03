@@ -8,36 +8,80 @@
 
 <div class="d-flex justify-content-between align-items-center">
     <h1>@SharedLocalizer["Invoice_History"]</h1>
-    <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-receipt"></i> @SharedLocalizer["Invoice_Create"]
-    </a>
+    @if (User.IsInRole("Encargado"))
+    {
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-receipt"></i> @SharedLocalizer["Invoice_Create"]
+        </a>
+    }
 </div>
 
-<form asp-action="Index" method="get" class="card card-body mt-3">
-    <div class="row g-3 align-items-end">
-        <div class="col-md-5">
-            <label class="form-label">@SharedLocalizer["Common_Customer"]</label>
-            <select name="clienteId" class="form-select">
-                <option value="">@SharedLocalizer["Invoice_AllCustomers"]</option>
-                @foreach (var cliente in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Clientes)
-                {
-                    <option value="@cliente.UsuarioId" selected="@(cliente.UsuarioId == (int?)ViewBag.ClienteId)">
-                        @cliente.Nombre
-                    </option>
-                }
-            </select>
+@if (!(bool)ViewBag.EsCliente)
+{
+    <form asp-action="Index" method="get" class="card card-body mt-3">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label">@SharedLocalizer["Common_Customer"]</label>
+                <select name="clienteId" class="form-select">
+                    <option value="">@SharedLocalizer["Invoice_AllCustomers"]</option>
+                    @foreach (var cliente in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Clientes)
+                    {
+                        <option value="@cliente.UsuarioId" selected="@(cliente.UsuarioId == (int?)ViewBag.ClienteId)">
+                            @cliente.Nombre
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-xl-2">
+                <label class="form-label">@SharedLocalizer["Common_Date"]</label>
+                <input type="date"
+                       name="fecha"
+                       value="@ViewBag.Fecha"
+                       class="form-control" />
+            </div>
+            <div class="col-md-6 col-xl-2">
+                <label class="form-label">@SharedLocalizer["Reservation_Code"]</label>
+                <input type="search"
+                       name="reservaCodigo"
+                       value="@ViewBag.ReservaCodigo"
+                       class="form-control" />
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <label class="form-label">@SharedLocalizer["Invoice_Manager"]</label>
+                <select name="encargadoId" class="form-select">
+                    <option value="">@SharedLocalizer["Invoice_AllManagers"]</option>
+                    @foreach (var encargado in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Encargados)
+                    {
+                        <option value="@encargado.UsuarioId" selected="@(encargado.UsuarioId == (int?)ViewBag.EncargadoId)">
+                            @encargado.Nombre
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-xl-2">
+                <label class="form-label">@SharedLocalizer["Common_Status"]</label>
+                <select name="estadoFactura" class="form-select">
+                    <option value="">@SharedLocalizer["Invoice_AllStatuses"]</option>
+                    <option value="Proforma" selected="@(ViewBag.EstadoFactura as string == "Proforma")">@SharedLocalizer["Invoice_Proforma"]</option>
+                    <option value="Pendiente" selected="@(ViewBag.EstadoFactura as string == "Pendiente")">@SharedLocalizer["Invoice_Pending"]</option>
+                    <option value="Pagada" selected="@(ViewBag.EstadoFactura as string == "Pagada")">@SharedLocalizer["Invoice_Paid"]</option>
+                    <option value="Anulada" selected="@(ViewBag.EstadoFactura as string == "Anulada")">@SharedLocalizer["Invoice_Voided"]</option>
+                </select>
+            </div>
         </div>
-        <div class="col-md-4">
-            <label class="form-label">@SharedLocalizer["Common_Date"]</label>
-            <input type="date" name="fecha" value="@ViewBag.Fecha" class="form-control" />
-        </div>
-        <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-outline-info flex-fill">@SharedLocalizer["Common_Filter"]</button>
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <button type="submit" class="btn btn-outline-info">@SharedLocalizer["Common_Filter"]</button>
             <a asp-action="Index" class="btn btn-outline-secondary">@SharedLocalizer["Common_Clear"]</a>
         </div>
-    </div>
-</form>
+    </form>
+}
 
+@if (!Model.Any())
+{
+    <p class="text-secondary mt-4">@SharedLocalizer["Invoice_NoResults"]</p>
+}
+else
+{
 <table class="table table-hover align-middle mt-4">
     <thead>
         <tr>
@@ -54,7 +98,7 @@
         {
             <tr>
                 <td>@item.NumeroFactura</td>
-                <td>@item.FechaEmision.ToString("MM/dd/yyyy")</td>
+                <td>@item.FechaEmision.ToString("d")</td>
                 <td>@item.ClienteNombre</td>
                 <td>
                     @{
@@ -86,18 +130,12 @@
                            class="btn btn-info btn-sm">
                             @SharedLocalizer["Common_Details"]
                         </a>
-                        @if (item.EsProforma)
-                        {
-                            <form asp-action="ConvertirProforma"
-                                  method="post"
-                                  class="d-inline">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="id" value="@item.FacturaId" />
-                                <button type="submit" class="btn btn-maintenance-back btn-sm">
-                                    @SharedLocalizer["Invoice_ConvertProforma"]
-                                </button>
-                            </form>
-                        }
+                        <a asp-action="DescargarPdf"
+                           asp-route-id="@item.FacturaId"
+                           class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            @SharedLocalizer["Invoice_DownloadPdf"]
+                        </a>
                     </div>
                 </td>
             </tr>
@@ -107,7 +145,15 @@
 
 <div class="d-flex justify-content-end">
     @Html.PagedListPager((IPagedList)Model, page =>
-             Url.Action("Index", new { page, clienteId = ViewBag.ClienteId, fecha = ViewBag.Fecha }), new PagedListRenderOptions
+             Url.Action("Index", new
+             {
+                 page,
+                 clienteId = ViewBag.ClienteId,
+                 fecha = ViewBag.Fecha,
+                 reservaCodigo = ViewBag.ReservaCodigo,
+                 encargadoId = ViewBag.EncargadoId,
+                 estadoFactura = ViewBag.EstadoFactura
+             }), new PagedListRenderOptions
     {
         Display = PagedListDisplayMode.Always,
         MaximumPageNumbersToDisplay = 5,
@@ -115,3 +161,4 @@
         PageClasses = new[] { "page-link" }
     })
 </div>
+}

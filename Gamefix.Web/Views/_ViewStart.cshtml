@@ -1,3 +1,5 @@
 ﻿@{
-    Layout = "_LayoutCustom";
+    Layout = User.Identity?.IsAuthenticated == true
+        ? "_LayoutCustom"
+        : "_Layout";
 }

@@ -8,6 +8,14 @@ namespace Gamefix.Application.Services.Implementations;
 
 public class ServiceReserva : IServiceReserva
 {
+    private const string EstadoPendiente = "Pendiente";
+    private const string EstadoConfirmada = "Confirmada";
+    private const string EstadoReprogramada = "Reprogramada";
+    private const string EstadoEnProceso = "En proceso";
+    private const string EstadoCompletada = "Completada";
+    private const string EstadoCancelada = "Cancelada";
+    private const string EstadoNoAsistio = "No asistió";
+
     private readonly IRepositoryReserva _repository;
     private readonly IMapper _mapper;
 
@@ -17,10 +25,20 @@ public class ServiceReserva : IServiceReserva
         _mapper = mapper;
     }
 
-    public async Task<ICollection<ReservaDTO>> ListBySucursalAsync(int sucursalId, int? clienteId = null, DateTime? fecha = null)
+    public async Task<ICollection<ReservaDTO>> ListAsync(
+        int? sucursalId,
+        int? clienteId = null,
+        DateTime? fecha = null,
+        int? estadoReservaId = null,
+        int? servicioId = null)
     {
         return _mapper.Map<ICollection<ReservaDTO>>(
-            await _repository.ListBySucursalAsync(sucursalId, clienteId, fecha));
+            await _repository.ListAsync(
+                sucursalId,
+                clienteId,
+                fecha,
+                estadoReservaId,
+                servicioId));
     }
 
     public async Task<ICollection<ReservaDTO>> ListByClienteAsync(
@@ -31,7 +49,7 @@ public class ServiceReserva : IServiceReserva
             await _repository.ListByClienteAsync(clienteId, fecha));
     }
 
-    public async Task<ReservaDTO?> FindByIdAsync(int id, int sucursalId)
+    public async Task<ReservaDTO?> FindByIdAsync(int id, int? sucursalId)
     {
         var reserva = await _repository.FindByIdAsync(id, sucursalId);
         return reserva == null ? null : _mapper.Map<ReservaDTO>(reserva);
@@ -78,8 +96,30 @@ public class ServiceReserva : IServiceReserva
         };
     }
 
+    public async Task<ReservaFiltrosDTO> GetFiltrosAsync()
+    {
+        var estados = await _repository.ListEstadosAsync();
+        return new ReservaFiltrosDTO
+        {
+            Clientes = _mapper.Map<ICollection<UsuarioOpcionDTO>>(
+                await _repository.ListClientesAsync()),
+            Servicios = _mapper.Map<ICollection<ServicioDTO>>(
+                await _repository.ListServiciosAsync()),
+            Estados = estados
+                .Select(estado => new EstadoReservaOpcionDTO
+                {
+                    EstadoReservaId = estado.EstadoReservaId,
+                    Nombre = estado.Nombre
+                })
+                .ToList()
+        };
+    }
+
     public async Task<ICollection<string>> GetHorasDisponiblesAsync(
-        int sucursalId, DateOnly fecha, int servicioId)
+        int sucursalId,
+        DateOnly fecha,
+        int servicioId,
+        int? excluirReservaId = null)
     {
         if (await _repository.FindSucursalAsync(sucursalId) is null)
             return [];
@@ -97,7 +137,11 @@ public class ServiceReserva : IServiceReserva
             if (fecha == DateOnly.FromDateTime(DateTime.Today) &&
                 inicio <= DateTime.Now)
                 continue;
-            if (await _repository.HorarioDisponibleAsync(sucursalId, inicio, fin))
+            if (await _repository.HorarioDisponibleAsync(
+                    sucursalId,
+                    inicio,
+                    fin,
+                    excluirReservaId))
                 horas.Add(new TimeOnly(hora, 0).ToString("HH:mm"));
         }
 
@@ -211,4 +255,175 @@ public class ServiceReserva : IServiceReserva
         dto.ClienteId = clienteId;
         return await CreateAsync(dto, dto.SucursalId, clienteId);
     }
+
+    public async Task<ReservaReprogramarFormularioDTO?> GetFormularioReprogramacionAsync(
+        int reservaId,
+        int sucursalId)
+    {
+        var reserva = await _repository.FindByIdAsync(reservaId, sucursalId);
+        if (reserva is null ||
+            !PuedeReprogramarse(reserva.EstadoReserva.Nombre) ||
+            reserva.FechaHoraInicio <= DateTime.Now)
+            return null;
+
+        return new ReservaReprogramarFormularioDTO
+        {
+            ReservaId = reserva.ReservaId,
+            CodigoReserva = reserva.CodigoReserva,
+            SucursalNombre = reserva.Sucursal.Nombre,
+            Reserva = new ReservaReprogramarDTO
+            {
+                ReservaId = reserva.ReservaId,
+                ServicioId = reserva.ServicioId,
+                Fecha = DateOnly.FromDateTime(reserva.FechaHoraInicio),
+                HoraInicio = TimeOnly.FromDateTime(reserva.FechaHoraInicio)
+            },
+            Servicios = _mapper.Map<ICollection<ServicioDTO>>(
+                await _repository.ListServiciosAsync())
+        };
+    }
+
+    public Task<(bool Exito, string Mensaje)> CancelarClienteAsync(
+        int reservaId,
+        int clienteId) =>
+        CancelarAsync(reservaId, null, clienteId, TimeSpan.FromHours(24));
+
+    public Task<(bool Exito, string Mensaje)> CancelarEncargadoAsync(
+        int reservaId,
+        int sucursalId) =>
+        CancelarAsync(reservaId, sucursalId, null, TimeSpan.FromHours(1));
+
+    public async Task<(bool Exito, string Mensaje)> CambiarEstadoAsync(
+        int reservaId,
+        int sucursalId,
+        int estadoReservaId)
+    {
+        var reserva = await _repository.FindByIdAsync(reservaId, sucursalId);
+        if (reserva is null)
+            return (false, "La reserva no existe en la sucursal asignada.");
+
+        var estados = await _repository.ListEstadosAsync();
+        var estadoDestino = estados.FirstOrDefault(
+            estado => estado.EstadoReservaId == estadoReservaId);
+        if (estadoDestino is null)
+            return (false, "El estado seleccionado no existe.");
+
+        var puedeCambiar = (reserva.EstadoReserva.Nombre, estadoDestino.Nombre) switch
+        {
+            (EstadoPendiente, EstadoConfirmada) => true,
+            (EstadoConfirmada, EstadoEnProceso) => true,
+            (EstadoReprogramada, EstadoConfirmada) => true,
+            (EstadoReprogramada, EstadoEnProceso) => true,
+            (EstadoEnProceso, EstadoCompletada) => true,
+            (EstadoPendiente or EstadoConfirmada or EstadoReprogramada, EstadoNoAsistio)
+                when reserva.FechaHoraInicio <= DateTime.Now => true,
+            _ => false
+        };
+        if (!puedeCambiar)
+            return (false, "La reserva no puede cambiar al estado seleccionado.");
+
+        var actualizado = await _repository.CambiarEstadoAsync(
+            reservaId,
+            sucursalId,
+            null,
+            estadoDestino.EstadoReservaId);
+        return actualizado
+            ? (true, $"La reserva cambió al estado {estadoDestino.Nombre}.")
+            : (false, "No se pudo actualizar el estado de la reserva.");
+    }
+
+    public async Task<(bool Exito, string Mensaje)> ReprogramarAsync(
+        ReservaReprogramarDTO dto,
+        int sucursalId,
+        int usuarioReprogramoId)
+    {
+        var reserva = await _repository.FindByIdAsync(dto.ReservaId, sucursalId);
+        if (reserva is null)
+            return (false, "La reserva no existe en la sucursal asignada.");
+        if (!PuedeReprogramarse(reserva.EstadoReserva.Nombre) ||
+            reserva.FechaHoraInicio <= DateTime.Now)
+            return (false, "La reserva ya no se puede reprogramar.");
+        if (dto.Fecha < DateOnly.FromDateTime(DateTime.Today))
+            return (false, "La nueva fecha no puede ser anterior a la fecha actual.");
+        if (dto.HoraInicio.Minute != 0)
+            return (false, "La hora debe establecerse en horas completas.");
+        if (string.IsNullOrWhiteSpace(dto.Motivo))
+            return (false, "Indique el motivo de la reprogramación.");
+
+        var servicio = (await _repository.ListServiciosAsync())
+            .FirstOrDefault(item => item.ServicioId == dto.ServicioId);
+        if (servicio is null)
+            return (false, "El servicio seleccionado no existe o está inactivo.");
+
+        var inicio = dto.Fecha.ToDateTime(dto.HoraInicio);
+        if (inicio <= DateTime.Now)
+            return (false, "La nueva fecha y hora deben ser posteriores a la fecha y hora actuales.");
+
+        var fin = inicio.AddMinutes(servicio.DuracionMinutos);
+        if (!await _repository.HorarioDisponibleAsync(
+                sucursalId,
+                inicio,
+                fin,
+                reserva.ReservaId))
+            return (false, "La nueva hora no está disponible, está fuera del horario o coincide con un bloqueo.");
+
+        var estadoReprogramado = (await _repository.ListEstadosAsync())
+            .FirstOrDefault(estado => estado.Nombre == EstadoReprogramada);
+        if (estadoReprogramado is null)
+            return (false, "No está configurado el estado de reserva reprogramada.");
+
+        var actualizado = await _repository.ReprogramarAsync(
+            reserva.ReservaId,
+            sucursalId,
+            usuarioReprogramoId,
+            servicio,
+            inicio,
+            fin,
+            dto.Motivo.Trim(),
+            estadoReprogramado.EstadoReservaId,
+            DateTime.Now);
+
+        return actualizado
+            ? (true, $"La reserva {reserva.CodigoReserva} fue reprogramada.")
+            : (false, "No se pudo reprogramar la reserva. Verifique que siga pendiente de atención.");
+    }
+
+    private async Task<(bool Exito, string Mensaje)> CancelarAsync(
+        int reservaId,
+        int? sucursalId,
+        int? clienteId,
+        TimeSpan anticipacionMinima)
+    {
+        var reserva = clienteId.HasValue
+            ? await _repository.FindByIdForClienteAsync(reservaId, clienteId.Value)
+            : await _repository.FindByIdAsync(reservaId, sucursalId);
+        if (reserva is null)
+            return (false, "La reserva no existe o no tiene permiso para modificarla.");
+        if (!PuedeReprogramarse(reserva.EstadoReserva.Nombre))
+            return (false, "La reserva ya no se puede cancelar.");
+        if (reserva.FechaHoraInicio - DateTime.Now < anticipacionMinima)
+        {
+            var mensaje = clienteId.HasValue
+                ? "El cliente debe cancelar al menos 24 horas antes de la cita."
+                : "El encargado debe cancelar al menos 1 hora antes de la cita.";
+            return (false, mensaje);
+        }
+
+        var estadoCancelado = (await _repository.ListEstadosAsync())
+            .FirstOrDefault(estado => estado.Nombre == EstadoCancelada);
+        if (estadoCancelado is null)
+            return (false, "No está configurado el estado de reserva cancelada.");
+
+        var actualizado = await _repository.CambiarEstadoAsync(
+            reservaId,
+            sucursalId,
+            clienteId,
+            estadoCancelado.EstadoReservaId);
+        return actualizado
+            ? (true, $"La reserva {reserva.CodigoReserva} fue cancelada.")
+            : (false, "La reserva cambió y ya no se puede cancelar.");
+    }
+
+    private static bool PuedeReprogramarse(string estado) =>
+        estado is EstadoPendiente or EstadoConfirmada or EstadoReprogramada;
 }

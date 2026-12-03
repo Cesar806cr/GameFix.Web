@@ -40,7 +40,6 @@
                     @* Logo *@
                     <a asp-controller="Home"
                        asp-action="Index"
-                       asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                        class="d-flex flex-column align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none w-100">
 
                         <span class="fs-5 d-none d-sm-inline mb-2">
@@ -62,7 +61,6 @@
                         <li class="nav-item w-100">
                             <a asp-controller="Home"
                                asp-action="Index"
-                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-house"></i>
@@ -72,11 +70,24 @@
                             </a>
                         </li>
 
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Encargado"))
+                        {
+                            <li class="nav-item w-100">
+                                <a asp-controller="Dashboard"
+                                   asp-action="Index"
+                                   class="nav-link text-white px-0 align-middle">
+                                    <i class="fs-4 bi-speedometer2"></i>
+                                    <span class="ms-1 d-none d-sm-inline">
+                                        @SharedLocalizer["Dashboard_Title"]
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
                         @* Servicios técnicos ofrecidos *@
                         <li class="nav-item w-100">
                             <a asp-controller="Servicio"
                                asp-action="Index"
-                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-tools"></i>
@@ -90,7 +101,6 @@
                         <li class="nav-item w-100">
                             <a asp-controller="Producto"
                                asp-action="Index"
-                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-box-seam"></i>
@@ -102,8 +112,19 @@
 
                        
 
-                        @if (ViewData["EsCliente"] is true)
+                        @if (User.IsInRole("Cliente"))
                         {
+                            <li class="nav-item w-100">
+                                <a asp-controller="Factura"
+                                   asp-action="Index"
+                                   class="nav-link text-white px-0 align-middle">
+                                    <i class="fs-4 bi-receipt"></i>
+                                    <span class="ms-1 d-none d-sm-inline">
+                                        @SharedLocalizer["Invoice_History"]
+                                    </span>
+                                </a>
+                            </li>
+
                             <li class="nav-item w-100">
                                 <a asp-controller="Reserva"
                                    asp-action="CrearReservaCliente"
@@ -127,6 +148,8 @@
                         </li>
                         }
                         else
+                        {
+                        @if (User.IsInRole("Administrador"))
                         {
                         @* Mantenimiento *@
                         <li class="w-100">
@@ -171,6 +194,14 @@
                                     </a>
                                 </li>
                                 <li class="w-100">
+                                    <a asp-controller="Usuarios"
+                                       asp-action="Index"
+                                       class="nav-link text-white px-0">
+                                        <i class="bi bi-people"></i>
+                                        <span class="d-none d-sm-inline ms-1">@SharedLocalizer["Account_ManagersTitle"]</span>
+                                    </a>
+                                </li>
+                                <li class="w-100">
                                     <a asp-controller="Agenda"
                                        asp-action="Index"
                                        class="nav-link text-white px-0">
@@ -180,7 +211,53 @@
                                 </li>
                             </ul>
                         </li>
+                        @* Procesos disponibles para el administrador *@
+                        <li class="w-100">
+                            <a href="#submenuProcesosAdministrador"
+                               data-bs-toggle="collapse"
+                               class="nav-link text-white px-0 align-middle">
+                                <i class="fs-4 bi-gear-fill"></i>
+                                <span class="ms-1 d-none d-sm-inline">
+                                    @SharedLocalizer["Navigation_Processes"]
+                                </span>
+                            </a>
+                            <ul class="collapse show nav flex-column ms-1"
+                                id="submenuProcesosAdministrador"
+                                data-bs-parent="#menu">
+                                <li class="w-100">
+                                    <a asp-controller="Factura"
+                                       asp-action="Index"
+                                       class="nav-link text-white px-0">
+                                        <i class="bi bi-receipt"></i>
+                                        <span class="d-none d-sm-inline ms-1">
+                                            @SharedLocalizer["Navigation_Billing"]
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="w-100">
+                                    <a asp-controller="Reserva"
+                                       asp-action="Index"
+                                       class="nav-link text-white px-0">
+                                        <i class="bi bi-calendar-check"></i>
+                                        <span class="d-none d-sm-inline ms-1">
+                                            @SharedLocalizer["Navigation_Reservations"]
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        }
 
+                        @if (User.IsInRole("Encargado"))
+                        {
+                        <li class="w-100">
+                            <a asp-controller="Agenda"
+                               asp-action="Index"
+                               class="nav-link text-white px-0 align-middle">
+                                <i class="fs-4 bi-calendar-week"></i>
+                                <span class="ms-1 d-none d-sm-inline">@SharedLocalizer["Navigation_Schedule"]</span>
+                            </a>
+                        </li>
                         @* Procesos *@
                         <li class="w-100">
                             <a href="#submenuProcesos"
@@ -223,12 +300,12 @@
                             </ul>
                         </li>
                         }
+                        }
 
                         @* Información *@
                         <li class="nav-item w-100">
                             <a asp-controller="Home"
                                asp-action="Privacy"
-                               asp-route-modoCliente="@(ViewData["EsCliente"] is true)"
                                class="nav-link text-white px-0 align-middle">
 
                                 <i class="fs-4 bi-shield-lock"></i>
@@ -282,15 +359,18 @@
                             <i class="bi bi-person-circle fs-4"></i>
 
                             <span class="d-none d-sm-inline mx-2">
-                                César Valenciano
+                                @User.Identity?.Name
                             </span>
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow"
                             aria-labelledby="dropdownUser">
 
-                            <li>
-                                <span class="dropdown-item">@SharedLocalizer["Navigation_SignOut"]</span>
+                            <li class="px-2">
+                                <form asp-controller="Account" asp-action="LogOut" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item">@SharedLocalizer["Navigation_SignOut"]</button>
+                                </form>
                             </li>
                         </ul>
                     </div>

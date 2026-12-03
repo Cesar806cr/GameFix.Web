@@ -1,6 +1,7 @@
 using Gamefix.Infraestructure.Data;
 using Gamefix.Infraestructure.Models;
 using Gamefix.Infraestructure.Repository.Interfaces;
+using Gamefix.Infraestructure.Repository.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gamefix.Infraestructure.Repository.Implementations;
@@ -14,10 +15,18 @@ public class RepositoryFactura : IRepositoryFactura
         _context = context;
     }
 
-    public async Task<ICollection<Factura>> ListAsync(int sucursalId, int? clienteId = null, DateTime? fecha = null)
+    public async Task<ICollection<Factura>> ListAsync(
+        int? sucursalId,
+        int? clienteId = null,
+        DateTime? fecha = null,
+        string? reservaCodigo = null,
+        int? encargadoId = null,
+        string? estadoFactura = null)
     {
-        var query = Query()
-            .Where(factura => factura.SucursalId == sucursalId);
+        var query = Query();
+
+        if (sucursalId.HasValue)
+            query = query.Where(factura => factura.SucursalId == sucursalId.Value);
 
         if (clienteId.HasValue)
             query = query.Where(factura => factura.ClienteId == clienteId.Value);
@@ -30,21 +39,92 @@ public class RepositoryFactura : IRepositoryFactura
                 factura.FechaEmision < siguiente);
         }
 
+        if (!string.IsNullOrWhiteSpace(reservaCodigo))
+        {
+            var codigo = reservaCodigo.Trim();
+            query = query.Where(factura =>
+                factura.Reserva != null &&
+                factura.Reserva.CodigoReserva.Contains(codigo));
+        }
+
+        if (encargadoId.HasValue)
+        {
+            query = query.Where(factura =>
+                factura.Sucursal.Usuario.Any(usuario =>
+                    usuario.UsuarioId == encargadoId.Value &&
+                    usuario.Activo &&
+                    usuario.Rol.Nombre == "Encargado"));
+        }
+
+        if (!string.IsNullOrWhiteSpace(estadoFactura))
+            query = query.Where(factura => factura.EstadoFactura == estadoFactura);
+
         return await query
             .OrderByDescending(factura => factura.FechaEmision)
             .ToListAsync();
     }
 
-    public async Task<Factura?> FindByIdAsync(int id, int sucursalId)
+    public async Task<IReadOnlyList<ProductoMasVendidoResultado>> ObtenerProductosMasVendidosAsync(
+        int? sucursalId)
     {
-        return await Query()
-            .FirstOrDefaultAsync(factura =>
-                factura.FacturaId == id && factura.SucursalId == sucursalId);
+        var productos = await _context.DetalleFactura
+            .AsNoTracking()
+            .Where(detalle =>
+                detalle.ProductoId.HasValue &&
+                !detalle.Factura.EsProforma &&
+                detalle.Factura.EstadoFactura == "Pagada" &&
+                (!sucursalId.HasValue || detalle.Factura.SucursalId == sucursalId.Value))
+            .GroupBy(detalle => new
+            {
+                detalle.ProductoId,
+                Nombre = detalle.Producto!.Nombre
+            })
+            .Select(grupo => new
+            {
+                grupo.Key.Nombre,
+                UnidadesVendidas = grupo.Sum(detalle => detalle.Cantidad)
+            })
+            .OrderByDescending(producto => producto.UnidadesVendidas)
+            .ThenBy(producto => producto.Nombre)
+            .Take(3)
+            .ToListAsync();
+
+        return productos
+            .Select(producto => new ProductoMasVendidoResultado(
+                producto.Nombre,
+                producto.UnidadesVendidas))
+            .ToList();
+    }
+
+    public async Task<Factura?> FindByIdAsync(
+        int id,
+        int? sucursalId,
+        int? clienteId = null)
+    {
+        var query = Query().Where(factura => factura.FacturaId == id);
+
+        if (sucursalId.HasValue)
+            query = query.Where(factura => factura.SucursalId == sucursalId.Value);
+
+        if (clienteId.HasValue)
+            query = query.Where(factura => factura.ClienteId == clienteId.Value);
+
+        return await query.FirstOrDefaultAsync();
     }
 
     public async Task<ICollection<Usuario>> ListClientesAsync() =>
         await _context.Usuario
             .Where(usuario => usuario.RolId == 3 && usuario.Activo)
+            .OrderBy(usuario => usuario.Nombre)
+            .AsNoTracking()
+            .ToListAsync();
+
+    public async Task<ICollection<Usuario>> ListEncargadosAsync(int? sucursalId) =>
+        await _context.Usuario
+            .Where(usuario =>
+                usuario.Activo &&
+                usuario.Rol.Nombre == "Encargado" &&
+                (!sucursalId.HasValue || usuario.SucursalId == sucursalId.Value))
             .OrderBy(usuario => usuario.Nombre)
             .AsNoTracking()
             .ToListAsync();
@@ -108,6 +188,9 @@ public class RepositoryFactura : IRepositoryFactura
         _context.Entry(factura).Property(item => item.EsProforma).IsModified = true;
         _context.Entry(factura).Property(item => item.EstadoFactura).IsModified = true;
         _context.Entry(factura).Property(item => item.FechaPago).IsModified = true;
+        _context.Entry(factura).Property(item => item.MetodoPago).IsModified = true;
+        _context.Entry(factura).Property(item => item.MontoRecibido).IsModified = true;
+        _context.Entry(factura).Property(item => item.Vuelto).IsModified = true;
         await _context.SaveChangesAsync();
     }
 
@@ -151,7 +234,11 @@ public class RepositoryFactura : IRepositoryFactura
         return _context.Factura
             .Include(factura => factura.Cliente)
             .Include(factura => factura.Sucursal)
+                .ThenInclude(sucursal => sucursal.Usuario)
+                    .ThenInclude(usuario => usuario.Rol)
             .Include(factura => factura.UsuarioRegistro)
+            .Include(factura => factura.Reserva)
+                .ThenInclude(reserva => reserva!.EstadoReserva)
             .Include(factura => factura.DetalleFactura)
                 .ThenInclude(detalle => detalle.Producto)
             .Include(factura => factura.DetalleFactura)

@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using X.PagedList.Extensions;
 using Gamefix.Web.Util;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Gamefix.Web.Controllers
 {
+    [Authorize]
     public class ProductoController : Controller
     {
         private readonly IServiceProducto _serviceProducto;
@@ -16,10 +18,9 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(bool modoCliente = false)
+        [AllowAnonymous]
+        public async Task<IActionResult> Index()
         {
-            ViewData["EsCliente"] = modoCliente;
-
             if (TempData.ContainsKey("Mensaje"))
             {
                 ViewBag.NotificationMessage = TempData["Mensaje"];
@@ -34,6 +35,7 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> IndexAdmin(int? page)
         {
             if (TempData.ContainsKey("Mensaje"))
@@ -49,9 +51,9 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Details(int id, bool modoCliente = false)
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int id)
         {
-            ViewData["EsCliente"] = modoCliente;
             var producto = await _serviceProducto.FindByIdAsync(id);
 
             if (producto == null)
@@ -63,6 +65,7 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create()
         {
             ViewBag.Categorias = await _serviceProducto.ListCategoriasAsync();
@@ -70,6 +73,7 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
             Gamefix.Application.DTOs.ProductoDTO dto,
@@ -92,6 +96,7 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var dto = await _serviceProducto.FindByIdAsync(id);
@@ -103,6 +108,7 @@ namespace Gamefix.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
             Gamefix.Application.DTOs.ProductoDTO dto,

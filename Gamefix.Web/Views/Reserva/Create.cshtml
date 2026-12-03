@@ -53,7 +53,7 @@
             <div class="col-md-6 form-group">
                 <label asp-for="Reserva.Fecha" class="form-label">@SharedLocalizer["Common_Date"]</label>
                 <input asp-for="Reserva.Fecha" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")"
-                       lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" class="form-control" />
+                       lang="en-US" class="form-control" />
                 <span asp-validation-for="Reserva.Fecha" class="text-danger"></span>
             </div>
             <div class="col-12 form-group">

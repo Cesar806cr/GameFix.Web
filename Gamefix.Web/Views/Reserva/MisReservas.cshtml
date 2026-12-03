@@ -4,7 +4,6 @@
 @using Gamefix.Application.DTOs
 
 @{
-    ViewData["EsCliente"] = true;
     ViewData["Title"] = SharedLocalizer["Navigation_ClientReservations"];
     var notificaciones =
         (IEnumerable<NotificacionDTO>)ViewBag.Notificaciones;
@@ -13,7 +12,7 @@
 <div class="d-flex justify-content-between align-items-center">
     <div>
         <h1>@SharedLocalizer["Reservation_ClientPortalTitle"]</h1>
-        <p class="text-secondary">@SharedLocalizer["Reservation_ClientWelcome", ViewBag.ClienteNombre]</p>
+        <p class="text-warning fs-5 mb-0">@SharedLocalizer["Reservation_ClientWelcome", ViewBag.ClienteNombre]</p>
     </div>
     <a asp-action="CrearReservaCliente" class="btn btn-primary">
         <i class="bi bi-calendar-plus"></i>
@@ -40,13 +39,13 @@
                         <div>
                             @SharedLocalizer["Notification_ReservationDetails",
                                 notificacion.CodigoReserva,
-                                notificacion.FechaHoraInicio.ToString("g"),
+                                notificacion.FechaHoraInicio.ToString("MM/dd/yyyy HH:mm"),
                                 notificacion.SucursalNombre,
                                 notificacion.ServicioNombre]
                         </div>
                         <small class="text-secondary">
                             @SharedLocalizer["Notification_PublishedAt"]:
-                            @notificacion.FechaEnviada.ToString("g")
+                            @notificacion.FechaEnviada.ToString("MM/dd/yyyy HH:mm")
                         </small>
                         <div>
                             <a asp-action="DetallesCliente"
@@ -66,7 +65,11 @@
     <div class="row g-3 align-items-end">
         <div class="col-md-5">
             <label class="form-label">@SharedLocalizer["Common_Date"]</label>
-            <input type="date" name="fecha" value="@ViewBag.Fecha" class="form-control" />
+            <input type="date"
+                   name="fecha"
+                   value="@ViewBag.Fecha"
+                   lang="en-US"
+                   class="form-control" />
         </div>
         <div class="col-md-4 d-flex gap-2">
             <button type="submit" class="btn btn-outline-info flex-fill">

@@ -33,6 +33,12 @@ public partial class Factura
 
     public DateTime? FechaPago { get; set; }
 
+    public string? MetodoPago { get; set; }
+
+    public decimal? MontoRecibido { get; set; }
+
+    public decimal? Vuelto { get; set; }
+
     public bool CorreoEnviado { get; set; }
 
     public DateTime? FechaCorreoEnviado { get; set; }

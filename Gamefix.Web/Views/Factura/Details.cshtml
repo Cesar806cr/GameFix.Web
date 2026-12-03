@@ -12,42 +12,39 @@
         </div>
         <div class="text-end">
             <h4>@Model.NumeroFactura</h4>
-            <p class="mb-0">@Model.FechaEmision.ToString("dd-MM-yyyy HH:mm")</p>
-            <form asp-action="UpdateEstado" method="post" class="d-flex align-items-end gap-2 mt-2">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.FacturaId" />
-                <label for="estadoFactura" class="form-label mb-0">@SharedLocalizer["Common_Status"]</label>
-                <select id="estadoFactura" name="estado" class="form-select form-select-sm">
-                    @if (Model.EsProforma)
-                    {
-                        <option value="Proforma" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Proforma")">@SharedLocalizer["Invoice_Proforma"]</option>
-                    }
-                    <option value="Pendiente" data-color="#F1C40F" selected="@(Model.EstadoFactura == "Pendiente")">@SharedLocalizer["Invoice_Pending"]</option>
-                    <option value="Pagada" data-color="#3498DB" selected="@(Model.EstadoFactura == "Pagada")">@SharedLocalizer["Invoice_Paid"]</option>
-                    <option value="Anulada" data-color="#E74C3C" selected="@(Model.EstadoFactura == "Anulada")">@SharedLocalizer["Invoice_Voided"]</option>
-                </select>
-                @{
-                    var estadoFacturaColor = Model.EstadoFactura switch
-                    {
-                        "Proforma" or "Pendiente" => "#F1C40F",
-                        "Pagada" => "#3498DB",
-                        "Anulada" => "#E74C3C",
-                        _ => "#6c757d"
-                    };
-                }
-                <span id="estadoFacturaBadge" class="badge reservation-status"
-                      style="background-color:@estadoFacturaColor">
-                    @(Model.EstadoFactura switch
-                    {
-                        "Proforma" => SharedLocalizer["Invoice_Proforma"].Value,
-                        "Pendiente" => SharedLocalizer["Invoice_Pending"].Value,
-                        "Pagada" => SharedLocalizer["Invoice_Paid"].Value,
-                        "Anulada" => SharedLocalizer["Invoice_Voided"].Value,
-                        _ => Model.EstadoFactura
-                    })
-                </span>
-                <button type="submit" class="btn btn-sm btn-primary">@SharedLocalizer["Common_Save"]</button>
-            </form>
+            <p class="mb-0">@Model.FechaEmision.ToString("g")</p>
+            @{
+                var estadoFacturaColor = Model.EstadoFactura switch
+                {
+                    "Proforma" or "Pendiente" => "#F1C40F",
+                    "Pagada" => "#3498DB",
+                    "Anulada" => "#E74C3C",
+                    _ => "#6c757d"
+                };
+            }
+            <span class="badge reservation-status"
+                  style="background-color:@estadoFacturaColor">
+                @(Model.EstadoFactura switch
+                {
+                    "Proforma" => SharedLocalizer["Invoice_Proforma"].Value,
+                    "Pendiente" => SharedLocalizer["Invoice_Pending"].Value,
+                    "Pagada" => SharedLocalizer["Invoice_Paid"].Value,
+                    "Anulada" => SharedLocalizer["Invoice_Voided"].Value,
+                    _ => Model.EstadoFactura
+                })
+            </span>
+            @if (User.IsInRole("Encargado") &&
+                 (Model.EsProforma || Model.EstadoFactura == "Pendiente"))
+            {
+                <form asp-action="UpdateEstado" method="post" class="mt-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.FacturaId" />
+                    <input type="hidden" name="estado" value="Anulada" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        @SharedLocalizer["Invoice_VoidAction"]
+                    </button>
+                </form>
+            }
         </div>
     </div>
 
@@ -59,13 +56,30 @@
             <p class="mb-1"><strong>@SharedLocalizer["Common_Name"]:</strong> @Model.ClienteNombre</p>
             <p class="mb-1"><strong>@SharedLocalizer["Invoice_Identification"]:</strong> @Model.ClienteIdentificacion</p>
             <p class="mb-1"><strong>@SharedLocalizer["Common_Email"]:</strong> @Model.ClienteCorreo</p>
+            @if (Model.ReservaCodigo is not null)
+            {
+                <p class="mb-1">
+                    <strong>@SharedLocalizer["Reservation_Code"]:</strong>
+                    @Model.ReservaCodigo
+                </p>
+                <p class="mb-1">
+                    <strong>@SharedLocalizer["Reservation_DateAndTime"]:</strong>
+                    @Model.FechaAtencion?.ToString("g")
+                </p>
+            }
         </div>
         <div class="col-md-6">
             <h5>@SharedLocalizer["Common_Store"]</h5>
             <p class="mb-1"><strong>@SharedLocalizer["Common_Name"]:</strong> @Model.SucursalNombre</p>
             <p class="mb-1"><strong>@SharedLocalizer["Common_Phone"]:</strong> @Model.SucursalTelefono</p>
             <p class="mb-1"><strong>@SharedLocalizer["Common_Address"]:</strong> @Model.SucursalDireccion</p>
-            <p><strong>@SharedLocalizer["Common_Email"]:</strong> @Model.SucursalCorreo</p>
+            <p class="mb-1"><strong>@SharedLocalizer["Common_Email"]:</strong> @Model.SucursalCorreo</p>
+            <p>
+                <strong>@SharedLocalizer["Invoice_Manager"]:</strong>
+                @(string.IsNullOrWhiteSpace(Model.EncargadoNombre)
+                    ? SharedLocalizer["Reservation_NoManager"].Value
+                    : Model.EncargadoNombre)
+            </p>
         </div>
     </div>
 
@@ -104,9 +118,72 @@
             </dl>
         </div>
     </div>
+
+    @if (User.IsInRole("Encargado") &&
+         (Model.EsProforma || Model.EstadoFactura == "Pendiente"))
+    {
+        var accionPago = Model.EsProforma ? "ConvertirProforma" : "RegistrarPago";
+        <form asp-action="@accionPago"
+              method="post"
+              class="card card-body mt-3"
+              id="formPago">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="FacturaId" value="@Model.FacturaId" />
+            <h5>@SharedLocalizer["Invoice_Payment"]</h5>
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label for="metodoPago" class="form-label">
+                        @SharedLocalizer["Invoice_PaymentMethod"]
+                    </label>
+                    <select id="metodoPago" name="MetodoPago" class="form-select" required>
+                        <option value="Efectivo">@SharedLocalizer["Invoice_Cash"]</option>
+                        <option value="Tarjeta">@SharedLocalizer["Invoice_Card"]</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="montoRecibido" class="form-label">
+                        @SharedLocalizer["Invoice_AmountReceived"]
+                    </label>
+                    <input id="montoRecibido"
+                           name="MontoRecibido"
+                           type="number"
+                           min="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                           step="0.01"
+                           value="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                           class="form-control"
+                           required />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        @SharedLocalizer[Model.EsProforma
+                            ? "Invoice_ConvertProforma"
+                            : "Invoice_RegisterPayment"]
+                    </button>
+                </div>
+            </div>
+            <div class="form-text">@SharedLocalizer["Invoice_PaymentAmountHelp"]</div>
+        </form>
+    }
+
+    @if (Model.MetodoPago is not null)
+    {
+        <h5 class="mt-4">@SharedLocalizer["Invoice_Payment"]</h5>
+        <dl class="row">
+            <dt class="col-sm-3">@SharedLocalizer["Invoice_PaymentMethod"]</dt>
+            <dd class="col-sm-9">
+                @SharedLocalizer[Model.MetodoPago == "Efectivo"
+                    ? "Invoice_Cash"
+                    : "Invoice_Card"]
+            </dd>
+            <dt class="col-sm-3">@SharedLocalizer["Invoice_AmountReceived"]</dt>
+            <dd class="col-sm-9">₡@Model.MontoRecibido?.ToString("#,##0.##")</dd>
+            <dt class="col-sm-3">@SharedLocalizer["Invoice_Change"]</dt>
+            <dd class="col-sm-9">₡@Model.Vuelto?.ToString("#,##0.##")</dd>
+        </dl>
+    }
 </div>
 
-@if (Model.EsProforma)
+@if (User.IsInRole("Encargado") && Model.EsProforma)
 {
     <a asp-action="EditarProforma"
        asp-route-id="@Model.FacturaId"
@@ -120,18 +197,32 @@
     <i class="bi bi-arrow-return-left"></i>
     @SharedLocalizer["Common_BackToList"]
 </a>
+<a asp-action="DescargarPdf"
+   asp-route-id="@Model.FacturaId"
+   class="btn btn-outline-danger">
+    <i class="bi bi-file-earmark-pdf"></i>
+    @SharedLocalizer["Invoice_DownloadPdf"]
+</a>
 
 @section Scripts {
     <script>
-        const estadoFacturaDetalle = document.getElementById('estadoFactura');
-        const estadoFacturaBadgeDetalle = document.getElementById('estadoFacturaBadge');
+        const metodoPago = document.getElementById('metodoPago');
+        const montoRecibido = document.getElementById('montoRecibido');
+        const totalFactura = @Model.Total.ToString(
+            "0.00",
+            System.Globalization.CultureInfo.InvariantCulture);
 
-        estadoFacturaDetalle.addEventListener('change', () => {
-            const option = estadoFacturaDetalle.options[estadoFacturaDetalle.selectedIndex];
-            estadoFacturaBadgeDetalle.style.backgroundColor = option.dataset.color || '#6c757d';
-            estadoFacturaBadgeDetalle.textContent =
-                estadoFacturaDetalle.options[estadoFacturaDetalle.selectedIndex].textContent;
-        });
+        if (metodoPago && montoRecibido) {
+            const actualizarMontoPago = () => {
+                const esTarjeta = metodoPago.value === 'Tarjeta';
+                montoRecibido.disabled = esTarjeta;
+                montoRecibido.required = !esTarjeta;
+                if (esTarjeta)
+                    montoRecibido.value = totalFactura;
+            };
+            metodoPago.addEventListener('change', actualizarMontoPago);
+            actualizarMontoPago();
+        }
     </script>
 }
 

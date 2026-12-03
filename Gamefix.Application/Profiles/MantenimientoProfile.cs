@@ -12,11 +12,11 @@ public class MantenimientoProfile : Profile
         CreateMap<Sucursal, SucursalDTO>()
             .ForMember(dest => dest.EncargadoIds,
                 opt => opt.MapFrom(src => src.Usuario
-                    .Where(usuario => usuario.RolId == 2)
+                    .Where(usuario => usuario.Rol.Nombre == "Encargado")
                     .Select(usuario => usuario.UsuarioId)))
             .ForMember(dest => dest.EncargadosAsignados,
                 opt => opt.MapFrom(src => src.Usuario
-                    .Where(usuario => usuario.RolId == 2)));
+                    .Where(usuario => usuario.Rol.Nombre == "Encargado")));
         CreateMap<SucursalDTO, Sucursal>()
             .ForMember(dest => dest.Usuario, opt => opt.Ignore())
             .ForMember(dest => dest.HorarioSucursal, opt => opt.Ignore())

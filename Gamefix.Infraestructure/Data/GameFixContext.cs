@@ -141,6 +141,8 @@ public partial class GameFixContext : DbContext
                 .HasDefaultValueSql("(sysdatetime())");
             entity.Property(e => e.FechaPago).HasPrecision(0);
             entity.Property(e => e.Impuesto).HasColumnType("decimal(12, 2)");
+            entity.Property(e => e.MetodoPago).HasMaxLength(20);
+            entity.Property(e => e.MontoRecibido).HasColumnType("decimal(12, 2)");
             entity.Property(e => e.NumeroFactura).HasMaxLength(30);
             entity.Property(e => e.Observaciones).HasMaxLength(500);
             entity.Property(e => e.PorcentajeImpuesto)
@@ -149,6 +151,7 @@ public partial class GameFixContext : DbContext
             entity.Property(e => e.RutaComprobantePdf).HasMaxLength(500);
             entity.Property(e => e.Subtotal).HasColumnType("decimal(12, 2)");
             entity.Property(e => e.Total).HasColumnType("decimal(12, 2)");
+            entity.Property(e => e.Vuelto).HasColumnType("decimal(12, 2)");
 
             entity.HasOne(d => d.Cliente).WithMany(p => p.FacturaCliente)
                 .HasForeignKey(d => d.ClienteId)
@@ -375,8 +378,8 @@ public partial class GameFixContext : DbContext
             entity.Property(e => e.Telefono).HasMaxLength(25);
 
        
-            entity.HasOne(d => d.Rol).WithOne(p => p.Usuario)
-                .HasForeignKey<Usuario>(d => d.RolId)
+            entity.HasOne(d => d.Rol).WithMany(p => p.Usuario)
+                .HasForeignKey(d => d.RolId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Usuario_Rol");
 

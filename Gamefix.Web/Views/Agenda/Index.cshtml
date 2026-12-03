@@ -44,7 +44,7 @@
         <div class="card"><div class="card-header">@SharedLocalizer["Calendar_Blocks"]</div><div class="card-body">
             @if (Model.Bloqueos.Count == 0) { <p class="text-muted">@SharedLocalizer["Calendar_NoBlocks"]</p> }
             else { <table class="table"><thead><tr><th>@SharedLocalizer["Common_Date"]</th><th>@SharedLocalizer["Common_Schedule"]</th><th></th></tr></thead><tbody>
-                @foreach (var item in Model.Bloqueos) { <tr><td>@item.FechaInicio.ToString("dd/MM/yyyy") - @item.FechaFin.ToString("dd/MM/yyyy")</td><td>@(item.HoraInicio is null ? SharedLocalizer["Calendar_AllDay"].Value : $"{item.HoraInicio:HH:mm} - {item.HoraFin:HH:mm}")</td><td><a asp-action="DetailsBloqueo" asp-route-id="@item.BloqueoHorarioId" class="btn btn-info btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="@item.Motivo">@SharedLocalizer["Common_Details"]</a></td></tr> }
+                @foreach (var item in Model.Bloqueos) { <tr><td>@item.FechaInicio.ToString("MM/dd/yyyy") - @item.FechaFin.ToString("MM/dd/yyyy")</td><td>@(item.HoraInicio is null ? SharedLocalizer["Calendar_AllDay"].Value : $"{item.HoraInicio:HH:mm} - {item.HoraFin:HH:mm}")</td><td><a asp-action="DetailsBloqueo" asp-route-id="@item.BloqueoHorarioId" class="btn btn-info btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="@item.Motivo">@SharedLocalizer["Common_Details"]</a></td></tr> }
             </tbody></table> }
         </div></div>
     </div>

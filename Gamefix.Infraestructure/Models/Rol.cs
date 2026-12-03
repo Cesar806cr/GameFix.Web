@@ -11,5 +11,5 @@ public partial class Rol
 
     public string? Descripcion { get; set; }
 
-    public virtual Usuario? Usuario { get; set; }
+    public virtual ICollection<Usuario> Usuario { get; set; } = new List<Usuario>();
 }
