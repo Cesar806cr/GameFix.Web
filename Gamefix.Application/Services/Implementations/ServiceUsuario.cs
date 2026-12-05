@@ -72,9 +72,10 @@ public class ServiceUsuario : IServiceUsuario
     public Task<bool> RegistrarClienteAsync(UsuarioRegistroDTO dto) =>
         RegistrarAsync(dto, RolCliente);
 
-    public async Task<ICollection<UsuarioAdministracionDTO>> ListUsuariosAdministracionAsync()
+    public async Task<ICollection<UsuarioAdministracionDTO>> ListUsuariosAdministracionAsync(
+        string? buscarCliente)
     {
-        var usuarios = await _repository.ListAsync();
+        var usuarios = await _repository.ListAsync(buscarCliente);
         return usuarios.Select(MapUsuarioAdministracion).ToList();
     }
 
@@ -82,6 +83,53 @@ public class ServiceUsuario : IServiceUsuario
     {
         var usuario = await _repository.FindByIdAsync(usuarioId);
         return usuario is null ? null : MapUsuarioAdministracion(usuario);
+    }
+
+    public async Task<UsuarioEdicionDTO?> FindUsuarioEdicionAsync(int usuarioId)
+    {
+        var usuario = await _repository.FindByIdForAdministrationAsync(usuarioId);
+        return usuario is null
+            ? null
+            : new UsuarioEdicionDTO
+            {
+                UsuarioId = usuario.UsuarioId,
+                Nombre = usuario.Nombre,
+                Identificacion = usuario.Identificacion,
+                Telefono = usuario.Telefono,
+                CorreoElectronico = usuario.CorreoElectronico,
+                DireccionExacta = usuario.DireccionExacta,
+                FechaNacimiento = usuario.FechaNacimiento,
+                RolNombre = usuario.Rol.Nombre,
+                SucursalNombre = usuario.Sucursal?.Nombre
+            };
+    }
+
+    public async Task<(bool Exito, string Mensaje)> ActualizarUsuarioAsync(
+        UsuarioEdicionDTO dto)
+    {
+        var usuario = await _repository.FindByIdAsync(dto.UsuarioId);
+        if (usuario is null)
+            return (false, "El usuario ya no existe.");
+
+        var correoElectronico = NormalizarCorreo(dto.CorreoElectronico);
+        if (await _repository.ExistsByCorreoElectronicoAsync(
+                correoElectronico,
+                dto.UsuarioId))
+        {
+            return (false, "Ya existe una cuenta con ese correo electrónico.");
+        }
+
+        usuario.Nombre = dto.Nombre.Trim();
+        usuario.Identificacion = string.IsNullOrWhiteSpace(dto.Identificacion)
+            ? null
+            : dto.Identificacion.Trim();
+        usuario.Telefono = dto.Telefono.Trim();
+        usuario.CorreoElectronico = correoElectronico;
+        usuario.DireccionExacta = dto.DireccionExacta.Trim();
+        usuario.FechaNacimiento = dto.FechaNacimiento!.Value;
+
+        await _repository.UpdateAsync(usuario);
+        return (true, "La información del usuario se actualizó correctamente.");
     }
 
     public Task<bool> RegistrarEncargadoAsync(UsuarioRegistroDTO dto) =>

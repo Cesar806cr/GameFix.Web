@@ -3,6 +3,8 @@ using Gamefix.Application.Services.Interfaces;
 using Gamefix.Web.Util;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using X.PagedList.Extensions;
 
 namespace Gamefix.Web.Controllers;
 
@@ -10,17 +12,25 @@ namespace Gamefix.Web.Controllers;
 public class UsuariosController : Controller
 {
     private readonly IServiceUsuario _serviceUsuario;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public UsuariosController(IServiceUsuario serviceUsuario) =>
+    public UsuariosController(
+        IServiceUsuario serviceUsuario,
+        IStringLocalizer<SharedResource> localizer)
+    {
         _serviceUsuario = serviceUsuario;
+        _localizer = localizer;
+    }
 
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int? page, string? buscarCliente)
     {
         if (TempData["Mensaje"] is string mensaje)
             ViewBag.NotificationMessage = mensaje;
 
-        return View(await _serviceUsuario.ListUsuariosAdministracionAsync());
+        ViewBag.BuscarCliente = buscarCliente;
+        var usuarios = await _serviceUsuario.ListUsuariosAdministracionAsync(buscarCliente);
+        return View(usuarios.ToPagedList(page ?? 1, 5));
     }
 
     [HttpGet]
@@ -44,6 +54,49 @@ public class UsuariosController : Controller
         TempData["Mensaje"] = SweetAlertHelper.Mensaje(
             "Encargado",
             "El encargado se creó correctamente.",
+            SweetAlertMessageType.success);
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var usuario = await _serviceUsuario.FindUsuarioEdicionAsync(id);
+        return usuario is null ? NotFound() : View(usuario);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, UsuarioEdicionDTO dto)
+    {
+        if (id != dto.UsuarioId)
+            return BadRequest();
+
+        var usuarioActual = await _serviceUsuario.FindUsuarioEdicionAsync(id);
+        if (usuarioActual is null)
+            return NotFound();
+
+        dto.RolNombre = usuarioActual.RolNombre;
+        dto.SucursalNombre = usuarioActual.SucursalNombre;
+
+        if (!ModelState.IsValid)
+            return View(dto);
+
+        var resultado = await _serviceUsuario.ActualizarUsuarioAsync(dto);
+        if (!resultado.Exito)
+        {
+            if (resultado.Mensaje == "El usuario ya no existe.")
+                return NotFound();
+
+            ModelState.AddModelError(
+                nameof(dto.CorreoElectronico),
+                resultado.Mensaje);
+            return View(dto);
+        }
+
+        TempData["Mensaje"] = SweetAlertHelper.Mensaje(
+            _localizer["Account_UserUpdatedTitle"].Value,
+            _localizer["Account_UserUpdatedMessage", dto.Nombre].Value,
             SweetAlertMessageType.success);
         return RedirectToAction(nameof(Index));
     }
