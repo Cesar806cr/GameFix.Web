@@ -210,6 +210,8 @@
   <data name="Branch_EditTitle" xml:space="preserve"><value>Edit branch</value></data>
   <data name="Branch_DetailTitle" xml:space="preserve"><value>Branch details</value></data>
   <data name="Branch_ListDescription" xml:space="preserve"><value>List of branches available for viewing and management.</value></data>
+  <data name="Branch_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Branch_NoResults" xml:space="preserve"><value>No branches were found with the selected status.</value></data>
   <data name="Branch_CreateDescription" xml:space="preserve"><value>Register a new GameFix location.</value></data>
   <data name="Branch_EditDescription" xml:space="preserve"><value>Update the location information and its managers.</value></data>
   <data name="Branch_CreateAction" xml:space="preserve"><value>Create branch</value></data>

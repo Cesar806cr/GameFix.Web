@@ -302,6 +302,7 @@ body {
   color: #fff;
 }
 
+.filter-combo,
 .agenda-sucursal-select {
   max-width: 360px;
 }

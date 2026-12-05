@@ -22,7 +22,7 @@
         <div class="row g-3 align-items-end">
             <div class="col-md-6 col-xl-3">
                 <label class="form-label">@SharedLocalizer["Common_Customer"]</label>
-                <select name="clienteId" class="form-select">
+                <select name="clienteId" class="form-select filter-combo">
                     <option value="">@SharedLocalizer["Invoice_AllCustomers"]</option>
                     @foreach (var cliente in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Clientes)
                     {
@@ -49,7 +49,7 @@
             </div>
             <div class="col-md-6 col-xl-3">
                 <label class="form-label">@SharedLocalizer["Invoice_Manager"]</label>
-                <select name="encargadoId" class="form-select">
+                <select name="encargadoId" class="form-select filter-combo">
                     <option value="">@SharedLocalizer["Invoice_AllManagers"]</option>
                     @foreach (var encargado in (IEnumerable<Gamefix.Application.DTOs.UsuarioOpcionDTO>)ViewBag.Encargados)
                     {
@@ -61,7 +61,7 @@
             </div>
             <div class="col-md-6 col-xl-2">
                 <label class="form-label">@SharedLocalizer["Common_Status"]</label>
-                <select name="estadoFactura" class="form-select">
+                <select name="estadoFactura" class="form-select filter-combo">
                     <option value="">@SharedLocalizer["Invoice_AllStatuses"]</option>
                     <option value="Proforma" selected="@(ViewBag.EstadoFactura as string == "Proforma")">@SharedLocalizer["Invoice_Proforma"]</option>
                     <option value="Pendiente" selected="@(ViewBag.EstadoFactura as string == "Pendiente")">@SharedLocalizer["Invoice_Pending"]</option>

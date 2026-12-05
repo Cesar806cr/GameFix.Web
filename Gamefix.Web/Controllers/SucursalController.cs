@@ -3,6 +3,7 @@ using Gamefix.Application.Services.Interfaces;
 using Gamefix.Web.Util;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using X.PagedList.Extensions;
 
 namespace Gamefix.Web.Controllers;
 
@@ -13,14 +14,22 @@ public class SucursalController : Controller
 
     public SucursalController(IServiceSucursal service) => _service = service;
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int? page, bool? activa)
     {
         if (TempData.ContainsKey("Mensaje"))
         {
             ViewBag.NotificationMessage = TempData["Mensaje"];
         }
 
-        return View(await _service.ListAsync());
+        ViewBag.Activa = activa;
+        var sucursales = await _service.ListAsync();
+
+        if (activa.HasValue)
+            sucursales = sucursales
+                .Where(sucursal => sucursal.Activa == activa.Value)
+                .ToList();
+
+        return View(sucursales.ToPagedList(page ?? 1, 5));
     }
 
     public async Task<IActionResult> Details(int id)

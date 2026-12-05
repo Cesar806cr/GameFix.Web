@@ -210,6 +210,8 @@
   <data name="Branch_EditTitle" xml:space="preserve"><value>Editar sucursal</value></data>
   <data name="Branch_DetailTitle" xml:space="preserve"><value>Detalle de sucursal</value></data>
   <data name="Branch_ListDescription" xml:space="preserve"><value>Listado de sucursales registradas para consulta y mantenimiento.</value></data>
+  <data name="Branch_AllStatuses" xml:space="preserve"><value>Todos los estados</value></data>
+  <data name="Branch_NoResults" xml:space="preserve"><value>No se encontraron sucursales con el estado seleccionado.</value></data>
   <data name="Branch_CreateDescription" xml:space="preserve"><value>Registra una nueva sede de GameFix.</value></data>
   <data name="Branch_EditDescription" xml:space="preserve"><value>Actualiza la información y los encargados de la sede.</value></data>
   <data name="Branch_CreateAction" xml:space="preserve"><value>Crear sucursal</value></data>
