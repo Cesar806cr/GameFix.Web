@@ -16,21 +16,22 @@
 
 <form asp-action="Index" method="get" class="card card-body mb-3">
     <div class="row g-3 align-items-end">
-        <div class="col-md-8">
-            <label for="buscarCliente" class="form-label">
+        <div class="col-12 col-lg-5">
+            <label for="buscarUsuario" class="form-label">
                 @SharedLocalizer["Account_SearchClients"]
             </label>
-            <input id="buscarCliente"
-                   name="buscarCliente"
-                   value="@ViewBag.BuscarCliente"
+            <input id="buscarUsuario"
+                   type="search"
+                   name="buscarUsuario"
+                   value="@ViewBag.BuscarUsuario"
                    class="form-control"
                    placeholder="@SharedLocalizer["Account_SearchClientsPlaceholder"]" />
         </div>
-        <div class="col-md-4 d-flex justify-content-md-end gap-2">
-            <button type="submit" class="btn btn-outline-info">
+        <div class="col-12 col-lg-7 d-flex justify-content-lg-start gap-2">
+            <button type="submit" class="btn btn-primary">
                 @SharedLocalizer["Common_Filter"]
             </button>
-            <a asp-action="Index" class="btn btn-outline-secondary">
+            <a asp-action="Index" class="btn btn-secondary">
                 @SharedLocalizer["Common_Clear"]
             </a>
         </div>
@@ -87,7 +88,7 @@ else
 
     <div class="d-flex justify-content-end">
         @Html.PagedListPager((IPagedList)Model, page =>
-                 Url.Action("Index", new { page, buscarCliente = ViewBag.BuscarCliente }), new PagedListRenderOptions
+                 Url.Action("Index", new { page, buscarUsuario = ViewBag.BuscarUsuario }), new PagedListRenderOptions
         {
             Display = PagedListDisplayMode.Always,
             MaximumPageNumbersToDisplay = 5,

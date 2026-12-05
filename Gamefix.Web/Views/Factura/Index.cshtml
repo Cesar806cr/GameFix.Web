@@ -37,6 +37,7 @@
                 <input type="date"
                        name="fecha"
                        value="@ViewBag.Fecha"
+                       lang="en-US"
                        class="form-control" />
             </div>
             <div class="col-md-6 col-xl-2">
@@ -70,8 +71,8 @@
             </div>
         </div>
         <div class="d-flex justify-content-end gap-2 mt-3">
-            <button type="submit" class="btn btn-outline-info">@SharedLocalizer["Common_Filter"]</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">@SharedLocalizer["Common_Clear"]</a>
+            <button type="submit" class="btn btn-primary">@SharedLocalizer["Common_Filter"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@SharedLocalizer["Common_Clear"]</a>
         </div>
     </form>
 }
@@ -98,7 +99,7 @@ else
         {
             <tr>
                 <td>@item.NumeroFactura</td>
-                <td>@item.FechaEmision.ToString("d")</td>
+                <td>@item.FechaEmision.ToString("MM/dd/yyyy")</td>
                 <td>@item.ClienteNombre</td>
                 <td>
                     @{

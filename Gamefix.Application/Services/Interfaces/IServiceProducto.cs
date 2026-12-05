@@ -10,7 +10,7 @@ namespace Gamefix.Application.Services.Interfaces
 {
     public interface IServiceProducto
     {
-        Task<ICollection<ProductoDTO>> ListAsync();
+        Task<ICollection<ProductoDTO>> ListAsync(int? categoriaProductoId = null);
 
         Task<ProductoDTO?> FindByIdAsync(int id);
             Task<ICollection<CategoriaProductoDTO>> ListCategoriasAsync();

@@ -161,6 +161,8 @@
   <data name="Invoice_Paid" xml:space="preserve"><value>Paid</value></data>
   <data name="Invoice_Voided" xml:space="preserve"><value>Voided</value></data>
   <data name="Product_CatalogTitle" xml:space="preserve"><value>Product catalog</value></data>
+  <data name="Product_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Product_NoProductsMatchingCategory" xml:space="preserve"><value>No products match the selected category.</value></data>
   <data name="Product_MaintenanceTitle" xml:space="preserve"><value>Product management</value></data>
   <data name="Product_DetailTitle" xml:space="preserve"><value>Product details</value></data>
   <data name="Product_CreateTitle" xml:space="preserve"><value>Create product</value></data>
@@ -176,6 +178,8 @@
   <data name="Product_AdminDescription" xml:space="preserve"><value>List of products available for viewing and management.</value></data>
   <data name="Product_CreateAction" xml:space="preserve"><value>Create product</value></data>
   <data name="Service_OfferedTitle" xml:space="preserve"><value>Available technical services</value></data>
+  <data name="Service_AllConsoles" xml:space="preserve"><value>All consoles</value></data>
+  <data name="Service_NoServicesMatchingConsole" xml:space="preserve"><value>No services match the selected compatible console.</value></data>
   <data name="Service_MaintenanceTitle" xml:space="preserve"><value>Service management</value></data>
   <data name="Service_DetailTitle" xml:space="preserve"><value>Service details</value></data>
   <data name="Service_CreateTitle" xml:space="preserve"><value>Create service</value></data>
@@ -386,8 +390,8 @@
   <data name="Account_PasswordUpdatedTitle" xml:space="preserve"><value>Password updated</value></data>
   <data name="Account_PasswordUpdatedMessage" xml:space="preserve"><value>You can now sign in with your new password.</value></data>
   <data name="Account_UsersTitle" xml:space="preserve"><value>Users</value></data>
-  <data name="Account_UsersDescription" xml:space="preserve"><value>Review registered accounts and search customers by name or email.</value></data>
-  <data name="Account_SearchClients" xml:space="preserve"><value>Search customers</value></data>
+  <data name="Account_UsersDescription" xml:space="preserve"><value>Review registered accounts and search users by name or email.</value></data>
+  <data name="Account_SearchClients" xml:space="preserve"><value>Search users</value></data>
   <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Name or email</value></data>
   <data name="Account_NoUsersFound" xml:space="preserve"><value>No users matched your search.</value></data>
   <data name="Account_EditUser" xml:space="preserve"><value>Edit user</value></data>

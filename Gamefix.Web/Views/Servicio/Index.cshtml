@@ -6,38 +6,75 @@
 
 <h1 class="mb-4">@SharedLocalizer["Service_OfferedTitle"]</h1>
 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 servicios-catalogo">
-    @foreach (var item in Model)
-    {
-        <div class="col">
-            <div class="card h-100 shadow-sm">
-                @if (item.Imagen is not null && item.Imagen.Length > 0)
+<form asp-action="Index" method="get" class="card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label for="consolaCompatible" class="form-label">
+                @SharedLocalizer["Service_ConsoleCompatible"]
+            </label>
+            <select id="consolaCompatible"
+                    name="consolaCompatible"
+                    class="form-select">
+                <option value="">@SharedLocalizer["Service_AllConsoles"]</option>
+                @foreach (var consola in (IEnumerable<string>)ViewBag.Consolas)
                 {
-                    <img class="card-img-top product-image"
-                         src="data:@item.TipoImagen;base64,@Convert.ToBase64String(item.Imagen)"
-                         alt="@item.Nombre" />
+                    <option value="@consola"
+                            selected="@(string.Equals(consola, (string?)ViewBag.ConsolaCompatible, StringComparison.OrdinalIgnoreCase))">
+                        @consola
+                    </option>
                 }
-                else
-                {
-                    <div class="product-image product-image-placeholder">
-                        <i class="bi bi-tools fs-1"></i>
-                        <span>@SharedLocalizer["Service_Technical"]</span>
+            </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                @SharedLocalizer["Common_Filter"]
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                @SharedLocalizer["Common_Clear"]
+            </a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="text-secondary">@SharedLocalizer["Service_NoServicesMatchingConsole"]</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 servicios-catalogo">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (item.Imagen is not null && item.Imagen.Length > 0)
+                    {
+                        <img class="card-img-top product-image"
+                             src="data:@item.TipoImagen;base64,@Convert.ToBase64String(item.Imagen)"
+                             alt="@item.Nombre" />
+                    }
+                    else
+                    {
+                        <div class="product-image product-image-placeholder">
+                            <i class="bi bi-tools fs-1"></i>
+                            <span>@SharedLocalizer["Service_Technical"]</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Nombre</h5>
+                        <p class="card-text">@item.Descripcion</p>
+                        <p class="card-text mb-1"><strong>@SharedLocalizer["Service_ConsoleLabel"]</strong> @item.ConsolaCompatible</p>
+                        <p class="card-text fw-bold text-end">₡@item.Precio.ToString("#,##0")</p>
                     </div>
-                }
-                <div class="card-body">
-                    <h5 class="card-title">@item.Nombre</h5>
-                    <p class="card-text">@item.Descripcion</p>
-                    <p class="card-text mb-1"><strong>@SharedLocalizer["Service_ConsoleLabel"]</strong> @item.ConsolaCompatible</p>
-                    <p class="card-text fw-bold text-end">₡@item.Precio.ToString("#,##0")</p>
-                </div>
-                <div class="card-footer bg-transparent border-0">
-                    <a class="btn btn-primary"
-                       asp-action="Details"
-                       asp-route-id="@item.ServicioId">
-                        @SharedLocalizer["Common_Details"]
-                    </a>
+                    <div class="card-footer bg-transparent border-0">
+                        <a class="btn btn-primary"
+                           asp-action="Details"
+                           asp-route-id="@item.ServicioId">
+                            @SharedLocalizer["Common_Details"]
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    }
-</div>
+        }
+    </div>
+}

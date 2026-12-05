@@ -9,7 +9,7 @@ public interface IRepositoryUsuario
     Task<bool> ExistsByCorreoElectronicoAsync(string correoElectronico);
     Task<bool> ExistsByCorreoElectronicoAsync(string correoElectronico, int excluirUsuarioId);
     Task<Rol?> FindRolByNombreAsync(string nombre);
-    Task<ICollection<Usuario>> ListAsync(string? buscarCliente);
+    Task<ICollection<Usuario>> ListAsync(string? buscarUsuario);
     Task<Usuario?> FindByIdForAdministrationAsync(int usuarioId);
     Task<int?> FindSucursalEncargadoAsync(int usuarioId);
     Task AddAsync(Usuario usuario);

@@ -23,13 +23,13 @@ public class UsuariosController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index(int? page, string? buscarCliente)
+    public async Task<IActionResult> Index(int? page, string? buscarUsuario)
     {
         if (TempData["Mensaje"] is string mensaje)
             ViewBag.NotificationMessage = mensaje;
 
-        ViewBag.BuscarCliente = buscarCliente;
-        var usuarios = await _serviceUsuario.ListUsuariosAdministracionAsync(buscarCliente);
+        ViewBag.BuscarUsuario = buscarUsuario;
+        var usuarios = await _serviceUsuario.ListUsuariosAdministracionAsync(buscarUsuario);
         return View(usuarios.ToPagedList(page ?? 1, 5));
     }
 

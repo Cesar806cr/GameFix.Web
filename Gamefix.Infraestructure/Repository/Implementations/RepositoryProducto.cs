@@ -48,13 +48,19 @@ namespace Gamefix.Infraestructure.Repository.Implementations
             await _context.SaveChangesAsync();
         }
 
-        public async Task<ICollection<Producto>> ListAsync()
+        public async Task<ICollection<Producto>> ListAsync(int? categoriaProductoId = null)
         {
-            return await _context.Set<Producto>()
+            var query = _context.Set<Producto>()
                 .Include(producto => producto.CategoriaProducto)
                 .Where(producto => producto.Activo)
+                .AsNoTracking();
+
+            if (categoriaProductoId.HasValue)
+                query = query.Where(producto =>
+                    producto.CategoriaProductoId == categoriaProductoId.Value);
+
+            return await query
                 .OrderBy(producto => producto.Nombre)
-                .AsNoTracking()
                 .ToListAsync();
         }
     }

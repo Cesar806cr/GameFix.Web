@@ -12,7 +12,7 @@
         </div>
         <div class="text-end">
             <h4>@Model.NumeroFactura</h4>
-            <p class="mb-0">@Model.FechaEmision.ToString("g")</p>
+            <p class="mb-0">@Model.FechaEmision.ToString("MM/dd/yyyy HH:mm")</p>
             @{
                 var estadoFacturaColor = Model.EstadoFactura switch
                 {
@@ -64,7 +64,7 @@
                 </p>
                 <p class="mb-1">
                     <strong>@SharedLocalizer["Reservation_DateAndTime"]:</strong>
-                    @Model.FechaAtencion?.ToString("g")
+                    @Model.FechaAtencion?.ToString("MM/dd/yyyy HH:mm")
                 </p>
             }
         </div>
