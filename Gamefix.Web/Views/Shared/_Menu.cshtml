@@ -99,11 +99,11 @@
             }
             else
             {
-                <a asp-controller="Account" asp-action="Login" class="btn btn-primary me-2">
-                    @SharedLocalizer["Account_LoginButton"]
-                </a>
-                <a asp-controller="Account" asp-action="Register" class="btn btn-primary">
-                    @SharedLocalizer["Account_RegisterClient"]
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="btn btn-primary">
+                    <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+                    @SharedLocalizer["Account_LoginRegister"]
                 </a>
             }
         </div>

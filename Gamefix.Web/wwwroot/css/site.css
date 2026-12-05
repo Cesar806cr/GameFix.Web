@@ -27,6 +27,33 @@ body {
   object-fit: contain;
 }
 
+.home-brand-logo {
+  display: block;
+  width: min(560px, 85vw);
+  height: min(320px, 60vw);
+  object-fit: cover;
+  object-position: center;
+  margin: 3.5rem auto 2rem;
+}
+
+.home-about {
+  width: min(760px, 100%);
+}
+
+.home-about-trigger[aria-expanded="true"] .home-about-chevron {
+  transform: rotate(180deg);
+}
+
+.home-about-chevron {
+  transition: transform .2s ease;
+}
+
+@media (max-width: 575.98px) {
+  .home-brand-logo {
+    margin: 2rem auto 1.5rem;
+  }
+}
+
 .product-image {
   height: 230px;
   object-fit: cover;

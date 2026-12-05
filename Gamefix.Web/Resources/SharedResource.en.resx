@@ -279,6 +279,10 @@
   <data name="Error_DevelopmentRisk" xml:space="preserve"><value>This may expose sensitive exception information to end users.</value></data>
   <data name="Error_DevelopmentInstruction" xml:space="preserve"><value>For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app.</value></data>
   <data name="Home_Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Home_BrandTagline" xml:space="preserve"><value>Console repair and accessories</value></data>
+  <data name="Home_AboutTitle" xml:space="preserve"><value>Who are we?</value></data>
+  <data name="Home_AboutDescription" xml:space="preserve"><value>At GameFix, we repair and maintain video game consoles. We also offer products and accessories to make every gaming session better. Browse our catalogs and book a service.</value></data>
+  <data name="Account_LoginRegister" xml:space="preserve"><value>Sign in / Register</value></data>
   <data name="Home_PrivacyTitle" xml:space="preserve"><value>Privacy policy</value></data>
   <data name="Home_ErrorTitle" xml:space="preserve"><value>Error</value></data>
   <data name="Home_ErrorOperation" xml:space="preserve"><value>The operation could not be completed</value></data>

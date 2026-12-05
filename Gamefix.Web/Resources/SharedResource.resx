@@ -279,6 +279,10 @@
   <data name="Error_DevelopmentRisk" xml:space="preserve"><value>Esto puede mostrar información sensible de las excepciones a los usuarios finales.</value></data>
   <data name="Error_DevelopmentInstruction" xml:space="preserve"><value>Para depuración local, habilite el entorno de desarrollo estableciendo la variable ASPNETCORE_ENVIRONMENT en Development y reinicie la aplicación.</value></data>
   <data name="Home_Title" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Home_BrandTagline" xml:space="preserve"><value>Reparación de consolas y accesorios</value></data>
+  <data name="Home_AboutTitle" xml:space="preserve"><value>¿Quiénes somos?</value></data>
+  <data name="Home_AboutDescription" xml:space="preserve"><value>En GameFix reparamos y damos mantenimiento a consolas de videojuegos. También ofrecemos productos y accesorios para que disfrutes cada partida. Consulta nuestros catálogos y agenda tu servicio.</value></data>
+  <data name="Account_LoginRegister" xml:space="preserve"><value>Iniciar sesión / Registrarse</value></data>
   <data name="Home_PrivacyTitle" xml:space="preserve"><value>Política de privacidad</value></data>
   <data name="Home_ErrorTitle" xml:space="preserve"><value>Error</value></data>
   <data name="Home_ErrorOperation" xml:space="preserve"><value>No se pudo completar la operación</value></data>
