@@ -382,6 +382,15 @@
   <data name="Account_PasswordUpdatedTitle" xml:space="preserve"><value>Password updated</value></data>
   <data name="Account_PasswordUpdatedMessage" xml:space="preserve"><value>You can now sign in with your new password.</value></data>
   <data name="Account_UsersTitle" xml:space="preserve"><value>Users</value></data>
+  <data name="Account_UsersDescription" xml:space="preserve"><value>Review registered accounts and search customers by name or email.</value></data>
+  <data name="Account_SearchClients" xml:space="preserve"><value>Search customers</value></data>
+  <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Name or email</value></data>
+  <data name="Account_NoUsersFound" xml:space="preserve"><value>No users matched your search.</value></data>
+  <data name="Account_EditUser" xml:space="preserve"><value>Edit user</value></data>
+  <data name="Account_EditUserDescription" xml:space="preserve"><value>Update the user's personal information. Role and branch are managed in their respective maintenance pages.</value></data>
+  <data name="Account_AccessCredentials" xml:space="preserve"><value>Sign-in credentials</value></data>
+  <data name="Account_UserUpdatedTitle" xml:space="preserve"><value>User updated</value></data>
+  <data name="Account_UserUpdatedMessage" xml:space="preserve"><value>The information for {0} was updated successfully.</value></data>
   <data name="Account_Role" xml:space="preserve"><value>Role</value></data>
   <data name="Account_ResetFor" xml:space="preserve"><value>Reset password for</value></data>
   <data name="Account_ShowPassword" xml:space="preserve"><value>Show password</value></data>

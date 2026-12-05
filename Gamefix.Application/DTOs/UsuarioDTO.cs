@@ -117,6 +117,39 @@ public record UsuarioAdministracionDTO
     public string? SucursalNombre { get; set; }
 }
 
+public record UsuarioEdicionDTO
+{
+    public int UsuarioId { get; set; }
+
+    [Required(ErrorMessage = "El nombre es obligatorio.")]
+    [StringLength(120, MinimumLength = 2, ErrorMessage = "El nombre debe tener entre 2 y 120 caracteres.")]
+    public string Nombre { get; set; } = string.Empty;
+
+    [StringLength(30, ErrorMessage = "La identificación no puede superar 30 caracteres.")]
+    public string? Identificacion { get; set; }
+
+    [Required(ErrorMessage = "El teléfono es obligatorio.")]
+    [StringLength(25, MinimumLength = 8, ErrorMessage = "El teléfono debe tener entre 8 y 25 caracteres.")]
+    public string Telefono { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "El correo electrónico es obligatorio.")]
+    [EmailAddress(ErrorMessage = "Ingrese un correo electrónico válido.")]
+    [StringLength(150, ErrorMessage = "El correo electrónico no puede superar 150 caracteres.")]
+    public string CorreoElectronico { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "La dirección exacta es obligatoria.")]
+    [StringLength(300, ErrorMessage = "La dirección exacta no puede superar 300 caracteres.")]
+    public string DireccionExacta { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "La fecha de nacimiento es obligatoria.")]
+    [DataType(DataType.Date)]
+    [CustomValidation(typeof(UsuarioRegistroDTO), nameof(UsuarioRegistroDTO.ValidarFechaNacimiento))]
+    public DateOnly? FechaNacimiento { get; set; }
+
+    public string RolNombre { get; set; } = string.Empty;
+    public string? SucursalNombre { get; set; }
+}
+
 public record RestablecerContrasenaAdministradorDTO
 {
     public int UsuarioId { get; set; }

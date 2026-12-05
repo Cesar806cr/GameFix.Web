@@ -24,16 +24,43 @@ public class RepositoryUsuario : IRepositoryUsuario
     public Task<bool> ExistsByCorreoElectronicoAsync(string correoElectronico) =>
         _context.Usuario.AnyAsync(usuario => usuario.CorreoElectronico == correoElectronico);
 
+    public Task<bool> ExistsByCorreoElectronicoAsync(
+        string correoElectronico,
+        int excluirUsuarioId) =>
+        _context.Usuario.AnyAsync(usuario =>
+            usuario.UsuarioId != excluirUsuarioId &&
+            usuario.CorreoElectronico == correoElectronico);
+
     public Task<Rol?> FindRolByNombreAsync(string nombre) =>
         _context.Rol.FirstOrDefaultAsync(rol => rol.Nombre == nombre);
 
-    public async Task<ICollection<Usuario>> ListAsync() =>
-        await _context.Usuario
+    public async Task<ICollection<Usuario>> ListAsync(string? buscarCliente)
+    {
+        IQueryable<Usuario> query = _context.Usuario
             .Include(usuario => usuario.Rol)
             .Include(usuario => usuario.Sucursal)
+            .AsNoTracking();
+
+        var filtro = buscarCliente?.Trim();
+        if (!string.IsNullOrEmpty(filtro))
+        {
+            query = query.Where(usuario =>
+                usuario.Rol.Nombre == "Cliente" &&
+                (usuario.Nombre.Contains(filtro) ||
+                 usuario.CorreoElectronico.Contains(filtro)));
+        }
+
+        return await query
             .OrderBy(usuario => usuario.Nombre)
-            .AsNoTracking()
             .ToListAsync();
+    }
+
+    public Task<Usuario?> FindByIdForAdministrationAsync(int usuarioId) =>
+        _context.Usuario
+            .Include(usuario => usuario.Rol)
+            .Include(usuario => usuario.Sucursal)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(usuario => usuario.UsuarioId == usuarioId);
 
     public Task<int?> FindSucursalEncargadoAsync(int usuarioId) =>
         _context.Usuario

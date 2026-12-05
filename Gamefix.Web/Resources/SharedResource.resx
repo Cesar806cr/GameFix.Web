@@ -382,6 +382,15 @@
   <data name="Account_PasswordUpdatedTitle" xml:space="preserve"><value>Contraseña actualizada</value></data>
   <data name="Account_PasswordUpdatedMessage" xml:space="preserve"><value>Ya puede iniciar sesión con su nueva contraseña.</value></data>
   <data name="Account_UsersTitle" xml:space="preserve"><value>Usuarios</value></data>
+  <data name="Account_UsersDescription" xml:space="preserve"><value>Consulte las cuentas registradas y busque clientes por nombre o correo electrónico.</value></data>
+  <data name="Account_SearchClients" xml:space="preserve"><value>Buscar clientes</value></data>
+  <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Nombre o correo electrónico</value></data>
+  <data name="Account_NoUsersFound" xml:space="preserve"><value>No se encontraron usuarios que coincidan.</value></data>
+  <data name="Account_EditUser" xml:space="preserve"><value>Editar usuario</value></data>
+  <data name="Account_EditUserDescription" xml:space="preserve"><value>Actualice la información personal. El rol y la sucursal se administran desde sus mantenimientos.</value></data>
+  <data name="Account_AccessCredentials" xml:space="preserve"><value>Credenciales de acceso</value></data>
+  <data name="Account_UserUpdatedTitle" xml:space="preserve"><value>Usuario actualizado</value></data>
+  <data name="Account_UserUpdatedMessage" xml:space="preserve"><value>Se actualizó la información de {0} correctamente.</value></data>
   <data name="Account_Role" xml:space="preserve"><value>Rol</value></data>
   <data name="Account_ResetFor" xml:space="preserve"><value>Restablecer contraseña para</value></data>
   <data name="Account_ShowPassword" xml:space="preserve"><value>Mostrar contraseña</value></data>
