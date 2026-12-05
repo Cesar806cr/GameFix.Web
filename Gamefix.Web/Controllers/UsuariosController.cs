@@ -34,6 +34,25 @@ public class UsuariosController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> BuscarNombres(string? termino)
+    {
+        if (string.IsNullOrWhiteSpace(termino))
+            return Json(Array.Empty<object>());
+
+        var filtro = termino.Trim();
+        var sugerencias = (await _serviceUsuario.ListUsuariosAdministracionAsync(filtro))
+            .Where(usuario => usuario.Nombre.Contains(
+                filtro,
+                StringComparison.OrdinalIgnoreCase))
+            .Select(usuario => new { label = usuario.Nombre, value = usuario.Nombre })
+            .DistinctBy(sugerencia => sugerencia.value, StringComparer.OrdinalIgnoreCase)
+            .Take(8)
+            .ToList();
+
+        return Json(sugerencias);
+    }
+
+    [HttpGet]
     public IActionResult Create() => View(new UsuarioRegistroDTO());
 
     [HttpPost]

@@ -395,6 +395,7 @@
   <data name="Account_UsersDescription" xml:space="preserve"><value>Review registered accounts and search users by name or email.</value></data>
   <data name="Account_SearchClients" xml:space="preserve"><value>Search users</value></data>
   <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Name or email</value></data>
+  <data name="Account_UserSuggestionsUnavailable" xml:space="preserve"><value>Could not load name suggestions.</value></data>
   <data name="Account_NoUsersFound" xml:space="preserve"><value>No users matched your search.</value></data>
   <data name="Account_EditUser" xml:space="preserve"><value>Edit user</value></data>
   <data name="Account_EditUserDescription" xml:space="preserve"><value>Update the user's personal information. Role and branch are managed in their respective maintenance pages.</value></data>

@@ -395,6 +395,7 @@
   <data name="Account_UsersDescription" xml:space="preserve"><value>Consulte las cuentas registradas y busque usuarios por nombre o correo electrónico.</value></data>
   <data name="Account_SearchClients" xml:space="preserve"><value>Buscar usuarios</value></data>
   <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Nombre o correo electrónico</value></data>
+  <data name="Account_UserSuggestionsUnavailable" xml:space="preserve"><value>No fue posible cargar las sugerencias de nombres.</value></data>
   <data name="Account_NoUsersFound" xml:space="preserve"><value>No se encontraron usuarios que coincidan.</value></data>
   <data name="Account_EditUser" xml:space="preserve"><value>Editar usuario</value></data>
   <data name="Account_EditUserDescription" xml:space="preserve"><value>Actualice la información personal. El rol y la sucursal se administran desde sus mantenimientos.</value></data>
