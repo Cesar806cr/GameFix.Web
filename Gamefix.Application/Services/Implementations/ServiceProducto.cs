@@ -39,9 +39,10 @@ namespace Gamefix.Application.Services.Implementations
             return productoMapeado;
         }
 
-        public async Task<ICollection<ProductoDTO>> ListAsync()
+        public async Task<ICollection<ProductoDTO>> ListAsync(
+            int? categoriaProductoId = null)
         {
-            var lista = await _repository.ListAsync();
+            var lista = await _repository.ListAsync(categoriaProductoId);
 
             var coleccion = _mapper.Map<ICollection<ProductoDTO>>(lista);
 

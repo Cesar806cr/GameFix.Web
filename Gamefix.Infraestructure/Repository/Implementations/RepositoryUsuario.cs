@@ -34,20 +34,20 @@ public class RepositoryUsuario : IRepositoryUsuario
     public Task<Rol?> FindRolByNombreAsync(string nombre) =>
         _context.Rol.FirstOrDefaultAsync(rol => rol.Nombre == nombre);
 
-    public async Task<ICollection<Usuario>> ListAsync(string? buscarCliente)
+    public async Task<ICollection<Usuario>> ListAsync(string? buscarUsuario)
     {
         IQueryable<Usuario> query = _context.Usuario
             .Include(usuario => usuario.Rol)
             .Include(usuario => usuario.Sucursal)
             .AsNoTracking();
 
-        var filtro = buscarCliente?.Trim();
+        var filtro = buscarUsuario?.Trim();
         if (!string.IsNullOrEmpty(filtro))
         {
+            var filtroNormalizado = filtro.ToUpperInvariant();
             query = query.Where(usuario =>
-                usuario.Rol.Nombre == "Cliente" &&
-                (usuario.Nombre.Contains(filtro) ||
-                 usuario.CorreoElectronico.Contains(filtro)));
+                usuario.Nombre.ToUpper().Contains(filtroNormalizado) ||
+                usuario.CorreoElectronico.ToUpper().Contains(filtroNormalizado));
         }
 
         return await query

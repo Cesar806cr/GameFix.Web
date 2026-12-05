@@ -19,7 +19,7 @@ namespace Gamefix.Web.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? categoriaProductoId)
         {
             if (TempData.ContainsKey("Mensaje"))
             {
@@ -28,22 +28,28 @@ namespace Gamefix.Web.Controllers
 
             ViewData["Title"] = "Productos";
             ViewBag.Titulo = "Lista de productos";
+            ViewBag.Categorias = await _serviceProducto.ListCategoriasAsync();
+            ViewBag.CategoriaProductoId = categoriaProductoId;
 
-            var collection = await _serviceProducto.ListAsync();
+            var collection = await _serviceProducto.ListAsync(categoriaProductoId);
 
             return View(collection);
         }
 
         [HttpGet]
         [Authorize(Roles = "Administrador")]
-        public async Task<IActionResult> IndexAdmin(int? page)
+        public async Task<IActionResult> IndexAdmin(
+            int? page,
+            int? categoriaProductoId)
         {
             if (TempData.ContainsKey("Mensaje"))
             {
                 ViewBag.NotificationMessage = TempData["Mensaje"];
             }
 
-            var collection = await _serviceProducto.ListAsync();
+            ViewBag.Categorias = await _serviceProducto.ListCategoriasAsync();
+            ViewBag.CategoriaProductoId = categoriaProductoId;
+            var collection = await _serviceProducto.ListAsync(categoriaProductoId);
 
             ViewData["Title"] = "Mantenimiento de productos";
 

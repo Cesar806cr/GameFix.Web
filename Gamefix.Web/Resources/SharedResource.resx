@@ -161,6 +161,8 @@
   <data name="Invoice_Paid" xml:space="preserve"><value>Pagada</value></data>
   <data name="Invoice_Voided" xml:space="preserve"><value>Anulada</value></data>
   <data name="Product_CatalogTitle" xml:space="preserve"><value>Catálogo de productos</value></data>
+  <data name="Product_AllCategories" xml:space="preserve"><value>Todas las categorías</value></data>
+  <data name="Product_NoProductsMatchingCategory" xml:space="preserve"><value>No hay productos que coincidan con la categoría seleccionada.</value></data>
   <data name="Product_MaintenanceTitle" xml:space="preserve"><value>Mantenimiento de productos</value></data>
   <data name="Product_DetailTitle" xml:space="preserve"><value>Detalle del producto</value></data>
   <data name="Product_CreateTitle" xml:space="preserve"><value>Crear producto</value></data>
@@ -176,6 +178,8 @@
   <data name="Product_AdminDescription" xml:space="preserve"><value>Listado de productos registrados para consulta y mantenimiento.</value></data>
   <data name="Product_CreateAction" xml:space="preserve"><value>Crear producto</value></data>
   <data name="Service_OfferedTitle" xml:space="preserve"><value>Servicios técnicos ofrecidos</value></data>
+  <data name="Service_AllConsoles" xml:space="preserve"><value>Todas las consolas</value></data>
+  <data name="Service_NoServicesMatchingConsole" xml:space="preserve"><value>No hay servicios para la consola compatible seleccionada.</value></data>
   <data name="Service_MaintenanceTitle" xml:space="preserve"><value>Mantenimiento de servicios</value></data>
   <data name="Service_DetailTitle" xml:space="preserve"><value>Detalle del servicio</value></data>
   <data name="Service_CreateTitle" xml:space="preserve"><value>Crear servicio</value></data>
@@ -386,8 +390,8 @@
   <data name="Account_PasswordUpdatedTitle" xml:space="preserve"><value>Contraseña actualizada</value></data>
   <data name="Account_PasswordUpdatedMessage" xml:space="preserve"><value>Ya puede iniciar sesión con su nueva contraseña.</value></data>
   <data name="Account_UsersTitle" xml:space="preserve"><value>Usuarios</value></data>
-  <data name="Account_UsersDescription" xml:space="preserve"><value>Consulte las cuentas registradas y busque clientes por nombre o correo electrónico.</value></data>
-  <data name="Account_SearchClients" xml:space="preserve"><value>Buscar clientes</value></data>
+  <data name="Account_UsersDescription" xml:space="preserve"><value>Consulte las cuentas registradas y busque usuarios por nombre o correo electrónico.</value></data>
+  <data name="Account_SearchClients" xml:space="preserve"><value>Buscar usuarios</value></data>
   <data name="Account_SearchClientsPlaceholder" xml:space="preserve"><value>Nombre o correo electrónico</value></data>
   <data name="Account_NoUsersFound" xml:space="preserve"><value>No se encontraron usuarios que coincidan.</value></data>
   <data name="Account_EditUser" xml:space="preserve"><value>Editar usuario</value></data>

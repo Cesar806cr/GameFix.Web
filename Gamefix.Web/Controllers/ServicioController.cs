@@ -18,18 +18,7 @@ public class ServicioController : Controller
     }
 
     [AllowAnonymous]
-    public async Task<IActionResult> Index()
-    {
-        if (TempData.ContainsKey("Mensaje"))
-        {
-            ViewBag.NotificationMessage = TempData["Mensaje"];
-        }
-
-        return View(await _serviceServicio.ListAsync());
-    }
-
-    [Authorize(Roles = "Administrador")]
-    public async Task<IActionResult> IndexAdmin(int? page)
+    public async Task<IActionResult> Index(string? consolaCompatible)
     {
         if (TempData.ContainsKey("Mensaje"))
         {
@@ -37,9 +26,58 @@ public class ServicioController : Controller
         }
 
         var servicios = await _serviceServicio.ListAsync();
+        ViewBag.Consolas = ObtenerConsolas(servicios);
+        ViewBag.ConsolaCompatible = consolaCompatible;
+
+        if (!string.IsNullOrWhiteSpace(consolaCompatible))
+        {
+            servicios = servicios
+                .Where(servicio => string.Equals(
+                    servicio.ConsolaCompatible,
+                    consolaCompatible,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        return View(servicios);
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> IndexAdmin(
+        int? page,
+        string? consolaCompatible)
+    {
+        if (TempData.ContainsKey("Mensaje"))
+        {
+            ViewBag.NotificationMessage = TempData["Mensaje"];
+        }
+
+        var servicios = await _serviceServicio.ListAsync();
+        ViewBag.Consolas = ObtenerConsolas(servicios);
+        ViewBag.ConsolaCompatible = consolaCompatible;
+
+        if (!string.IsNullOrWhiteSpace(consolaCompatible))
+        {
+            servicios = servicios
+                .Where(servicio => string.Equals(
+                    servicio.ConsolaCompatible,
+                    consolaCompatible,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
         ViewData["Title"] = "Mantenimiento de servicios";
         return View(servicios.ToPagedList(page ?? 1, 5));
     }
+
+    private static List<string> ObtenerConsolas(
+        IEnumerable<Gamefix.Application.DTOs.ServicioDTO> servicios) =>
+        servicios
+            .Select(servicio => servicio.ConsolaCompatible)
+            .Where(consola => !string.IsNullOrWhiteSpace(consola))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(consola => consola)
+            .ToList();
 
     [AllowAnonymous]
     public async Task<IActionResult> Details(int id)

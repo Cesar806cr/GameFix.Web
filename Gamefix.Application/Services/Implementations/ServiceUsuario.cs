@@ -73,9 +73,9 @@ public class ServiceUsuario : IServiceUsuario
         RegistrarAsync(dto, RolCliente);
 
     public async Task<ICollection<UsuarioAdministracionDTO>> ListUsuariosAdministracionAsync(
-        string? buscarCliente)
+        string? buscarUsuario)
     {
-        var usuarios = await _repository.ListAsync(buscarCliente);
+        var usuarios = await _repository.ListAsync(buscarUsuario);
         return usuarios.Select(MapUsuarioAdministracion).ToList();
     }
 

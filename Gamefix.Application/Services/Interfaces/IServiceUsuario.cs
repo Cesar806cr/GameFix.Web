@@ -6,7 +6,7 @@ public interface IServiceUsuario
 {
     Task<UsuarioAutenticadoDTO?> AutenticarAsync(string correoElectronico, string contrasena);
     Task<bool> RegistrarClienteAsync(UsuarioRegistroDTO dto);
-    Task<ICollection<UsuarioAdministracionDTO>> ListUsuariosAdministracionAsync(string? buscarCliente);
+    Task<ICollection<UsuarioAdministracionDTO>> ListUsuariosAdministracionAsync(string? buscarUsuario);
     Task<UsuarioAdministracionDTO?> FindUsuarioAdministracionAsync(int usuarioId);
     Task<UsuarioEdicionDTO?> FindUsuarioEdicionAsync(int usuarioId);
     Task<(bool Exito, string Mensaje)> ActualizarUsuarioAsync(UsuarioEdicionDTO dto);
