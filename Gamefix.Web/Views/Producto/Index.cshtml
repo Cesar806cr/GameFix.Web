@@ -14,7 +14,7 @@
             </label>
             <select id="categoriaProductoId"
                     name="categoriaProductoId"
-                    class="form-select">
+                    class="form-select filter-combo">
                 <option value="">@SharedLocalizer["Product_AllCategories"]</option>
                 @foreach (var categoria in (IEnumerable<Gamefix.Application.DTOs.CategoriaProductoDTO>)ViewBag.Categorias)
                 {

@@ -1,42 +1,93 @@
 @model IEnumerable<Gamefix.Application.DTOs.SucursalDTO>
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+
 @{
     ViewData["Title"] = SharedLocalizer["Branch_ListTitle"];
+    bool? filtroActiva = ViewBag.Activa as bool?;
 }
 <h1>@SharedLocalizer["Branch_ListTitle"]</h1>
 <p class="text-muted">@SharedLocalizer["Branch_ListDescription"]</p>
 <p><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> @SharedLocalizer["Branch_CreateAction"]</a></p>
-<div class="table-responsive">
-    <table class="table table-bordered table-hover align-middle">
-        <thead>
-            <tr class="table-primary">
-                <th>@SharedLocalizer["Common_Name"]</th>
-                <th>@SharedLocalizer["Common_Phone"]</th>
-                <th>@SharedLocalizer["Common_Email"]</th>
-                <th>@SharedLocalizer["Common_Status"]</th>
-                <th>@SharedLocalizer["Common_Actions"]</th>
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    <strong>@item.Nombre</strong>
-                    <div class="small text-muted">@item.DireccionExacta</div>
-                </td>
-                <td>@item.Telefono</td>
-                <td>@item.CorreoElectronico</td>
-                <td><span class="badge @(item.Activa ? "bg-success" : "bg-secondary")">@(item.Activa ? SharedLocalizer["Common_Active"] : SharedLocalizer["Common_Inactive"])</span></td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.SucursalId" class="btn btn-warning btn-sm">
-                        <i class="bi bi-pencil-fill"></i> @SharedLocalizer["Common_Edit"]
-                    </a>
-                    <a asp-action="Details" asp-route-id="@item.SucursalId" class="btn btn-info btn-sm">
-                        <i class="bi bi-zoom-in"></i> @SharedLocalizer["Common_Details"]
-                    </a>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
+
+<form asp-action="Index" method="get" class="card card-body mb-3">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label for="activa" class="form-label">@SharedLocalizer["Common_Status"]</label>
+            <select id="activa" name="activa" class="form-select filter-combo">
+                <option value="" selected="@(!filtroActiva.HasValue)">
+                    @SharedLocalizer["Branch_AllStatuses"]
+                </option>
+                <option value="true" selected="@(filtroActiva == true)">
+                    @SharedLocalizer["Common_Active"]
+                </option>
+                <option value="false" selected="@(filtroActiva == false)">
+                    @SharedLocalizer["Common_Inactive"]
+                </option>
+            </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">@SharedLocalizer["Common_Filter"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@SharedLocalizer["Common_Clear"]</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">@SharedLocalizer["Branch_NoResults"]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead>
+                <tr class="table-primary">
+                    <th>@SharedLocalizer["Common_Name"]</th>
+                    <th>@SharedLocalizer["Common_Phone"]</th>
+                    <th>@SharedLocalizer["Common_Email"]</th>
+                    <th>@SharedLocalizer["Common_Status"]</th>
+                    <th>@SharedLocalizer["Common_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Nombre</strong>
+                            <div class="small text-muted">@item.DireccionExacta</div>
+                        </td>
+                        <td>@item.Telefono</td>
+                        <td>@item.CorreoElectronico</td>
+                        <td>
+                            <span class="badge @(item.Activa ? "bg-success" : "bg-secondary")">
+                                @(item.Activa ? SharedLocalizer["Common_Active"] : SharedLocalizer["Common_Inactive"])
+                            </span>
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.SucursalId" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-fill"></i> @SharedLocalizer["Common_Edit"]
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.SucursalId" class="btn btn-info btn-sm">
+                                <i class="bi bi-zoom-in"></i> @SharedLocalizer["Common_Details"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-end">
+        @Html.PagedListPager((IPagedList)Model, page =>
+            Url.Action("Index", new { page, activa = ViewBag.Activa }),
+            new PagedListRenderOptions
+            {
+                Display = PagedListDisplayMode.Always,
+                MaximumPageNumbersToDisplay = 5,
+                LiElementClasses = new[] { "page-item" },
+                PageClasses = new[] { "page-link" }
+            })
+    </div>
+}
