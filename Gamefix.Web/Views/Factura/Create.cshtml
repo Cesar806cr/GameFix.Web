@@ -66,6 +66,17 @@
             <input asp-for="Factura.EstadoFactura" type="hidden" />
         </div>
 
+        <div class="form-group mt-3">
+            <label asp-for="Factura.Observaciones" class="form-label">
+                @SharedLocalizer["Invoice_Observations"]
+            </label>
+            <textarea asp-for="Factura.Observaciones"
+                      class="form-control"
+                      rows="3"
+                      maxlength="500"></textarea>
+            <span asp-validation-for="Factura.Observaciones" class="text-danger"></span>
+        </div>
+
         <div class="maintenance-section d-flex justify-content-between align-items-center">
             <span>@SharedLocalizer["Common_InvoiceDetail"]</span>
             <button type="button" class="btn btn-maintenance-back btn-sm" id="agregarLinea">

@@ -113,11 +113,29 @@
                 <dd class="col-5 text-end">₡@Model.Subtotal.ToString("#,##0")</dd>
                 <dt class="col-7">@SharedLocalizer["Common_Tax"] (@Model.PorcentajeImpuesto.ToString("N0")%)</dt>
                 <dd class="col-5 text-end">₡@Model.Impuesto.ToString("#,##0")</dd>
+                <dt id="descuentoLabel"
+                    class="col-7 @(Model.Descuento > 0 ? "" : "d-none")">
+                    @SharedLocalizer["Invoice_Discount"]
+                </dt>
+                <dd id="descuentoFactura"
+                    class="col-5 text-end @(Model.Descuento > 0 ? "" : "d-none")">
+                    -₡@Model.Descuento.ToString("#,##0.00")
+                </dd>
                 <dt class="col-7 fs-5">@SharedLocalizer["Invoice_TotalPay"]</dt>
-                <dd class="col-5 text-end fs-5 fw-bold">₡@Model.Total.ToString("#,##0")</dd>
+                <dd id="totalFacturaVisible" class="col-5 text-end fs-5 fw-bold">
+                    ₡@Model.Total.ToString("#,##0.00")
+                </dd>
             </dl>
         </div>
     </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Observaciones))
+    {
+        <div class="mt-4">
+            <h5>@SharedLocalizer["Invoice_Observations"]</h5>
+            <p class="mb-0">@Model.Observaciones</p>
+        </div>
+    }
 
     @if (User.IsInRole("Encargado") &&
          (Model.EsProforma || Model.EstadoFactura == "Pendiente"))
@@ -161,7 +179,9 @@
                     </button>
                 </div>
             </div>
-            <div class="form-text">@SharedLocalizer["Invoice_PaymentAmountHelp"]</div>
+            <div class="form-text">
+                @SharedLocalizer["Invoice_PaymentAmountHelp"]
+            </div>
         </form>
     }
 
@@ -211,14 +231,34 @@
         const totalFactura = @Model.Total.ToString(
             "0.00",
             System.Globalization.CultureInfo.InvariantCulture);
+        const descuentoLabel = document.getElementById('descuentoLabel');
+        const descuentoFactura = document.getElementById('descuentoFactura');
+        const totalFacturaVisible = document.getElementById('totalFacturaVisible');
 
         if (metodoPago && montoRecibido) {
             const actualizarMontoPago = () => {
                 const esTarjeta = metodoPago.value === 'Tarjeta';
+                const totalCentimos = Math.round(totalFactura * 100);
+                const descuentoCentimos = esTarjeta
+                    ? 0
+                    : Math.round(totalCentimos * 4 / 100);
+                const totalAPagarCentimos = totalCentimos - descuentoCentimos;
+                const descuento = descuentoCentimos / 100;
+                const totalAPagar = totalAPagarCentimos / 100;
+                const moneda = valor =>
+                    `₡${valor.toLocaleString(document.documentElement.lang, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })}`;
+
+                descuentoLabel.classList.toggle('d-none', descuento === 0);
+                descuentoFactura.classList.toggle('d-none', descuento === 0);
+                descuentoFactura.textContent = `-${moneda(descuento)}`;
+                totalFacturaVisible.textContent = moneda(totalAPagar);
+                montoRecibido.min = totalAPagar.toFixed(2);
+                montoRecibido.value = totalAPagar.toFixed(2);
                 montoRecibido.disabled = esTarjeta;
                 montoRecibido.required = !esTarjeta;
-                if (esTarjeta)
-                    montoRecibido.value = totalFactura;
             };
             metodoPago.addEventListener('change', actualizarMontoPago);
             actualizarMontoPago();

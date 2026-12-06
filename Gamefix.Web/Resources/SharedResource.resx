@@ -144,9 +144,11 @@
   <data name="Invoice_Cash" xml:space="preserve"><value>Efectivo</value></data>
   <data name="Invoice_Card" xml:space="preserve"><value>Tarjeta</value></data>
   <data name="Invoice_AmountReceived" xml:space="preserve"><value>Monto recibido</value></data>
+  <data name="Invoice_Discount" xml:space="preserve"><value>Descuento (4 % efectivo)</value></data>
+  <data name="Invoice_Observations" xml:space="preserve"><value>Observaciones</value></data>
   <data name="Invoice_Change" xml:space="preserve"><value>Vuelto</value></data>
   <data name="Invoice_RegisterPayment" xml:space="preserve"><value>Registrar pago</value></data>
-  <data name="Invoice_PaymentAmountHelp" xml:space="preserve"><value>Para tarjeta se cobra el total exacto. En efectivo, indique el monto recibido.</value></data>
+  <data name="Invoice_PaymentAmountHelp" xml:space="preserve"><value>En efectivo se descuenta 4 % del total con impuesto incluido; indique el monto recibido. Para tarjeta se cobra el total exacto.</value></data>
   <data name="Invoice_VoidAction" xml:space="preserve"><value>Anular factura</value></data>
   <data name="Invoice_OpenInvoice" xml:space="preserve"><value>Abrir factura</value></data>
   <data name="Invoice_AllCustomers" xml:space="preserve"><value>Todos los clientes</value></data>

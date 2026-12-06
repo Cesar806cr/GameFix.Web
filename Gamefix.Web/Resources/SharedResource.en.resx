@@ -144,9 +144,11 @@
   <data name="Invoice_Cash" xml:space="preserve"><value>Cash</value></data>
   <data name="Invoice_Card" xml:space="preserve"><value>Card</value></data>
   <data name="Invoice_AmountReceived" xml:space="preserve"><value>Amount received</value></data>
+  <data name="Invoice_Discount" xml:space="preserve"><value>Discount (4% cash)</value></data>
+  <data name="Invoice_Observations" xml:space="preserve"><value>Notes</value></data>
   <data name="Invoice_Change" xml:space="preserve"><value>Change</value></data>
   <data name="Invoice_RegisterPayment" xml:space="preserve"><value>Register payment</value></data>
-  <data name="Invoice_PaymentAmountHelp" xml:space="preserve"><value>Card payments charge the exact total. For cash, enter the amount received.</value></data>
+  <data name="Invoice_PaymentAmountHelp" xml:space="preserve"><value>Cash payments get 4% off the tax-inclusive total; enter the amount received. Card payments charge the exact total.</value></data>
   <data name="Invoice_VoidAction" xml:space="preserve"><value>Void invoice</value></data>
   <data name="Invoice_OpenInvoice" xml:space="preserve"><value>Open invoice</value></data>
   <data name="Invoice_AllCustomers" xml:space="preserve"><value>All customers</value></data>
