@@ -131,6 +131,15 @@ public class ServiceFactura : IServiceFactura
                         });
                     }
 
+                    if (!string.IsNullOrWhiteSpace(dto.Observaciones))
+                    {
+                        content.Item().Column(column =>
+                        {
+                            column.Item().Text("Observaciones").Bold();
+                            column.Item().Text(dto.Observaciones);
+                        });
+                    }
+
                     var encargado = string.IsNullOrWhiteSpace(dto.EncargadoNombre)
                         ? "Sin encargado asignado"
                         : dto.EncargadoNombre;
@@ -199,6 +208,15 @@ public class ServiceFactura : IServiceFactura
                             row.RelativeItem().Text($"Impuesto ({dto.PorcentajeImpuesto:N0}%)");
                             row.ConstantItem(90).AlignRight().Text(FormatearMoneda(dto.Impuesto));
                         });
+                        if (dto.Descuento > 0)
+                        {
+                            totales.Item().Row(row =>
+                            {
+                                row.RelativeItem().Text("Descuento por pago en efectivo");
+                                row.ConstantItem(90).AlignRight()
+                                    .Text($"-{FormatearMoneda(dto.Descuento)}");
+                            });
+                        }
                         totales.Item().Row(row =>
                         {
                             row.RelativeItem().Text("Total").Bold().FontSize(12);
@@ -276,6 +294,7 @@ public class ServiceFactura : IServiceFactura
                 ClienteId = proforma.ClienteId,
                 ReservaId = proforma.ReservaId,
                 EstadoFactura = "Proforma",
+                Observaciones = proforma.Observaciones,
                 Lineas = proforma.DetalleFactura
                     .Select(detalle => new FacturaLineaDTO
                     {
@@ -322,7 +341,9 @@ public class ServiceFactura : IServiceFactura
             PorcentajeImpuesto = porcentajeImpuesto,
             Subtotal = subtotal,
             Impuesto = impuesto,
+            Descuento = 0m,
             Total = subtotal + impuesto,
+            Observaciones = dto.Observaciones,
             FechaPago = null,
             MetodoPago = null,
             MontoRecibido = null,
@@ -371,7 +392,8 @@ public class ServiceFactura : IServiceFactura
             detalles,
             subtotal,
             impuesto,
-            total);
+            total,
+            dto.Observaciones);
 
         return actualizado
             ? (true, $"La proforma {proforma.NumeroFactura} fue actualizada correctamente.")
@@ -393,10 +415,15 @@ public class ServiceFactura : IServiceFactura
         if (!ReservaListaParaFacturar(factura))
             return (false, "La reserva debe estar en proceso o completada antes de registrar el pago.");
 
-        var resultadoPago = CalcularPago(factura.Total, pago);
+        var descuento = CalcularDescuento(factura.Total, pago.MetodoPago);
+        var totalAPagar = factura.Total - descuento;
+        var resultadoPago = CalcularPago(totalAPagar, pago);
         if (!resultadoPago.Exito)
             return (false, resultadoPago.Mensaje);
 
+        var estadoEsperado = factura.EstadoFactura;
+        factura.Descuento = descuento;
+        factura.Total = totalAPagar;
         factura.EsProforma = false;
         factura.EstadoFactura = "Pagada";
         factura.FechaEmision = DateTime.Now;
@@ -406,7 +433,14 @@ public class ServiceFactura : IServiceFactura
         factura.MetodoPago = pago.MetodoPago;
         factura.MontoRecibido = resultadoPago.MontoRecibido;
         factura.Vuelto = resultadoPago.Vuelto;
-        await _repository.UpdateAsync(factura);
+        var pagoRegistrado =
+            await _repository.TryRegisterPaymentAndDecreaseInventoryAsync(
+                factura,
+                sucursalId,
+                estadoEsperado);
+        if (!pagoRegistrado)
+            return (false, MensajeErrorPagoExistencias);
+
         return (true, $"La factura {factura.NumeroFactura} fue registrada correctamente.");
     }
 
@@ -423,17 +457,29 @@ public class ServiceFactura : IServiceFactura
         if (!ReservaListaParaFacturar(factura))
             return (false, "La reserva debe estar en proceso o completada antes de registrar el pago.");
 
-        var resultadoPago = CalcularPago(factura.Total, pago);
+        var descuento = CalcularDescuento(factura.Total, pago.MetodoPago);
+        var totalAPagar = factura.Total - descuento;
+        var resultadoPago = CalcularPago(totalAPagar, pago);
         if (!resultadoPago.Exito)
             return (false, resultadoPago.Mensaje);
 
+        var estadoEsperado = factura.EstadoFactura;
+        factura.Descuento = descuento;
+        factura.Total = totalAPagar;
         factura.EstadoFactura = "Pagada";
         factura.FechaPago = DateTime.Now;
         factura.UsuarioRegistroId = usuarioRegistroId;
         factura.MetodoPago = pago.MetodoPago;
         factura.MontoRecibido = resultadoPago.MontoRecibido;
         factura.Vuelto = resultadoPago.Vuelto;
-        await _repository.UpdateAsync(factura);
+        var pagoRegistrado =
+            await _repository.TryRegisterPaymentAndDecreaseInventoryAsync(
+                factura,
+                sucursalId,
+                estadoEsperado);
+        if (!pagoRegistrado)
+            return (false, MensajeErrorPagoExistencias);
+
         return (true, $"El pago de la factura {factura.NumeroFactura} fue registrado correctamente.");
     }
 
@@ -480,6 +526,14 @@ public class ServiceFactura : IServiceFactura
 
     private static string FormatearMoneda(decimal monto) =>
         $"₡{monto.ToString("#,##0.00", CultureInfo.CurrentCulture)}";
+
+    private static decimal CalcularDescuento(decimal total, string metodoPago) =>
+        metodoPago == "Efectivo"
+            ? Math.Round(total * 0.04m, 2, MidpointRounding.AwayFromZero)
+            : 0m;
+
+    private const string MensajeErrorPagoExistencias =
+        "No se pudo completar el pago: la factura pudo haber sido procesada o uno o más productos ya no tienen existencias suficientes. Actualice la factura e inténtelo de nuevo.";
 
     private static (bool Exito, string Mensaje, decimal? MontoRecibido, decimal? Vuelto)
         CalcularPago(decimal total, PagoFacturaDTO pago)
@@ -568,10 +622,17 @@ public class ServiceFactura : IServiceFactura
     {
         var productosDisponibles = (await _repository.ListProductosAsync())
             .ToDictionary(item => item.ProductoId);
-        var productoSinExistencia = lineas.FirstOrDefault(linea =>
-            linea.ProductoId.HasValue &&
-            productosDisponibles.TryGetValue(linea.ProductoId.Value, out var producto) &&
-            linea.Cantidad > producto.Existencia);
+        var cantidadesProducto = lineas
+            .Where(linea => linea.ProductoId.HasValue)
+            .GroupBy(linea => linea.ProductoId!.Value)
+            .Select(grupo => new
+            {
+                ProductoId = grupo.Key,
+                Cantidad = grupo.Sum(linea => linea.Cantidad)
+            });
+        var productoSinExistencia = cantidadesProducto.FirstOrDefault(item =>
+            !productosDisponibles.TryGetValue(item.ProductoId, out var producto) ||
+            item.Cantidad > producto.Existencia);
         if (productoSinExistencia is not null)
             return ([], "La cantidad solicitada supera la existencia disponible del producto.");
 

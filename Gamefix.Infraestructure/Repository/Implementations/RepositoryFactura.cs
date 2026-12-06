@@ -194,6 +194,81 @@ public class RepositoryFactura : IRepositoryFactura
         await _context.SaveChangesAsync();
     }
 
+    public async Task<bool> TryRegisterPaymentAndDecreaseInventoryAsync(
+        Factura factura,
+        int sucursalId,
+        string expectedState)
+    {
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
+        var proformaEsperada = expectedState == "Proforma";
+        var facturaActualizada = await _context.Factura
+            .Where(item =>
+                item.FacturaId == factura.FacturaId &&
+                item.SucursalId == sucursalId &&
+                item.EsProforma == proformaEsperada &&
+                item.EstadoFactura == expectedState)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.NumeroFactura, factura.NumeroFactura)
+                .SetProperty(item => item.UsuarioRegistroId, factura.UsuarioRegistroId)
+                .SetProperty(item => item.FechaEmision, factura.FechaEmision)
+                .SetProperty(item => item.EsProforma, factura.EsProforma)
+                .SetProperty(item => item.EstadoFactura, factura.EstadoFactura)
+                .SetProperty(item => item.FechaPago, factura.FechaPago)
+                .SetProperty(item => item.Descuento, factura.Descuento)
+                .SetProperty(item => item.Total, factura.Total)
+                .SetProperty(item => item.MetodoPago, factura.MetodoPago)
+                .SetProperty(item => item.MontoRecibido, factura.MontoRecibido)
+                .SetProperty(item => item.Vuelto, factura.Vuelto));
+
+        if (facturaActualizada != 1)
+        {
+            await transaction.RollbackAsync();
+            return false;
+        }
+
+        var cantidadesProducto = factura.DetalleFactura
+            .Where(detalle => detalle.ProductoId.HasValue)
+            .GroupBy(detalle => detalle.ProductoId!.Value)
+            .Select(grupo => new
+            {
+                ProductoId = grupo.Key,
+                Cantidad = grupo.Sum(detalle => detalle.Cantidad)
+            })
+            .OrderBy(item => item.ProductoId);
+
+        foreach (var item in cantidadesProducto)
+        {
+            if (item.Cantidad <= 0 ||
+                item.Cantidad != decimal.Truncate(item.Cantidad) ||
+                item.Cantidad > int.MaxValue)
+            {
+                throw new InvalidOperationException(
+                    "La cantidad de productos de la factura no es válida para actualizar el inventario.");
+            }
+
+            var cantidad = decimal.ToInt32(item.Cantidad);
+            var productosActualizados = await _context.Producto
+                .Where(producto =>
+                    producto.ProductoId == item.ProductoId &&
+                    producto.Activo &&
+                    producto.Existencia >= cantidad)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(
+                        producto => producto.Existencia,
+                        producto => producto.Existencia - cantidad));
+
+            if (productosActualizados != 1)
+            {
+                await transaction.RollbackAsync();
+                return false;
+            }
+        }
+
+        await transaction.CommitAsync();
+        return true;
+    }
+
     public async Task<bool> UpdateProformaAsync(
         int facturaId,
         int sucursalId,
@@ -201,7 +276,8 @@ public class RepositoryFactura : IRepositoryFactura
         ICollection<DetalleFactura> detalles,
         decimal subtotal,
         decimal impuesto,
-        decimal total)
+        decimal total,
+        string? observaciones)
     {
         var proforma = await _context.Factura
             .Include(factura => factura.DetalleFactura)
@@ -224,6 +300,8 @@ public class RepositoryFactura : IRepositoryFactura
         proforma.Subtotal = subtotal;
         proforma.Impuesto = impuesto;
         proforma.Total = total;
+        proforma.Observaciones = observaciones;
+        proforma.Descuento = 0m;
 
         await _context.SaveChangesAsync();
         return true;

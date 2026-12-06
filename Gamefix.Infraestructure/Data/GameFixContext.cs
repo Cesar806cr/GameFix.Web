@@ -140,6 +140,9 @@ public partial class GameFixContext : DbContext
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
             entity.Property(e => e.FechaPago).HasPrecision(0);
+            entity.Property(e => e.Descuento)
+                .HasDefaultValue(0m)
+                .HasColumnType("decimal(12, 2)");
             entity.Property(e => e.Impuesto).HasColumnType("decimal(12, 2)");
             entity.Property(e => e.MetodoPago).HasMaxLength(20);
             entity.Property(e => e.MontoRecibido).HasColumnType("decimal(12, 2)");

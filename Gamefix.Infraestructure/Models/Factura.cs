@@ -29,6 +29,8 @@ public partial class Factura
 
     public decimal Impuesto { get; set; }
 
+    public decimal Descuento { get; set; }
+
     public decimal Total { get; set; }
 
     public DateTime? FechaPago { get; set; }

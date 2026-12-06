@@ -22,7 +22,9 @@ public record FacturaDTO
     public decimal PorcentajeImpuesto { get; set; }
     public decimal Subtotal { get; set; }
     public decimal Impuesto { get; set; }
+    public decimal Descuento { get; set; }
     public decimal Total { get; set; }
+    public string? Observaciones { get; set; }
     public string? MetodoPago { get; set; }
     public decimal? MontoRecibido { get; set; }
     public decimal? Vuelto { get; set; }
@@ -58,6 +60,9 @@ public record FacturaCrearDTO
     [RegularExpression("Proforma|Pendiente|Pagada|Anulada",
         ErrorMessage = "Seleccione un estado válido.")]
     public string EstadoFactura { get; set; } = "Proforma";
+
+    [StringLength(500, ErrorMessage = "Las observaciones no pueden superar los 500 caracteres.")]
+    public string? Observaciones { get; set; }
 
     public List<FacturaLineaDTO> Lineas { get; set; } = [];
 }

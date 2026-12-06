@@ -23,6 +23,10 @@ public interface IRepositoryFactura
     Task<string> GenerateNumeroAsync(bool esProforma, int sucursalId);
     Task AddAsync(Factura factura);
     Task UpdateAsync(Factura factura);
+    Task<bool> TryRegisterPaymentAndDecreaseInventoryAsync(
+        Factura factura,
+        int sucursalId,
+        string expectedState);
     Task<bool> UpdateProformaAsync(
         int facturaId,
         int sucursalId,
@@ -30,5 +34,6 @@ public interface IRepositoryFactura
         ICollection<DetalleFactura> detalles,
         decimal subtotal,
         decimal impuesto,
-        decimal total);
+        decimal total,
+        string? observaciones);
 }
