@@ -1,0 +1,99 @@
+@model Gamefix.Application.DTOs.AgendaCalendarioPaginaDTO
+@using System.Globalization
+
+@{
+    ViewData["Title"] = SharedLocalizer["Calendar_AppointmentAgendaTitle"];
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">@SharedLocalizer["Calendar_AppointmentAgendaTitle"]</h1>
+        <p class="text-secondary mb-0">@SharedLocalizer["Calendar_WeekDescription"]</p>
+    </div>
+    <a asp-controller="Reserva"
+       asp-action="Index"
+       class="btn btn-info">
+        <i class="bi bi-arrow-left"></i>
+        @SharedLocalizer["Common_BackToList"]
+    </a>
+</div>
+
+@if (User.IsInRole("Administrador"))
+{
+    <div class="mb-3">
+        <label for="calendarBranchFilter" class="form-label">
+            @SharedLocalizer["Common_Store"]
+        </label>
+        <select id="calendarBranchFilter" class="form-select">
+            <option value="" selected="@(!Model.SucursalId.HasValue)">
+                @SharedLocalizer["Calendar_AllBranches"]
+            </option>
+            @foreach (var sucursal in Model.Sucursales)
+            {
+                <option value="@sucursal.SucursalId"
+                        selected="@(sucursal.SucursalId == Model.SucursalId)">
+                    @sucursal.Nombre
+                </option>
+            }
+        </select>
+    </div>
+}
+else
+{
+    <p class="text-secondary">
+        <strong>@SharedLocalizer["Common_Store"]:</strong>
+        @Model.Sucursales.FirstOrDefault()?.Nombre
+    </p>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div id="calendarLoadError"
+             class="alert alert-danger d-none"
+             role="alert"></div>
+        <div id="agendaCalendar"
+             data-events-url="@Url.Action("Eventos", "Agenda")"
+             data-locale="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
+             data-today="@SharedLocalizer["Calendar_Today"]"
+             data-month="@SharedLocalizer["Calendar_Month"]"
+             data-week="@SharedLocalizer["Calendar_Week"]"
+             data-day="@SharedLocalizer["Calendar_Day"]"
+             data-load-error="@SharedLocalizer["Calendar_LoadEventsError"]"
+             data-hours="@SharedLocalizer["Calendar_ServiceHours"]"
+             data-blocks="@SharedLocalizer["Calendar_Blocks"]"
+             data-branch="@SharedLocalizer["Common_Store"]"
+             data-client="@SharedLocalizer["Common_Customer"]"
+             data-service="@SharedLocalizer["Common_Service"]"
+             data-status="@SharedLocalizer["Common_Status"]"
+             data-reason="@SharedLocalizer["Common_Reason"]">
+        </div>
+        <div class="d-flex flex-wrap gap-3 mt-3 small">
+            <span>
+                <i class="agenda-calendar-legend agenda-calendar-legend-hours"></i>
+                @SharedLocalizer["Calendar_ServiceHours"]
+            </span>
+            <span>
+                <i class="agenda-calendar-legend agenda-calendar-legend-block"></i>
+                @SharedLocalizer["Calendar_Blocks"]
+            </span>
+            <span>
+                <i class="agenda-calendar-legend agenda-calendar-legend-reservation"></i>
+                @SharedLocalizer["Calendar_ReservationColors"]
+            </span>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" />
+    <link rel="stylesheet"
+          href="~/css/agenda-calendario.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@@6.1.19/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@fullcalendar/core@@6.1.19/locales-all.global.min.js"></script>
+    <script src="~/js/agenda-calendario.js" asp-append-version="true"></script>
+}

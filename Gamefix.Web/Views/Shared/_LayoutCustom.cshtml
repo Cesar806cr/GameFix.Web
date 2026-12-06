@@ -27,6 +27,8 @@
     @* SweetAlert *@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.4/dist/sweetalert2.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body class="d-flex flex-column min-vh-100">

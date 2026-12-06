@@ -90,6 +90,18 @@
   <data name="Common_Previous" xml:space="preserve"><value>Anterior</value></data>
   <data name="Common_Next" xml:space="preserve"><value>Siguiente</value></data>
   <data name="Calendar_Title" xml:space="preserve"><value>Horarios y bloqueos</value></data>
+  <data name="Calendar_AppointmentAgendaTitle" xml:space="preserve"><value>Agenda de reservaciones</value></data>
+  <data name="Calendar_ViewAgenda" xml:space="preserve"><value>Ver agenda</value></data>
+  <data name="Calendar_AllBranches" xml:space="preserve"><value>Todas las sucursales</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Hoy</value></data>
+  <data name="Calendar_Month" xml:space="preserve"><value>Mes</value></data>
+  <data name="Calendar_Week" xml:space="preserve"><value>Semana</value></data>
+  <data name="Calendar_Day" xml:space="preserve"><value>Día</value></data>
+  <data name="Calendar_WeekDescription" xml:space="preserve"><value>Consulta las reservaciones, los horarios y los bloqueos.</value></data>
+  <data name="Calendar_ReservationColors" xml:space="preserve"><value>El color de cada reservación representa su estado.</value></data>
+  <data name="Calendar_ScheduleEventTitle" xml:space="preserve"><value>Horario de atención: {0}</value></data>
+  <data name="Calendar_BlockEventTitle" xml:space="preserve"><value>Bloqueo: {0}</value></data>
+  <data name="Calendar_LoadEventsError" xml:space="preserve"><value>No se pudo cargar la agenda.</value></data>
   <data name="Calendar_Blocks" xml:space="preserve"><value>Bloqueos</value></data>
   <data name="Calendar_ForBranch" xml:space="preserve"><value>Calendario de {0}</value></data>
   <data name="Calendar_NewSchedule" xml:space="preserve"><value>Nuevo horario</value></data>

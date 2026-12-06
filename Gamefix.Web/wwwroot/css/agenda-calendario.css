@@ -1,0 +1,70 @@
+/* CSS del calendario */
+#agendaCalendar {
+    min-height: 620px;
+    padding: 0.75rem;
+    color: #212529;
+    background-color: #fff;
+    border-radius: 0.375rem;
+    --fc-page-bg-color: #fff;
+    --fc-neutral-bg-color: #f1f3f5;
+    --fc-neutral-text-color: #495057;
+    --fc-border-color: #d6dbe0;
+    --fc-today-bg-color: rgba(13, 110, 253, 0.12);
+}
+
+#agendaCalendar .fc,
+#agendaCalendar .fc-toolbar-title,
+#agendaCalendar .fc-col-header-cell-cushion,
+#agendaCalendar .fc-timegrid-slot-label-cushion,
+#agendaCalendar .fc-timegrid-axis-cushion,
+#agendaCalendar .fc-daygrid-day-number {
+    color: #212529;
+}
+
+#agendaCalendar .fc-toolbar-title {
+    font-size: 1.25rem;
+}
+
+#agendaCalendar .fc-bg-event {
+    opacity: 1;
+}
+
+#agendaCalendar .fc-bg-event .fc-event-title {
+    font-style: normal;
+    font-weight: 600;
+}
+
+#agendaCalendar .fc-button-primary {
+    color: #fff;
+    background-color: #1769aa;
+    border-color: #1769aa;
+}
+
+#agendaCalendar .fc-button-primary:hover,
+#agendaCalendar .fc-button-primary:focus {
+    color: #fff;
+    background-color: #12578e;
+    border-color: #12578e;
+}
+
+.agenda-calendar-legend {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    border-radius: 0.15rem;
+    vertical-align: -0.05rem;
+}
+
+.agenda-calendar-legend-hours {
+    background-color: #D1E7DD;
+    border: 1px solid #14532D;
+}
+
+.agenda-calendar-legend-block {
+    background-color: #A93226;
+}
+
+.agenda-calendar-legend-reservation {
+    background-color: #3498DB;
+}
