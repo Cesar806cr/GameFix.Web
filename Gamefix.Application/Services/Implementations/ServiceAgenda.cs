@@ -3,6 +3,7 @@ using Gamefix.Application.DTOs;
 using Gamefix.Application.Services.Interfaces;
 using Gamefix.Infraestructure.Models;
 using Gamefix.Infraestructure.Repository.Interfaces;
+using System.Globalization;
 
 namespace Gamefix.Application.Services.Implementations;
 
@@ -36,6 +37,96 @@ public class ServiceAgenda : IServiceAgenda
             Bloqueos = _mapper.Map<List<BloqueoHorarioDTO>>(
                 await _repository.ListBloqueosAsync(sucursalId))
         };
+    }
+
+    public async Task<ICollection<AgendaCalendarioEventoDTO>> GetCalendarioAsync(
+        DateOnly inicio,
+        DateOnly fin,
+        int? sucursalId)
+    {
+        var inicioFechaHora = inicio.ToDateTime(TimeOnly.MinValue);
+        var finFechaHora = fin.ToDateTime(TimeOnly.MinValue);
+        var eventos = new List<AgendaCalendarioEventoDTO>();
+
+        var reservas = await _repository.ListReservasCalendarioAsync(
+            inicioFechaHora,
+            finFechaHora,
+            sucursalId);
+        eventos.AddRange(reservas.Select(reserva => new AgendaCalendarioEventoDTO
+        {
+            Id = $"reserva-{reserva.ReservaId}",
+            Tipo = "reserva",
+            Inicio = reserva.FechaHoraInicio,
+            Fin = reserva.FechaHoraFin,
+            Color = reserva.EstadoReserva.ColorHexadecimal,
+            SucursalNombre = reserva.Sucursal.Nombre,
+            ReservaId = reserva.ReservaId,
+            CodigoReserva = reserva.CodigoReserva,
+            EstadoNombre = reserva.EstadoReserva.Nombre,
+            ClienteNombre = reserva.Cliente.Nombre,
+            ServicioNombre = reserva.Servicio.Nombre
+        }));
+
+        var horarios = await _repository.ListHorariosCalendarioAsync(sucursalId);
+        eventos.AddRange(horarios.Select(horario => new AgendaCalendarioEventoDTO
+        {
+            Id = $"horario-{horario.HorarioSucursalId}",
+            Tipo = "horario",
+            DiasSemana = [(int)horario.DiaSemana],
+            HoraInicio = horario.HoraApertura.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
+            HoraFin = horario.HoraCierre.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
+            Presentacion = "background",
+            Color = "#D1E7DD",
+            SucursalNombre = horario.Sucursal.Nombre
+        }));
+
+        var bloqueos = await _repository.ListBloqueosCalendarioAsync(
+            inicio,
+            fin,
+            sucursalId);
+        foreach (var bloqueo in bloqueos)
+        {
+            var primerDiaVisible = bloqueo.FechaInicio < inicio
+                ? inicio
+                : bloqueo.FechaInicio;
+            var ultimoDiaVisible = bloqueo.FechaFin >= fin
+                ? fin.AddDays(-1)
+                : bloqueo.FechaFin;
+
+            if (bloqueo.HoraInicio is null)
+            {
+                eventos.Add(new AgendaCalendarioEventoDTO
+                {
+                    Id = $"bloqueo-{bloqueo.BloqueoHorarioId}",
+                    Tipo = "bloqueo",
+                    Inicio = primerDiaVisible.ToDateTime(TimeOnly.MinValue),
+                    Fin = ultimoDiaVisible.AddDays(1).ToDateTime(TimeOnly.MinValue),
+                    TodoElDia = true,
+                    Color = "#A93226",
+                    SucursalNombre = bloqueo.Sucursal.Nombre,
+                    BloqueoHorarioId = bloqueo.BloqueoHorarioId,
+                    Motivo = bloqueo.Motivo
+                });
+                continue;
+            }
+
+            for (var fecha = primerDiaVisible; fecha <= ultimoDiaVisible; fecha = fecha.AddDays(1))
+            {
+                eventos.Add(new AgendaCalendarioEventoDTO
+                {
+                    Id = $"bloqueo-{bloqueo.BloqueoHorarioId}-{fecha:yyyyMMdd}",
+                    Tipo = "bloqueo",
+                    Inicio = fecha.ToDateTime(bloqueo.HoraInicio.Value),
+                    Fin = fecha.ToDateTime(bloqueo.HoraFin!.Value),
+                    Color = "#A93226",
+                    SucursalNombre = bloqueo.Sucursal.Nombre,
+                    BloqueoHorarioId = bloqueo.BloqueoHorarioId,
+                    Motivo = bloqueo.Motivo
+                });
+            }
+        }
+
+        return eventos;
     }
 
     public async Task<HorarioSucursalDTO?> FindHorarioAsync(int id) =>

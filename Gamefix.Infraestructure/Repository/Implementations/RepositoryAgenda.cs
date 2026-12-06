@@ -42,6 +42,54 @@ public class RepositoryAgenda : IRepositoryAgenda
             .AsNoTracking()
             .ToListAsync();
 
+    public async Task<ICollection<Reserva>> ListReservasCalendarioAsync(
+        DateTime inicio,
+        DateTime fin,
+        int? sucursalId) =>
+        await _context.Reserva
+            .Include(reserva => reserva.Sucursal)
+            .Include(reserva => reserva.Cliente)
+            .Include(reserva => reserva.Servicio)
+            .Include(reserva => reserva.EstadoReserva)
+            .Where(reserva =>
+                reserva.Sucursal.Activa &&
+                reserva.FechaHoraInicio < fin &&
+                reserva.FechaHoraFin > inicio &&
+                (!sucursalId.HasValue || reserva.SucursalId == sucursalId.Value))
+            .OrderBy(reserva => reserva.FechaHoraInicio)
+            .AsNoTracking()
+            .ToListAsync();
+
+    public async Task<ICollection<HorarioSucursal>> ListHorariosCalendarioAsync(
+        int? sucursalId) =>
+        await _context.HorarioSucursal
+            .Include(horario => horario.Sucursal)
+            .Where(horario =>
+                horario.Activo &&
+                horario.Sucursal.Activa &&
+                (!sucursalId.HasValue || horario.SucursalId == sucursalId.Value))
+            .OrderBy(horario => horario.Sucursal.Nombre)
+            .ThenBy(horario => horario.DiaSemana)
+            .AsNoTracking()
+            .ToListAsync();
+
+    public async Task<ICollection<BloqueoHorario>> ListBloqueosCalendarioAsync(
+        DateOnly inicio,
+        DateOnly fin,
+        int? sucursalId) =>
+        await _context.BloqueoHorario
+            .Include(bloqueo => bloqueo.Sucursal)
+            .Where(bloqueo =>
+                bloqueo.Activo &&
+                bloqueo.Sucursal.Activa &&
+                bloqueo.FechaInicio < fin &&
+                bloqueo.FechaFin >= inicio &&
+                (!sucursalId.HasValue || bloqueo.SucursalId == sucursalId.Value))
+            .OrderBy(bloqueo => bloqueo.FechaInicio)
+            .ThenBy(bloqueo => bloqueo.HoraInicio)
+            .AsNoTracking()
+            .ToListAsync();
+
     public async Task AddHorarioAsync(HorarioSucursal entity)
     {
         _context.HorarioSucursal.Add(entity);

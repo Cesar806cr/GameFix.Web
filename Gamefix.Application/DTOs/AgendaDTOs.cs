@@ -51,3 +51,32 @@ public record AgendaSucursalDTO
     public List<HorarioSucursalDTO> Horarios { get; set; } = [];
     public List<BloqueoHorarioDTO> Bloqueos { get; set; } = [];
 }
+
+public record AgendaCalendarioPaginaDTO
+{
+    public int? SucursalId { get; set; }
+    public ICollection<SucursalDTO> Sucursales { get; set; } = [];
+}
+
+public record AgendaCalendarioEventoDTO
+{
+    public string Id { get; set; } = string.Empty;
+    public string Tipo { get; set; } = string.Empty;
+    public string Titulo { get; set; } = string.Empty;
+    public DateTime? Inicio { get; set; }
+    public DateTime? Fin { get; set; }
+    public bool TodoElDia { get; set; }
+    public List<int>? DiasSemana { get; set; }
+    public string? HoraInicio { get; set; }
+    public string? HoraFin { get; set; }
+    public string Presentacion { get; set; } = "auto";
+    public string Color { get; set; } = "#6c757d";
+    public string SucursalNombre { get; set; } = string.Empty;
+    public int? ReservaId { get; set; }
+    public int? BloqueoHorarioId { get; set; }
+    public string? CodigoReserva { get; set; }
+    public string? EstadoNombre { get; set; }
+    public string? ClienteNombre { get; set; }
+    public string? ServicioNombre { get; set; }
+    public string? Motivo { get; set; }
+}

@@ -9,6 +9,15 @@ public interface IRepositoryAgenda
     Task<BloqueoHorario?> FindBloqueoAsync(int id);
     Task<ICollection<HorarioSucursal>> ListHorariosAsync(int sucursalId);
     Task<ICollection<BloqueoHorario>> ListBloqueosAsync(int sucursalId);
+    Task<ICollection<Reserva>> ListReservasCalendarioAsync(
+        DateTime inicio,
+        DateTime fin,
+        int? sucursalId);
+    Task<ICollection<HorarioSucursal>> ListHorariosCalendarioAsync(int? sucursalId);
+    Task<ICollection<BloqueoHorario>> ListBloqueosCalendarioAsync(
+        DateOnly inicio,
+        DateOnly fin,
+        int? sucursalId);
     Task AddHorarioAsync(HorarioSucursal entity);
     Task AddBloqueoAsync(BloqueoHorario entity);
     Task<bool> HorarioOverlapsAsync(HorarioSucursal item);

@@ -6,6 +6,10 @@ public interface IServiceAgenda
 {
     Task<ICollection<SucursalDTO>> ListSucursalesAsync();
     Task<AgendaSucursalDTO?> GetAgendaAsync(int sucursalId);
+    Task<ICollection<AgendaCalendarioEventoDTO>> GetCalendarioAsync(
+        DateOnly inicio,
+        DateOnly fin,
+        int? sucursalId);
     Task<HorarioSucursalDTO?> FindHorarioAsync(int id);
     Task<BloqueoHorarioDTO?> FindBloqueoAsync(int id);
     Task<(bool Exito, string Mensaje)> AddHorarioAsync(HorarioSucursalDTO dto);
