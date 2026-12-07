@@ -380,8 +380,11 @@
   <data name="Navigation_Privacy" xml:space="preserve"><value>Privacidad</value></data>
   <data name="Navigation_SignOut" xml:space="preserve"><value>Salir</value></data>
   <data name="Account_LoginTitle" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Account_LoginSubtitle" xml:space="preserve"><value>Accede a tu cuenta de GameFix.</value></data>
   <data name="Account_LoginButton" xml:space="preserve"><value>Iniciar sesión</value></data>
   <data name="Account_RegisterClient" xml:space="preserve"><value>Crear cuenta de cliente</value></data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve"><value>Completa tus datos para registrarte en GameFix.</value></data>
+  <data name="Account_PersonalInformation" xml:space="preserve"><value>Información personal</value></data>
   <data name="Account_Password" xml:space="preserve"><value>Contraseña</value></data>
   <data name="Account_ConfirmPassword" xml:space="preserve"><value>Confirmar contraseña</value></data>
   <data name="Account_BirthDate" xml:space="preserve"><value>Fecha de nacimiento</value></data>
