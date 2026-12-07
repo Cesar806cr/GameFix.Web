@@ -4,7 +4,8 @@
     ViewData["Title"] = SharedLocalizer["Invoice_DetailTitle"];
 }
 
-<div class="invoice-container">
+<div class="invoice-page-layout">
+    <article class="invoice-container">
     <div class="d-flex justify-content-between align-items-start">
         <div>
             <h1>GameFix</h1>
@@ -137,54 +138,6 @@
         </div>
     }
 
-    @if (User.IsInRole("Encargado") &&
-         (Model.EsProforma || Model.EstadoFactura == "Pendiente"))
-    {
-        var accionPago = Model.EsProforma ? "ConvertirProforma" : "RegistrarPago";
-        <form asp-action="@accionPago"
-              method="post"
-              class="card card-body mt-3"
-              id="formPago">
-            @Html.AntiForgeryToken()
-            <input type="hidden" name="FacturaId" value="@Model.FacturaId" />
-            <h5>@SharedLocalizer["Invoice_Payment"]</h5>
-            <div class="row g-3">
-                <div class="col-md-5">
-                    <label for="metodoPago" class="form-label">
-                        @SharedLocalizer["Invoice_PaymentMethod"]
-                    </label>
-                    <select id="metodoPago" name="MetodoPago" class="form-select" required>
-                        <option value="Efectivo">@SharedLocalizer["Invoice_Cash"]</option>
-                        <option value="Tarjeta">@SharedLocalizer["Invoice_Card"]</option>
-                    </select>
-                </div>
-                <div class="col-md-5">
-                    <label for="montoRecibido" class="form-label">
-                        @SharedLocalizer["Invoice_AmountReceived"]
-                    </label>
-                    <input id="montoRecibido"
-                           name="MontoRecibido"
-                           type="number"
-                           min="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
-                           step="0.01"
-                           value="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
-                           class="form-control"
-                           required />
-                </div>
-                <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">
-                        @SharedLocalizer[Model.EsProforma
-                            ? "Invoice_ConvertProforma"
-                            : "Invoice_RegisterPayment"]
-                    </button>
-                </div>
-            </div>
-            <div class="form-text">
-                @SharedLocalizer["Invoice_PaymentAmountHelp"]
-            </div>
-        </form>
-    }
-
     @if (Model.MetodoPago is not null)
     {
         <h5 class="mt-4">@SharedLocalizer["Invoice_Payment"]</h5>
@@ -201,28 +154,82 @@
             <dd class="col-sm-9">₡@Model.Vuelto?.ToString("#,##0.##")</dd>
         </dl>
     }
+    </article>
+
+    <aside class="invoice-sidebar">
+        @if (User.IsInRole("Encargado") &&
+             (Model.EsProforma || Model.EstadoFactura == "Pendiente"))
+        {
+            var accionPago = Model.EsProforma ? "ConvertirProforma" : "RegistrarPago";
+            <form asp-action="@accionPago"
+                  method="post"
+                  class="invoice-side-card invoice-payment-panel"
+                  id="formPago">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="FacturaId" value="@Model.FacturaId" />
+                <h5 class="invoice-side-title">
+                    <i class="bi bi-credit-card-2-front"></i>
+                    @SharedLocalizer["Invoice_Payment"]
+                </h5>
+                <div class="mb-3">
+                    <label for="metodoPago" class="form-label">
+                        @SharedLocalizer["Invoice_PaymentMethod"]
+                    </label>
+                    <select id="metodoPago" name="MetodoPago" class="form-select" required>
+                        <option value="Efectivo">@SharedLocalizer["Invoice_Cash"]</option>
+                        <option value="Tarjeta">@SharedLocalizer["Invoice_Card"]</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="montoRecibido" class="form-label">
+                        @SharedLocalizer["Invoice_AmountReceived"]
+                    </label>
+                    <input id="montoRecibido"
+                           name="MontoRecibido"
+                           type="number"
+                           min="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                           step="0.01"
+                           value="@Model.Total.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                           class="form-control"
+                           required />
+                </div>
+                <div class="form-text mb-3">
+                    @SharedLocalizer["Invoice_PaymentAmountHelp"]
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    @SharedLocalizer[Model.EsProforma
+                        ? "Invoice_ConvertProforma"
+                        : "Invoice_RegisterPayment"]
+                </button>
+            </form>
+        }
+
+        <section class="invoice-side-card invoice-actions-panel">
+            <h5 class="invoice-side-title">@SharedLocalizer["Common_Actions"]</h5>
+            <div class="d-grid gap-2">
+                @if (User.IsInRole("Encargado") && Model.EsProforma)
+                {
+                    <a asp-action="EditarProforma"
+                       asp-route-id="@Model.FacturaId"
+                       class="btn btn-maintenance-back">
+                        <i class="bi bi-plus-circle"></i>
+                        @SharedLocalizer["Invoice_AddProducts"]
+                    </a>
+                }
+                <a asp-action="DescargarPdf"
+                   asp-route-id="@Model.FacturaId"
+                   class="btn btn-outline-danger">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    @SharedLocalizer["Invoice_DownloadPdf"]
+                </a>
+                <a asp-action="Index" class="btn btn-info">
+                    <i class="bi bi-arrow-return-left"></i>
+                    @SharedLocalizer["Common_BackToList"]
+                </a>
+            </div>
+        </section>
+    </aside>
 </div>
-
-@if (User.IsInRole("Encargado") && Model.EsProforma)
-{
-    <a asp-action="EditarProforma"
-       asp-route-id="@Model.FacturaId"
-       class="btn btn-maintenance-back me-2">
-        <i class="bi bi-pencil-square"></i>
-        @SharedLocalizer["Invoice_EditProforma"]
-    </a>
-}
-
-<a asp-action="Index" class="btn btn-info">
-    <i class="bi bi-arrow-return-left"></i>
-    @SharedLocalizer["Common_BackToList"]
-</a>
-<a asp-action="DescargarPdf"
-   asp-route-id="@Model.FacturaId"
-   class="btn btn-outline-danger">
-    <i class="bi bi-file-earmark-pdf"></i>
-    @SharedLocalizer["Invoice_DownloadPdf"]
-</a>
 
 @section Scripts {
     <script>

@@ -602,11 +602,11 @@ public class ServiceFactura : IServiceFactura
     {
         if (lineas is null || lineas.Count == 0 ||
             !lineas.Any(linea =>
-                linea.ServicioId.HasValue &&
+                (linea.ServicioId.HasValue || linea.ProductoId.HasValue) &&
                 linea.Cantidad >= 1 &&
                 linea.Cantidad <= 9999 &&
                 linea.Cantidad == decimal.Truncate(linea.Cantidad)))
-            return "Seleccione al menos un servicio y coloque una cantidad válida.";
+            return "Seleccione al menos un producto o servicio y coloque una cantidad válida.";
 
         if (lineas.Any(linea =>
             linea.Cantidad < 1 ||

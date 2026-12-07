@@ -216,6 +216,99 @@ body {
   box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
 }
 
+.invoice-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 1280px;
+  margin: 2rem auto;
+}
+
+.invoice-page-layout .invoice-container {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.invoice-sidebar {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.invoice-side-card {
+  min-width: 0;
+  padding: 1.15rem;
+  color: var(--bs-body-color);
+  background-color: var(--bs-secondary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .12);
+}
+
+.invoice-side-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.invoice-side-title i {
+  color: var(--bs-info);
+}
+
+.invoice-payment-panel .form-label {
+  margin-bottom: .4rem;
+  font-size: .9rem;
+}
+
+.invoice-payment-panel .form-text {
+  line-height: 1.4;
+}
+
+.invoice-actions-panel .btn {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  text-align: left;
+}
+
+@media (max-width: 820px) {
+  .invoice-page-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 850px;
+    margin: 1.5rem auto;
+  }
+
+  .invoice-sidebar {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .invoice-page-layout {
+    width: calc(100% - 1rem);
+    margin: 1rem auto;
+    gap: .75rem;
+  }
+
+  .invoice-page-layout .invoice-container,
+  .invoice-side-card {
+    padding: 1rem;
+  }
+
+  .invoice-page-layout .invoice-container .table {
+    font-size: .85rem;
+  }
+}
+
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;

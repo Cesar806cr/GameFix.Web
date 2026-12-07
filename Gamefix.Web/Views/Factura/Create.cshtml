@@ -129,7 +129,9 @@
     <script>
         const serviciosFactura = @Html.Raw(JsonSerializer.Serialize(servicios));
         const productosFactura = @Html.Raw(JsonSerializer.Serialize(productos));
-        const lineasIniciales = @Html.Raw(JsonSerializer.Serialize(Model.Factura.Lineas));
+        const lineasIniciales = @Html.Raw(JsonSerializer.Serialize(
+            Model.Factura.Lineas,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web)));
         const culturaActiva = @Html.Raw(JsonSerializer.Serialize(System.Globalization.CultureInfo.CurrentCulture.Name));
         const formatoMoneda = value => `₡${Number(value).toLocaleString(culturaActiva, { maximumFractionDigits: 2 })}`;
         const textoSeleccioneServicio = @Html.Raw(JsonSerializer.Serialize(SharedLocalizer["Invoice_SelectService"].Value));
@@ -223,7 +225,7 @@
         document.getElementById('facturaForm').addEventListener('submit', event => {
             document.querySelectorAll('.linea-submit').forEach(input => input.remove());
             let indice = 0;
-            let tieneServicioValido = false;
+            let tieneLineaValida = false;
             let tieneCantidadInvalida = false;
 
             document.querySelectorAll('#tablaLineas tbody tr').forEach(row => {
@@ -232,10 +234,19 @@
                 const cantidadServicio = Number(row.querySelector('.cantidad-servicio').value || 0);
                 const cantidadProducto = Number(row.querySelector('.cantidad-producto').value || 0);
 
-                if (servicioId && cantidadServicio >= 1)
-                    tieneServicioValido = true;
-                if ((servicioId && (!Number.isInteger(cantidadServicio) || cantidadServicio < 1 || cantidadServicio > 9999)) ||
-                    (productoId && (!Number.isInteger(cantidadProducto) || cantidadProducto < 1 || cantidadProducto > 9999)))
+                const servicioValido = Boolean(servicioId) &&
+                    Number.isInteger(cantidadServicio) &&
+                    cantidadServicio >= 1 &&
+                    cantidadServicio <= 9999;
+                const productoValido = Boolean(productoId) &&
+                    Number.isInteger(cantidadProducto) &&
+                    cantidadProducto >= 1 &&
+                    cantidadProducto <= 9999;
+
+                if (servicioValido || productoValido)
+                    tieneLineaValida = true;
+                if ((servicioId && !servicioValido) ||
+                    (productoId && !productoValido))
                     tieneCantidadInvalida = true;
 
                 if (servicioId && cantidadServicio > 0) {
@@ -252,7 +263,7 @@
                 }
             });
 
-            if (!tieneServicioValido || tieneCantidadInvalida) {
+            if (!tieneLineaValida || tieneCantidadInvalida) {
                 event.preventDefault();
                 document.getElementById('facturaLineasError').textContent =
                     tieneCantidadInvalida

@@ -135,6 +135,7 @@
   <data name="Invoice_TotalPay" xml:space="preserve"><value>Total due</value></data>
   <data name="Invoice_Create" xml:space="preserve"><value>Register invoice</value></data>
   <data name="Invoice_EditProforma" xml:space="preserve"><value>Edit pro forma</value></data>
+  <data name="Invoice_AddProducts" xml:space="preserve"><value>Add products</value></data>
   <data name="Invoice_EditProformaDescription" xml:space="preserve"><value>Adjust the pro forma services and products before invoicing.</value></data>
   <data name="Invoice_SaveProformaChanges" xml:space="preserve"><value>Save changes</value></data>
   <data name="Invoice_ConvertProforma" xml:space="preserve"><value>Invoice and collect payment</value></data>
@@ -169,7 +170,7 @@
   <data name="Invoice_None" xml:space="preserve"><value>None</value></data>
   <data name="Invoice_Email" xml:space="preserve"><value>Email: {0}</value></data>
   <data name="Invoice_QuantityError" xml:space="preserve"><value>Quantity must be an integer between 1 and 9999.</value></data>
-  <data name="Invoice_SelectValidService" xml:space="preserve"><value>Select at least one service and enter a valid quantity.</value></data>
+  <data name="Invoice_SelectValidService" xml:space="preserve"><value>Select at least one product or service and enter a valid quantity.</value></data>
   <data name="Invoice_Proforma" xml:space="preserve"><value>Pro forma</value></data>
   <data name="Invoice_Pending" xml:space="preserve"><value>Pending</value></data>
   <data name="Invoice_Paid" xml:space="preserve"><value>Paid</value></data>
