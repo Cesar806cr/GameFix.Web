@@ -211,24 +211,27 @@
                 {
                     <a asp-action="EditarProforma"
                        asp-route-id="@Model.FacturaId"
-                       class="btn btn-maintenance-back">
+                       class="btn invoice-add-products-btn">
                         <i class="bi bi-plus-circle"></i>
                         @SharedLocalizer["Invoice_AddProducts"]
                     </a>
                 }
                 <a asp-action="DescargarPdf"
                    asp-route-id="@Model.FacturaId"
-                   class="btn btn-outline-danger">
+                   class="btn invoice-download-pdf-btn">
                     <i class="bi bi-file-earmark-pdf"></i>
                     @SharedLocalizer["Invoice_DownloadPdf"]
-                </a>
-                <a asp-action="Index" class="btn btn-info">
-                    <i class="bi bi-arrow-return-left"></i>
-                    @SharedLocalizer["Common_BackToList"]
                 </a>
             </div>
         </section>
     </aside>
+
+    <div class="invoice-bottom-actions">
+        <a asp-action="Index" class="btn btn-info">
+            <i class="bi bi-arrow-return-left"></i>
+            @SharedLocalizer["Common_BackToList"]
+        </a>
+    </div>
 </div>
 
 @section Scripts {
