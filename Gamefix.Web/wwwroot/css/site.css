@@ -304,19 +304,6 @@ body {
   border-color: #8421b6;
 }
 
-.invoice-download-pdf-btn {
-  color: #fff;
-  background-color: #287fa5;
-  border: 1px solid #35a9d8;
-}
-
-.invoice-download-pdf-btn:hover,
-.invoice-download-pdf-btn:focus {
-  color: #fff;
-  background-color: #1e6888;
-  border-color: #35a9d8;
-}
-
 @media (max-width: 820px) {
   .invoice-page-layout {
     grid-template-columns: minmax(0, 1fr);

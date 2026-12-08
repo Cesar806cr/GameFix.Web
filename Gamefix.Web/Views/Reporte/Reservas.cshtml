@@ -10,16 +10,22 @@
 <div class="container-fluid">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h1 class="mb-0">@SharedLocalizer["Report_Reservations"]</h1>
-        <span class="badge rounded-pill text-bg-info fs-6">
-            @(Model.SucursalId.HasValue
-                ? SharedLocalizer["Dashboard_AssignedBranch"]
-                : SharedLocalizer["Dashboard_AllBranches"])
-        </span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="badge rounded-pill text-bg-info fs-6">
+                @(Model.SucursalId.HasValue
+                    ? SharedLocalizer["Dashboard_AssignedBranch"]
+                    : SharedLocalizer["Dashboard_AllBranches"])
+            </span>
+            <button type="submit" form="filtros-reporte-reservas" asp-action="DescargarReservasPdf"
+                    class="btn btn-primary">
+                <i class="bi bi-file-earmark-pdf"></i> @SharedLocalizer["Invoice_DownloadPdf"]
+            </button>
+        </div>
     </div>
 
     <section class="card mb-4">
         <div class="card-body">
-            <form asp-action="Reservas" method="get" class="row g-3 align-items-start">
+            <form id="filtros-reporte-reservas" asp-action="Reservas" method="get" class="row g-3 align-items-start">
                 <input type="hidden" name="consultar" value="true" />
                 <div class="col-md-3">
                     <label asp-for="Desde" class="form-label">@SharedLocalizer["Report_DateFrom"]</label>
@@ -48,18 +54,8 @@
     @if (Model.Consultado)
     {
         <section class="card border-primary">
-            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="card-header">
                 <h2 class="h5 mb-0">@SharedLocalizer["Report_ReservationCount"] (@Model.Reservas.Count)</h2>
-                @if (Model.Reservas.Count > 0)
-                {
-                    <a asp-action="DescargarReservasPdf"
-                       asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
-                       asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
-                       asp-route-estadoReservaId="@Model.EstadoReservaId"
-                       class="btn btn-outline-info">
-                        <i class="bi bi-file-earmark-pdf"></i> @SharedLocalizer["Invoice_DownloadPdf"]
-                    </a>
-                }
             </div>
             <div class="card-body">
                 @if (Model.Reservas.Count == 0)

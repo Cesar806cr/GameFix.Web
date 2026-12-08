@@ -112,9 +112,11 @@ public class RepositoryFactura : IRepositoryFactura
         return await query.FirstOrDefaultAsync();
     }
 
-    public async Task<ICollection<Usuario>> ListClientesAsync() =>
+    public async Task<ICollection<Usuario>> ListClientesAsync(int? sucursalId = null) =>
         await _context.Usuario
-            .Where(usuario => usuario.RolId == 3 && usuario.Activo)
+            .Where(usuario => usuario.RolId == 3 && usuario.Activo &&
+                (!sucursalId.HasValue ||
+                 usuario.FacturaCliente.Any(factura => factura.SucursalId == sucursalId.Value)))
             .OrderBy(usuario => usuario.Nombre)
             .AsNoTracking()
             .ToListAsync();

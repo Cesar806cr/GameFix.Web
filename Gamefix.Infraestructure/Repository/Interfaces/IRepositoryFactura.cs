@@ -14,7 +14,7 @@ public interface IRepositoryFactura
         string? estadoFactura = null);
     Task<IReadOnlyList<ProductoMasVendidoResultado>> ObtenerProductosMasVendidosAsync(int? sucursalId);
     Task<Factura?> FindByIdAsync(int id, int? sucursalId, int? clienteId = null);
-    Task<ICollection<Usuario>> ListClientesAsync();
+    Task<ICollection<Usuario>> ListClientesAsync(int? sucursalId = null);
     Task<ICollection<Usuario>> ListEncargadosAsync(int? sucursalId);
     Task<Usuario?> FindUsuarioAsync(int usuarioId);
     Task<Sucursal?> FindSucursalAsync(int sucursalId);

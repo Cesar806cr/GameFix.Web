@@ -319,8 +319,6 @@
                             <ul class="collapse show nav flex-column ms-1"
                                 id="submenuReportes"
                                 data-bs-parent="#menu">
-                                @if (User.IsInRole("Administrador"))
-                                {
                                 <li class="w-100">
                                     <a asp-controller="Reporte" asp-action="GraficoVentas"
                                        class="nav-link text-white px-0">
@@ -330,7 +328,6 @@
                                         </span>
                                     </a>
                                 </li>
-                                }
                                 <li class="w-100">
                                     <a asp-controller="Reporte" asp-action="Reservas"
                                        class="nav-link text-white px-0">

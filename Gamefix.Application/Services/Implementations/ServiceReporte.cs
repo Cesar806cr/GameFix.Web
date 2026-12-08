@@ -15,9 +15,10 @@ public partial class ServiceReporte : IServiceReporte
         _repositoryReserva = repositoryReserva;
     }
 
-    public async Task<ReporteVentasDTO> VentasPorClienteAsync(int? clienteId = null)
+    public async Task<ReporteVentasDTO> VentasPorClienteAsync(
+        int? clienteId = null, int? sucursalId = null)
     {
-        var clientes = (await _repositoryFactura.ListClientesAsync())
+        var clientes = (await _repositoryFactura.ListClientesAsync(sucursalId))
             .Select(cliente => new UsuarioOpcionDTO
             {
                 UsuarioId = cliente.UsuarioId,
@@ -36,7 +37,7 @@ public partial class ServiceReporte : IServiceReporte
 
         reporte.ClienteNombre = cliente.Nombre;
         var facturas = await _repositoryFactura.ListAsync(
-            sucursalId: null, clienteId: cliente.UsuarioId, estadoFactura: "Pagada");
+            sucursalId, clienteId: cliente.UsuarioId, estadoFactura: "Pagada");
         reporte.Ventas = facturas
             .Where(factura => !factura.EsProforma)
             .OrderBy(factura => factura.FechaEmision)

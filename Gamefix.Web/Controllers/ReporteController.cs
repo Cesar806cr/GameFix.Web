@@ -23,17 +23,25 @@ public class ReporteController : Controller
         _localizer = localizer;
     }
 
-    [Authorize(Roles = "Administrador")]
     [HttpGet]
-    public async Task<IActionResult> GraficoVentas() =>
-        View(await _serviceReporte.VentasPorClienteAsync());
+    public async Task<IActionResult> GraficoVentas()
+    {
+        var (permitido, sucursalId) = await ObtenerAlcanceAsync();
+        if (!permitido)
+            return Forbid();
 
-    [Authorize(Roles = "Administrador")]
+        return View(await _serviceReporte.VentasPorClienteAsync(sucursalId: sucursalId));
+    }
+
     [HttpGet]
     public async Task<IActionResult> VentasXCliente(int? clienteId)
     {
+        var (permitido, sucursalId) = await ObtenerAlcanceAsync();
+        if (!permitido)
+            return Forbid();
+
         var reporte = await _serviceReporte.VentasPorClienteAsync(
-            ModelState.IsValid ? clienteId : null);
+            ModelState.IsValid ? clienteId : null, sucursalId);
 
         if (!ModelState.IsValid || clienteId is null)
         {
@@ -52,7 +60,7 @@ public class ReporteController : Controller
     public async Task<IActionResult> Reservas(
         DateOnly? desde, DateOnly? hasta, int? estadoReservaId, bool consultar = false)
     {
-        var (permitido, sucursalId) = await ObtenerAlcanceReservasAsync();
+        var (permitido, sucursalId) = await ObtenerAlcanceAsync();
         if (!permitido)
             return Forbid();
 
@@ -71,21 +79,19 @@ public class ReporteController : Controller
     public async Task<IActionResult> DescargarReservasPdf(
         DateOnly? desde, DateOnly? hasta, int? estadoReservaId)
     {
-        var (permitido, sucursalId) = await ObtenerAlcanceReservasAsync();
+        var (permitido, sucursalId) = await ObtenerAlcanceAsync();
         if (!permitido)
             return Forbid();
 
         var reporte = await CargarReservasAsync(desde, hasta, estadoReservaId, sucursalId, consultar: true);
-        if (!ModelState.IsValid)
-            return BadRequest();
-        if (reporte.Reservas.Count == 0)
-            return NotFound();
+        if (!reporte.Consultado)
+            return View(nameof(Reservas), reporte);
 
         var contenido = _serviceReporte.GenerarPdfReservas(reporte, clave => _localizer[clave].Value);
         return File(contenido, "application/pdf", $"Reservas-{desde:yyyyMMdd}-{hasta:yyyyMMdd}.pdf");
     }
 
-    private async Task<(bool Permitido, int? SucursalId)> ObtenerAlcanceReservasAsync()
+    private async Task<(bool Permitido, int? SucursalId)> ObtenerAlcanceAsync()
     {
         if (User.IsInRole("Administrador"))
             return (true, null);

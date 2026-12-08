@@ -56,35 +56,15 @@ public partial class ServiceReporte
                     header.Item().Text($"{traducir("Report_ReservationCount")}: {reporte.Reservas.Count}");
                 });
 
-                page.Content().PaddingTop(12).Table(table =>
+                var cuerpo = page.Content().PaddingTop(12);
+                if (reporte.Reservas.Count == 0)
                 {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.RelativeColumn(1.1f);
-                        columns.RelativeColumn(1.5f);
-                        columns.RelativeColumn(2);
-                        columns.RelativeColumn(1.6f);
-                        columns.RelativeColumn(2);
-                        columns.RelativeColumn(1.3f);
-                    });
-                    table.Header(header =>
-                    {
-                        foreach (var clave in encabezados)
-                            header.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(traducir(clave)).Bold();
-                    });
-
-                    foreach (var reserva in reporte.Reservas)
-                    {
-                        foreach (var texto in new[]
-                        {
-                            reserva.Codigo, reserva.FechaHoraInicio.ToString("MM/dd/yyyy HH:mm"),
-                            reserva.Cliente, reserva.Sucursal, reserva.Servicio, traducir(reserva.Estado)
-                        })
-                        {
-                            table.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5).Text(texto);
-                        }
-                    }
-                });
+                    cuerpo.Text(traducir("Reservation_NoResults"));
+                }
+                else
+                {
+                    RenderizarTabla(cuerpo);
+                }
 
                 page.Footer().AlignRight().Text(text =>
                 {
@@ -94,5 +74,35 @@ public partial class ServiceReporte
                 });
             });
         }).GeneratePdf();
+
+        void RenderizarTabla(IContainer cuerpo) => cuerpo.Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(1.1f);
+                columns.RelativeColumn(1.5f);
+                columns.RelativeColumn(2);
+                columns.RelativeColumn(1.6f);
+                columns.RelativeColumn(2);
+                columns.RelativeColumn(1.3f);
+            });
+            table.Header(header =>
+            {
+                foreach (var clave in encabezados)
+                    header.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(traducir(clave)).Bold();
+            });
+
+            foreach (var reserva in reporte.Reservas)
+            {
+                foreach (var texto in new[]
+                {
+                    reserva.Codigo, reserva.FechaHoraInicio.ToString("MM/dd/yyyy HH:mm"),
+                    reserva.Cliente, reserva.Sucursal, reserva.Servicio, traducir(reserva.Estado)
+                })
+                {
+                    table.Cell().BorderBottom(0.5f).BorderColor(Colors.Grey.Lighten2).Padding(5).Text(texto);
+                }
+            }
+        });
     }
 }
