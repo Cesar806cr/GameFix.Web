@@ -130,7 +130,8 @@ public class ServiceReserva : IServiceReserva
             return [];
 
         var horas = new List<string>();
-        for (var hora = 8; hora <= 18; hora++)
+        var horasRepetidas = await _repository.ListHorasInicioRepetidasAsync(sucursalId, fecha);
+        foreach (var hora in Enumerable.Range(8, 11).Union(horasRepetidas).Order())
         {
             var inicio = fecha.ToDateTime(new TimeOnly(hora, 0));
             var fin = inicio.AddMinutes(servicio.DuracionMinutos);

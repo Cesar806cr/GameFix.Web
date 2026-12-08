@@ -13,5 +13,6 @@ public interface IServiceAgenda
     Task<HorarioSucursalDTO?> FindHorarioAsync(int id);
     Task<BloqueoHorarioDTO?> FindBloqueoAsync(int id);
     Task<(bool Exito, string Mensaje)> AddHorarioAsync(HorarioSucursalDTO dto);
+    Task<(bool Exito, string Mensaje)> AddRepeticionAsync(RepeticionHorarioDTO dto);
     Task<(bool Exito, string Mensaje)> AddBloqueoAsync(BloqueoHorarioDTO dto);
 }

@@ -7,7 +7,7 @@ using System.Globalization;
 
 namespace Gamefix.Application.Services.Implementations;
 
-public class ServiceAgenda : IServiceAgenda
+public partial class ServiceAgenda : IServiceAgenda
 {
     private readonly IRepositoryAgenda _repository;
     private readonly IMapper _mapper;
@@ -34,6 +34,7 @@ public class ServiceAgenda : IServiceAgenda
             NombreSucursal = sucursal.Nombre,
             Horarios = _mapper.Map<List<HorarioSucursalDTO>>(
                 await _repository.ListHorariosAsync(sucursalId)),
+            Repeticiones = (await ListarRepeticionesAsync(sucursalId)).ToList(),
             Bloqueos = _mapper.Map<List<BloqueoHorarioDTO>>(
                 await _repository.ListBloqueosAsync(sucursalId))
         };
@@ -79,6 +80,8 @@ public class ServiceAgenda : IServiceAgenda
             Color = "#D1E7DD",
             SucursalNombre = horario.Sucursal.Nombre
         }));
+
+        await AgregarRepeticionesCalendarioAsync(inicio, fin, sucursalId, eventos);
 
         var bloqueos = await _repository.ListBloqueosCalendarioAsync(
             inicio,

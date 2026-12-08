@@ -1,0 +1,65 @@
+@model Gamefix.Application.DTOs.RepeticionHorarioDTO
+
+@{
+    ViewData["Title"] = SharedLocalizer["Calendar_CreateRepetition"];
+    var sucursales = ViewBag.Sucursales as IEnumerable<Gamefix.Application.DTOs.SucursalDTO> ?? [];
+    var dias = new[]
+    {
+        "Calendar_Monday", "Calendar_Tuesday", "Calendar_Wednesday",
+        "Calendar_Thursday", "Calendar_Friday", "Calendar_Saturday"
+    };
+}
+
+<div class="maintenance-form-page">
+    <h1>@SharedLocalizer["Calendar_CreateRepetition"]</h1>
+    <h4>@SharedLocalizer["Calendar_RepetitionDescription"]</h4>
+
+    <form asp-action="CreateRepeticion" method="post" class="maintenance-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label asp-for="SucursalId" class="form-label">@SharedLocalizer["Common_Store"]</label>
+                <select asp-for="SucursalId" asp-items="@(new SelectList(sucursales, "SucursalId", "Nombre"))" class="form-select"></select>
+                <span asp-validation-for="SucursalId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="DiaSemana" class="form-label">@SharedLocalizer["Common_Day"]</label>
+                <select asp-for="DiaSemana" class="form-select">
+                    @for (var i = 0; i < dias.Length; i++)
+                    {
+                        <option value="@(i + 1)">@SharedLocalizer[dias[i]]</option>
+                    }
+                </select>
+                <span asp-validation-for="DiaSemana" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="FechaInicio" class="form-label">@SharedLocalizer["Report_DateFrom"]</label>
+                <input asp-for="FechaInicio" asp-format="{0:yyyy-MM-dd}" type="date" lang="en-US" class="form-control" required />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="FechaFin" class="form-label">@SharedLocalizer["Report_DateTo"]</label>
+                <input asp-for="FechaFin" asp-format="{0:yyyy-MM-dd}" type="date" lang="en-US" class="form-control" required />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="HoraApertura" class="form-label">@SharedLocalizer["Common_Opening"]</label>
+                <input asp-for="HoraApertura" asp-format="{0:HH:mm}" type="time" step="3600" class="form-control" required />
+                <span asp-validation-for="HoraApertura" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="HoraCierre" class="form-label">@SharedLocalizer["Common_Closing"]</label>
+                <input asp-for="HoraCierre" asp-format="{0:HH:mm}" type="time" step="3600" class="form-control" required />
+                <span asp-validation-for="HoraCierre" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a asp-action="Index" asp-route-sucursalId="@Model.SucursalId" class="btn btn-maintenance-back">
+                <i class="bi bi-arrow-left"></i> @SharedLocalizer["Common_BackToList"]
+            </a>
+            <button type="submit" class="btn btn-primary">@SharedLocalizer["Common_Save"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

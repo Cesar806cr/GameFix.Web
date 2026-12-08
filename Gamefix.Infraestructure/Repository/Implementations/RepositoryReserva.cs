@@ -239,12 +239,29 @@ public class RepositoryReserva : IRepositoryReserva
         return $"{prefijoCodigoReserva}{siguiente:0000}";
     }
 
+    public async Task<IReadOnlyCollection<int>> ListHorasInicioRepetidasAsync(int sucursalId, DateOnly fecha)
+    {
+        if (!await _context.TablaRepeticionesDisponibleAsync())
+            return [];
+
+        var periodos = await RepeticionesEnFecha(sucursalId, fecha)
+            .Select(horario => new { horario.HoraApertura, horario.HoraCierre })
+            .ToListAsync();
+
+        return periodos.SelectMany(periodo => Enumerable.Range(
+            periodo.HoraApertura.Hour, periodo.HoraCierre.Hour - periodo.HoraApertura.Hour))
+            .ToList();
+    }
+
     public async Task<bool> HorarioDisponibleAsync(
         int sucursalId,
         DateTime inicio,
         DateTime fin,
         int? excluirReservaId = null)
     {
+        if (fin.Date != inicio.Date)
+            return false;
+
         var fecha = DateOnly.FromDateTime(inicio);
         var horaInicio = TimeOnly.FromDateTime(inicio);
         var horaFin = TimeOnly.FromDateTime(fin);
@@ -256,6 +273,12 @@ public class RepositoryReserva : IRepositoryReserva
             horario.DiaSemana == diaSemana &&
             horario.HoraApertura <= horaInicio &&
             horario.HoraCierre >= horaFin);
+
+        if (!horarioValido && await _context.TablaRepeticionesDisponibleAsync())
+        {
+            horarioValido = await RepeticionesEnFecha(sucursalId, fecha).AnyAsync(horario =>
+                horario.HoraApertura <= horaInicio && horario.HoraCierre >= horaFin);
+        }
 
         if (!horarioValido)
             return false;
@@ -413,6 +436,14 @@ public class RepositoryReserva : IRepositoryReserva
 
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    private IQueryable<HorarioRepeticion> RepeticionesEnFecha(int sucursalId, DateOnly fecha)
+    {
+        var diaSemana = (byte)fecha.DayOfWeek;
+        return _context.HorariosRepetidos.Where(horario =>
+            horario.SucursalId == sucursalId && horario.DiaSemana == diaSemana &&
+            horario.FechaInicio <= fecha && horario.FechaFin >= fecha);
     }
 
     private IQueryable<Reserva> Query()

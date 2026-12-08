@@ -29,6 +29,7 @@ public interface IRepositoryReserva
     Task<Sucursal?> FindSucursalAsync(int sucursalId);
     Task<string> GenerateProformaNumeroAsync();
     Task<string> GenerateReservaCodigoAsync();
+    Task<IReadOnlyCollection<int>> ListHorasInicioRepetidasAsync(int sucursalId, DateOnly fecha);
     Task<bool> HorarioDisponibleAsync(
         int sucursalId,
         DateTime inicio,

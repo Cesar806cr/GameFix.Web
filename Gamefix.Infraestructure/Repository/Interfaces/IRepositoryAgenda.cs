@@ -18,6 +18,9 @@ public interface IRepositoryAgenda
         DateOnly inicio,
         DateOnly fin,
         int? sucursalId);
+    Task<ICollection<HorarioRepeticion>> ListRepeticionesAsync(
+        int? sucursalId, DateOnly? inicio = null, DateOnly? finExclusivo = null);
+    Task<ResultadoRepeticion> AddRepeticionAsync(HorarioRepeticion item);
     Task AddHorarioAsync(HorarioSucursal entity);
     Task AddBloqueoAsync(BloqueoHorario entity);
     Task<bool> HorarioOverlapsAsync(HorarioSucursal item);

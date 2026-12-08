@@ -207,6 +207,59 @@ public class AgendaController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> CreateRepeticion(int sucursalId)
+    {
+        var sucursales = await SucursalesDisponiblesAsync();
+        if (sucursales is null || sucursales.Count == 0)
+            return Forbid();
+
+        if (!sucursales.Any(sucursal => sucursal.SucursalId == sucursalId))
+            sucursalId = sucursales.First().SucursalId;
+
+        var hoy = DateOnly.FromDateTime(DateTime.Today);
+        ViewBag.Sucursales = sucursales;
+        return View(new RepeticionHorarioDTO
+        {
+            SucursalId = sucursalId,
+            FechaInicio = hoy,
+            FechaFin = hoy.AddDays(6)
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateRepeticion(RepeticionHorarioDTO dto)
+    {
+        var sucursales = await SucursalesDisponiblesAsync();
+        if (sucursales is null || sucursales.Count == 0)
+            return Forbid();
+        if (User.IsInRole("Encargado"))
+        {
+            dto.SucursalId = sucursales.First().SucursalId;
+            ModelState.Remove(nameof(dto.SucursalId));
+        }
+
+        if (!sucursales.Any(sucursal => sucursal.SucursalId == dto.SucursalId))
+            ModelState.AddModelError(nameof(dto.SucursalId), _localizer["Calendar_RepetitionBranchInvalid"]);
+
+        ViewBag.Sucursales = sucursales;
+        if (!ModelState.IsValid)
+            return View(dto);
+
+        var resultado = await _service.AddRepeticionAsync(dto);
+        if (!resultado.Exito)
+        {
+            ModelState.AddModelError(string.Empty, _localizer[resultado.Mensaje]);
+            return View(dto);
+        }
+
+        TempData["Mensaje"] = SweetAlertHelper.Mensaje(
+            _localizer["Calendar_CreateRepetition"].Value,
+            _localizer[resultado.Mensaje].Value, SweetAlertMessageType.success);
+        return RedirectToAction(nameof(Index), new { sucursalId = dto.SucursalId });
+    }
+
+    [HttpGet]
     public async Task<IActionResult> CreateBloqueo(int sucursalId)
     {
         var sucursales = await SucursalesDisponiblesAsync();

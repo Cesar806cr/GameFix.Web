@@ -469,4 +469,19 @@
   <data name="Report_EndDateRequired" xml:space="preserve"><value>Indique la fecha final.</value></data>
   <data name="Report_InvalidDateRange" xml:space="preserve"><value>La fecha final debe ser igual o posterior a la fecha inicial.</value></data>
   <data name="Report_InvalidReservationStatus" xml:space="preserve"><value>Seleccione un estado válido.</value></data>
+  <data name="Calendar_CreateRepetition" xml:space="preserve"><value>Repetir horario</value></data>
+  <data name="Calendar_RepeatedSchedules" xml:space="preserve"><value>Horarios con repetición</value></data>
+  <data name="Calendar_RepetitionDescription" xml:space="preserve"><value>Seleccione un día y un horario para repetirlo cada semana dentro del rango indicado.</value></data>
+  <data name="Calendar_RepetitionBranchInvalid" xml:space="preserve"><value>Seleccione una sucursal válida.</value></data>
+  <data name="Calendar_RepetitionDayInvalid" xml:space="preserve"><value>Seleccione un día de lunes a sábado.</value></data>
+  <data name="Calendar_RepetitionOpeningRequired" xml:space="preserve"><value>Indique la hora de apertura.</value></data>
+  <data name="Calendar_RepetitionClosingRequired" xml:space="preserve"><value>Indique la hora de cierre.</value></data>
+  <data name="Calendar_RepetitionPastDate" xml:space="preserve"><value>La fecha inicial no puede ser anterior a hoy.</value></data>
+  <data name="Calendar_RepetitionMissingDay" xml:space="preserve"><value>El rango no incluye el día de la semana seleccionado.</value></data>
+  <data name="Calendar_RepetitionHoursOrder" xml:space="preserve"><value>La hora de cierre debe ser posterior a la de apertura.</value></data>
+  <data name="Calendar_RepetitionWholeHours" xml:space="preserve"><value>Use horas completas para la apertura y el cierre.</value></data>
+  <data name="Calendar_RepetitionCreated" xml:space="preserve"><value>La repetición se guardó correctamente.</value></data>
+  <data name="Calendar_RepetitionScheduleConflict" xml:space="preserve"><value>La repetición se cruza con otro horario de esta sucursal.</value></data>
+  <data name="Calendar_RepetitionBlockConflict" xml:space="preserve"><value>La repetición se cruza con un bloqueo de esta sucursal.</value></data>
+  <data name="Calendar_RepetitionStoragePending" xml:space="preserve"><value>Falta instalar la tabla de repetición de horarios en la base de datos.</value></data>
 </root>

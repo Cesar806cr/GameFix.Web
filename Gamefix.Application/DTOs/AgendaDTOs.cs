@@ -49,6 +49,7 @@ public record AgendaSucursalDTO
     public int SucursalId { get; set; }
     public string NombreSucursal { get; set; } = string.Empty;
     public List<HorarioSucursalDTO> Horarios { get; set; } = [];
+    public List<RepeticionHorarioDTO> Repeticiones { get; set; } = [];
     public List<BloqueoHorarioDTO> Bloqueos { get; set; } = [];
 }
 

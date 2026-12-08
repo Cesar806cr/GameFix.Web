@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gamefix.Infraestructure.Repository.Implementations;
 
-public class RepositoryAgenda : IRepositoryAgenda
+public partial class RepositoryAgenda : IRepositoryAgenda
 {
     private readonly GameFixContext _context;
 
@@ -112,7 +112,9 @@ public class RepositoryAgenda : IRepositoryAgenda
             other.Activo &&
             other.DiaSemana == item.DiaSemana &&
             other.HoraApertura < item.HoraCierre &&
-            other.HoraCierre > item.HoraApertura);
+            other.HoraCierre > item.HoraApertura) ||
+        await RepeticionSuperpuestaAsync(item.SucursalId, item.DiaSemana,
+            DateOnly.FromDateTime(DateTime.Today), DateOnly.MaxValue, item.HoraApertura, item.HoraCierre);
 
     public async Task<bool> BloqueoOverlapsAsync(BloqueoHorario item)
     {
@@ -145,19 +147,13 @@ public class RepositoryAgenda : IRepositoryAgenda
 
         return schedules.Any(schedule =>
             DatesMatchDay(item.FechaInicio, item.FechaFin, schedule.DiaSemana) &&
-            RangesOverlap(item.HoraInicio, item.HoraFin, schedule.HoraApertura, schedule.HoraCierre));
+            RangesOverlap(item.HoraInicio, item.HoraFin, schedule.HoraApertura, schedule.HoraCierre)) ||
+            await RepeticionSuperpuestaAsync(item.SucursalId, null, item.FechaInicio, item.FechaFin,
+                item.HoraInicio, item.HoraFin);
     }
 
-    private static bool DatesMatchDay(DateOnly start, DateOnly end, byte day)
-    {
-        for (var date = start; date <= end; date = date.AddDays(1))
-        {
-            if ((byte)date.DayOfWeek == day)
-                return true;
-        }
-
-        return false;
-    }
+    private static bool DatesMatchDay(DateOnly start, DateOnly end, byte day) =>
+        HorarioRepeticion.PrimeraFecha(start, end, day).HasValue;
 
     private static bool RangesOverlap(TimeOnly? firstStart, TimeOnly? firstEnd,
         TimeOnly? secondStart, TimeOnly? secondEnd)

@@ -21,6 +21,7 @@
     @if (Model.SucursalId > 0) {
         <div>
             <a asp-action="CreateHorario" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">@SharedLocalizer["Calendar_NewSchedule"]</a>
+            <a asp-action="CreateRepeticion" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">@SharedLocalizer["Calendar_CreateRepetition"]</a>
             <a asp-action="CreateBloqueo" asp-route-sucursalId="@Model.SucursalId" class="btn btn-primary">@SharedLocalizer["Calendar_NewBlock"]</a>
         </div>
     }
@@ -49,3 +50,33 @@
         </div></div>
     </div>
 </div>
+
+@if (Model.Repeticiones.Count > 0)
+{
+    <section class="card mt-4">
+        <h2 class="card-header h5 mb-0">@SharedLocalizer["Calendar_RepeatedSchedules"]</h2>
+        <div class="card-body table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr>
+                    <th scope="col">@SharedLocalizer["Common_Day"]</th>
+                    <th scope="col">@SharedLocalizer["Report_DateFrom"]</th>
+                    <th scope="col">@SharedLocalizer["Report_DateTo"]</th>
+                    <th scope="col">@SharedLocalizer["Common_Opening"]</th>
+                    <th scope="col">@SharedLocalizer["Common_Closing"]</th>
+                </tr></thead>
+                <tbody>
+                    @foreach (var item in Model.Repeticiones)
+                    {
+                        <tr>
+                            <td>@nombresDias[item.DiaSemana]</td>
+                            <td>@item.FechaInicio?.ToString("MM/dd/yyyy")</td>
+                            <td>@item.FechaFin?.ToString("MM/dd/yyyy")</td>
+                            <td>@item.HoraApertura?.ToString("HH:mm")</td>
+                            <td>@item.HoraCierre?.ToString("HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

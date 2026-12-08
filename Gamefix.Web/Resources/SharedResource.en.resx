@@ -469,4 +469,19 @@
   <data name="Report_EndDateRequired" xml:space="preserve"><value>Enter the end date.</value></data>
   <data name="Report_InvalidDateRange" xml:space="preserve"><value>The end date must be on or after the start date.</value></data>
   <data name="Report_InvalidReservationStatus" xml:space="preserve"><value>Select a valid status.</value></data>
+  <data name="Calendar_CreateRepetition" xml:space="preserve"><value>Repeat schedule</value></data>
+  <data name="Calendar_RepeatedSchedules" xml:space="preserve"><value>Recurring schedules</value></data>
+  <data name="Calendar_RepetitionDescription" xml:space="preserve"><value>Select a weekday and working hours to repeat weekly within the chosen date range.</value></data>
+  <data name="Calendar_RepetitionBranchInvalid" xml:space="preserve"><value>Select a valid branch.</value></data>
+  <data name="Calendar_RepetitionDayInvalid" xml:space="preserve"><value>Select a day from Monday to Saturday.</value></data>
+  <data name="Calendar_RepetitionOpeningRequired" xml:space="preserve"><value>Enter the opening time.</value></data>
+  <data name="Calendar_RepetitionClosingRequired" xml:space="preserve"><value>Enter the closing time.</value></data>
+  <data name="Calendar_RepetitionPastDate" xml:space="preserve"><value>The start date cannot be before today.</value></data>
+  <data name="Calendar_RepetitionMissingDay" xml:space="preserve"><value>The date range does not include the selected weekday.</value></data>
+  <data name="Calendar_RepetitionHoursOrder" xml:space="preserve"><value>The closing time must be after the opening time.</value></data>
+  <data name="Calendar_RepetitionWholeHours" xml:space="preserve"><value>Use whole hours for opening and closing.</value></data>
+  <data name="Calendar_RepetitionCreated" xml:space="preserve"><value>The recurring schedule was saved.</value></data>
+  <data name="Calendar_RepetitionScheduleConflict" xml:space="preserve"><value>The recurring schedule overlaps another schedule at this branch.</value></data>
+  <data name="Calendar_RepetitionBlockConflict" xml:space="preserve"><value>The recurring schedule overlaps a block at this branch.</value></data>
+  <data name="Calendar_RepetitionStoragePending" xml:space="preserve"><value>The recurring schedule table has not been installed in the database.</value></data>
 </root>
