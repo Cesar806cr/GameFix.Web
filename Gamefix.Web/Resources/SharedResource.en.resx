@@ -451,4 +451,14 @@
   <data name="Reservation_AllServices" xml:space="preserve"><value>All services</value></data>
   <data name="Reservation_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
   <data name="Reservation_NoResults" xml:space="preserve"><value>No reservations match these filters.</value></data>
+  <data name="Navigation_Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Report_SalesByCustomer" xml:space="preserve"><value>Sales by customer</value></data>
+  <data name="Report_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Report_SelectCustomer" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Report_InvalidCustomer" xml:space="preserve"><value>The selected customer is unavailable.</value></data>
+  <data name="Report_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Report_TotalPaid" xml:space="preserve"><value>Total paid</value></data>
+  <data name="Report_NoPaidSales" xml:space="preserve"><value>This customer has no paid invoices.</value></data>
+  <data name="Report_PaidAmount" xml:space="preserve"><value>Amount paid</value></data>
+  <data name="Report_IssueDate" xml:space="preserve"><value>Issue date</value></data>
 </root>

@@ -75,6 +75,7 @@ builder.Services.AddTransient<IServiceServicio, ServiceServicio>();
 builder.Services.AddTransient<IServiceSucursal, ServiceSucursal>();
 builder.Services.AddTransient<IServiceAgenda, ServiceAgenda>();
 builder.Services.AddTransient<IServiceDashboard, ServiceDashboard>();
+builder.Services.AddTransient<IServiceReporte, ServiceReporte>();
 builder.Services.AddTransient<IServiceNotificacion, ServiceNotificacion>();
 builder.Services.AddTransient<IServiceUsuario, ServiceUsuario>();
 

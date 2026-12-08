@@ -451,4 +451,14 @@
   <data name="Reservation_AllServices" xml:space="preserve"><value>Todos los servicios</value></data>
   <data name="Reservation_AllStatuses" xml:space="preserve"><value>Todos los estados</value></data>
   <data name="Reservation_NoResults" xml:space="preserve"><value>No se encontraron reservas con estos filtros.</value></data>
+  <data name="Navigation_Reports" xml:space="preserve"><value>Reportes</value></data>
+  <data name="Report_SalesByCustomer" xml:space="preserve"><value>Ventas por cliente</value></data>
+  <data name="Report_Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Report_SelectCustomer" xml:space="preserve"><value>Seleccione un cliente.</value></data>
+  <data name="Report_InvalidCustomer" xml:space="preserve"><value>El cliente seleccionado no está disponible.</value></data>
+  <data name="Report_Search" xml:space="preserve"><value>Consultar</value></data>
+  <data name="Report_TotalPaid" xml:space="preserve"><value>Total pagado</value></data>
+  <data name="Report_NoPaidSales" xml:space="preserve"><value>Este cliente no tiene facturas pagadas.</value></data>
+  <data name="Report_PaidAmount" xml:space="preserve"><value>Importe pagado</value></data>
+  <data name="Report_IssueDate" xml:space="preserve"><value>Fecha de emisión</value></data>
 </root>

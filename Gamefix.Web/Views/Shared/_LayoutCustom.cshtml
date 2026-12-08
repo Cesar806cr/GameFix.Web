@@ -248,6 +248,30 @@
                                 </li>
                             </ul>
                         </li>
+                        <li class="w-100">
+                            <a href="#submenuReportes"
+                               data-bs-toggle="collapse"
+                               class="nav-link text-white px-0 align-middle"
+                               aria-controls="submenuReportes">
+                                <i class="fs-4 bi-bar-chart-fill"></i>
+                                <span class="ms-1 d-none d-sm-inline">
+                                    @SharedLocalizer["Navigation_Reports"]
+                                </span>
+                            </a>
+                            <ul class="collapse show nav flex-column ms-1"
+                                id="submenuReportes"
+                                data-bs-parent="#menu">
+                                <li class="w-100">
+                                    <a asp-controller="Reporte" asp-action="GraficoVentas"
+                                       class="nav-link text-white px-0">
+                                        <i class="bi bi-bar-chart"></i>
+                                        <span class="d-none d-sm-inline ms-1">
+                                            @SharedLocalizer["Report_SalesByCustomer"]
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                         }
 
                         @if (User.IsInRole("Encargado"))

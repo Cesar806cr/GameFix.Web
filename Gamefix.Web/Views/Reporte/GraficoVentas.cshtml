@@ -1,0 +1,94 @@
+@using System.Globalization
+@using System.Text.Json
+@model Gamefix.Application.DTOs.ReporteVentasDTO
+
+@{
+    ViewData["Title"] = SharedLocalizer["Report_SalesByCustomer"];
+    var clientes = Model.Clientes.Select(cliente => new SelectListItem(
+        $"{cliente.Nombre} (#{cliente.UsuarioId})",
+        cliente.UsuarioId.ToString(CultureInfo.InvariantCulture)));
+    var datosGrafico = new
+    {
+        etiquetas = Model.Ventas.Select(venta => venta.NumeroFactura),
+        valores = Model.Ventas.Select(venta => venta.Total),
+        tituloImporte = SharedLocalizer["Report_PaidAmount"].Value
+    };
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">@SharedLocalizer["Report_SalesByCustomer"]</h1>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <form asp-action="VentasXCliente" method="post" class="row g-3 align-items-start">
+                <div class="col-md-7 col-xl-5">
+                    <label asp-for="ClienteId" class="form-label">@SharedLocalizer["Report_Customer"]</label>
+                    <select asp-for="ClienteId" asp-items="clientes" class="form-select">
+                        <option value="">@SharedLocalizer["Report_SelectCustomer"]</option>
+                    </select>
+                    <span asp-validation-for="ClienteId" class="text-danger"></span>
+                </div>
+                <div class="col-auto align-self-end">
+                    <button type="submit" class="btn btn-primary">
+                        @SharedLocalizer["Report_Search"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    @if (Model.ClienteNombre is not null)
+    {
+        <section class="card border-primary">
+            <div class="card-header">
+                <h2 class="h5 mb-1">@Model.ClienteNombre</h2>
+                <span>@SharedLocalizer["Report_TotalPaid"] <strong>@($"₡{Model.Total:N2}")</strong></span>
+            </div>
+            <div class="card-body">
+                @if (Model.Ventas.Count == 0)
+                {
+                    <p class="mb-0">@SharedLocalizer["Report_NoPaidSales"]</p>
+                }
+                else
+                {
+                    <div class="position-relative mb-4" style="height: 22rem;">
+                        <canvas id="ventas-cliente-chart" role="img"
+                                aria-label="@SharedLocalizer["Report_SalesByCustomer"]"></canvas>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">@SharedLocalizer["Common_Invoice"]</th>
+                                    <th scope="col">@SharedLocalizer["Report_IssueDate"]</th>
+                                    <th scope="col" class="text-end">@SharedLocalizer["Report_PaidAmount"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var venta in Model.Ventas)
+                                {
+                                    <tr>
+                                        <th scope="row">@venta.NumeroFactura</th>
+                                        <td>@venta.FechaEmision.ToString("MM/dd/yyyy")</td>
+                                        <td class="text-end">@($"₡{venta.Total:N2}")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@section Scripts {
+    @if (Model.Ventas.Count > 0)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script id="ventas-cliente-data" type="application/json">
+            @Html.Raw(JsonSerializer.Serialize(datosGrafico))
+        </script>
+        <script src="~/js/reporte-ventas.js" asp-append-version="true"></script>
+    }
+}
