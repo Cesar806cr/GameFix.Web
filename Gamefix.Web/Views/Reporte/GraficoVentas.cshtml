@@ -20,7 +20,7 @@
 
     <section class="card mb-4">
         <div class="card-body">
-            <form asp-action="VentasXCliente" method="post" class="row g-3 align-items-start">
+            <form asp-action="VentasXCliente" method="get" class="row g-3 align-items-start">
                 <div class="col-md-7 col-xl-5">
                     <label asp-for="ClienteId" class="form-label">@SharedLocalizer["Report_Customer"]</label>
                     <select asp-for="ClienteId" asp-items="clientes" class="form-select">

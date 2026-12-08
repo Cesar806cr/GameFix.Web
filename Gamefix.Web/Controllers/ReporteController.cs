@@ -22,8 +22,7 @@ public class ReporteController : Controller
     public async Task<IActionResult> GraficoVentas() =>
         View(await _serviceReporte.VentasPorClienteAsync());
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
+    [HttpGet]
     public async Task<IActionResult> VentasXCliente(int? clienteId)
     {
         var reporte = await _serviceReporte.VentasPorClienteAsync(
