@@ -4,13 +4,15 @@ using Gamefix.Infraestructure.Repository.Interfaces;
 
 namespace Gamefix.Application.Services.Implementations;
 
-public class ServiceReporte : IServiceReporte
+public partial class ServiceReporte : IServiceReporte
 {
     private readonly IRepositoryFactura _repositoryFactura;
+    private readonly IRepositoryReserva _repositoryReserva;
 
-    public ServiceReporte(IRepositoryFactura repositoryFactura)
+    public ServiceReporte(IRepositoryFactura repositoryFactura, IRepositoryReserva repositoryReserva)
     {
         _repositoryFactura = repositoryFactura;
+        _repositoryReserva = repositoryReserva;
     }
 
     public async Task<ReporteVentasDTO> VentasPorClienteAsync(int? clienteId = null)

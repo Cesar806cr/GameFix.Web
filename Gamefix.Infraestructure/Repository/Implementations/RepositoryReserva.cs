@@ -49,6 +49,25 @@ public class RepositoryReserva : IRepositoryReserva
             .ToListAsync();
     }
 
+
+    public async Task<ICollection<Reserva>> ListPorRangoAsync(
+        DateTime desde, DateTime? hastaExclusiva, int? sucursalId, int? estadoReservaId)
+    {
+        var query = Query().Where(reserva => reserva.FechaHoraInicio >= desde);
+
+        if (hastaExclusiva.HasValue)
+            query = query.Where(reserva => reserva.FechaHoraInicio < hastaExclusiva.Value);
+        if (sucursalId.HasValue)
+            query = query.Where(reserva => reserva.SucursalId == sucursalId.Value);
+        if (estadoReservaId.HasValue)
+            query = query.Where(reserva => reserva.EstadoReservaId == estadoReservaId.Value);
+
+        return await query
+            .OrderBy(reserva => reserva.FechaHoraInicio)
+            .ThenBy(reserva => reserva.ReservaId)
+            .ToListAsync();
+    }
+
     public async Task<ICollection<Reserva>> ListByClienteAsync(
         int clienteId,
         DateTime? fecha = null)

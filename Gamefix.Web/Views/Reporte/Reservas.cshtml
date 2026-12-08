@@ -1,0 +1,102 @@
+@using System.Globalization
+@model Gamefix.Application.DTOs.ReporteReservasDTO
+
+@{
+    ViewData["Title"] = SharedLocalizer["Report_Reservations"];
+    var estados = Model.Estados.Select(estado => new SelectListItem(
+        SharedLocalizer[estado.Nombre].Value, estado.Id.ToString(CultureInfo.InvariantCulture)));
+}
+
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="mb-0">@SharedLocalizer["Report_Reservations"]</h1>
+        <span class="badge rounded-pill text-bg-info fs-6">
+            @(Model.SucursalId.HasValue
+                ? SharedLocalizer["Dashboard_AssignedBranch"]
+                : SharedLocalizer["Dashboard_AllBranches"])
+        </span>
+    </div>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <form asp-action="Reservas" method="get" class="row g-3 align-items-start">
+                <input type="hidden" name="consultar" value="true" />
+                <div class="col-md-3">
+                    <label asp-for="Desde" class="form-label">@SharedLocalizer["Report_DateFrom"]</label>
+                    <input asp-for="Desde" asp-format="{0:yyyy-MM-dd}" type="date" lang="en-US" class="form-control" />
+                    <span asp-validation-for="Desde" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Hasta" class="form-label">@SharedLocalizer["Report_DateTo"]</label>
+                    <input asp-for="Hasta" asp-format="{0:yyyy-MM-dd}" type="date" lang="en-US" class="form-control" />
+                    <span asp-validation-for="Hasta" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="EstadoReservaId" class="form-label">@SharedLocalizer["Common_Status"]</label>
+                    <select asp-for="EstadoReservaId" asp-items="estados" class="form-select">
+                        <option value="">@SharedLocalizer["Reservation_AllStatuses"]</option>
+                    </select>
+                    <span asp-validation-for="EstadoReservaId" class="text-danger"></span>
+                </div>
+                <div class="col-auto align-self-end">
+                    <button type="submit" class="btn btn-primary">@SharedLocalizer["Report_Search"]</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    @if (Model.Consultado)
+    {
+        <section class="card border-primary">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <h2 class="h5 mb-0">@SharedLocalizer["Report_ReservationCount"] (@Model.Reservas.Count)</h2>
+                @if (Model.Reservas.Count > 0)
+                {
+                    <a asp-action="DescargarReservasPdf"
+                       asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                       asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                       asp-route-estadoReservaId="@Model.EstadoReservaId"
+                       class="btn btn-outline-info">
+                        <i class="bi bi-file-earmark-pdf"></i> @SharedLocalizer["Invoice_DownloadPdf"]
+                    </a>
+                }
+            </div>
+            <div class="card-body">
+                @if (Model.Reservas.Count == 0)
+                {
+                    <p class="mb-0">@SharedLocalizer["Reservation_NoResults"]</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">@SharedLocalizer["Reservation_Code"]</th>
+                                    <th scope="col">@SharedLocalizer["Reservation_DateAndTime"]</th>
+                                    <th scope="col">@SharedLocalizer["Common_Customer"]</th>
+                                    <th scope="col">@SharedLocalizer["Common_Store"]</th>
+                                    <th scope="col">@SharedLocalizer["Common_Service"]</th>
+                                    <th scope="col">@SharedLocalizer["Common_Status"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var reserva in Model.Reservas)
+                                {
+                                    <tr>
+                                        <th scope="row">@reserva.Codigo</th>
+                                        <td>@reserva.FechaHoraInicio.ToString("MM/dd/yyyy HH:mm")</td>
+                                        <td>@reserva.Cliente</td>
+                                        <td>@reserva.Sucursal</td>
+                                        <td>@reserva.Servicio</td>
+                                        <td>@SharedLocalizer[reserva.Estado]</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>

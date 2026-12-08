@@ -461,4 +461,12 @@
   <data name="Report_NoPaidSales" xml:space="preserve"><value>Este cliente no tiene facturas pagadas.</value></data>
   <data name="Report_PaidAmount" xml:space="preserve"><value>Importe pagado</value></data>
   <data name="Report_IssueDate" xml:space="preserve"><value>Fecha de emisión</value></data>
+  <data name="Report_Reservations" xml:space="preserve"><value>Reporte de reservas</value></data>
+  <data name="Report_DateFrom" xml:space="preserve"><value>Fecha inicial</value></data>
+  <data name="Report_DateTo" xml:space="preserve"><value>Fecha final</value></data>
+  <data name="Report_ReservationCount" xml:space="preserve"><value>Reservas encontradas</value></data>
+  <data name="Report_StartDateRequired" xml:space="preserve"><value>Indique la fecha inicial.</value></data>
+  <data name="Report_EndDateRequired" xml:space="preserve"><value>Indique la fecha final.</value></data>
+  <data name="Report_InvalidDateRange" xml:space="preserve"><value>La fecha final debe ser igual o posterior a la fecha inicial.</value></data>
+  <data name="Report_InvalidReservationStatus" xml:space="preserve"><value>Seleccione un estado válido.</value></data>
 </root>

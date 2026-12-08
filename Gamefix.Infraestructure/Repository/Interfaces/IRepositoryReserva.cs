@@ -11,6 +11,8 @@ public interface IRepositoryReserva
         DateTime? fecha = null,
         int? estadoReservaId = null,
         int? servicioId = null);
+    Task<ICollection<Reserva>> ListPorRangoAsync(
+        DateTime desde, DateTime? hastaExclusiva, int? sucursalId, int? estadoReservaId);
     Task<IReadOnlyList<ReservaPorEstadoResultado>> ObtenerReservasPorEstadoAsync(
         DateTime desde,
         DateTime hasta,

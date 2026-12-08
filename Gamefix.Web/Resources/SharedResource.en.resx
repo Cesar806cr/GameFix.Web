@@ -461,4 +461,12 @@
   <data name="Report_NoPaidSales" xml:space="preserve"><value>This customer has no paid invoices.</value></data>
   <data name="Report_PaidAmount" xml:space="preserve"><value>Amount paid</value></data>
   <data name="Report_IssueDate" xml:space="preserve"><value>Issue date</value></data>
+  <data name="Report_Reservations" xml:space="preserve"><value>Reservations report</value></data>
+  <data name="Report_DateFrom" xml:space="preserve"><value>Start date</value></data>
+  <data name="Report_DateTo" xml:space="preserve"><value>End date</value></data>
+  <data name="Report_ReservationCount" xml:space="preserve"><value>Reservations found</value></data>
+  <data name="Report_StartDateRequired" xml:space="preserve"><value>Enter the start date.</value></data>
+  <data name="Report_EndDateRequired" xml:space="preserve"><value>Enter the end date.</value></data>
+  <data name="Report_InvalidDateRange" xml:space="preserve"><value>The end date must be on or after the start date.</value></data>
+  <data name="Report_InvalidReservationStatus" xml:space="preserve"><value>Select a valid status.</value></data>
 </root>
